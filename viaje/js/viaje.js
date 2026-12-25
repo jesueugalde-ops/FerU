@@ -193,11 +193,13 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
   /* ---------- salida ---------- */
   const comp = new EffectComposer(r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
   const brillo = new UnrealBloomPass(new THREE.Vector2(4, 4), .42, .50, .98), fin = new ShaderPass(S.FINAL);
+  // campana de verdad para el brillo: sin esto, los halos se ven como cuadros
+  for (const m of brillo.separableBlurMaterials) { const c = m.uniforms.gaussianCoefficients.value, s = c.length / 2.4; c.forEach((_, i) => { c[i] = Math.exp(-.5 * i * i / (s * s)); }); }
   { const m = brillo.setSize.bind(brillo); brillo.setSize = (w, h) => m(w * .5, h * .5); }   // el brillo es borroso por naturaleza: a la mitad se ve igual y cuesta la cuarta parte
   comp.addPass(new RenderPass(escena, cam)); comp.addPass(brillo); comp.addPass(new OutputPass()); comp.addPass(fin);
   let W = 0, H = 0, nivel = 0, angosto = false;
   // si el equipo va lento, primero se ahorra en el fondo; la figura nunca baja de la resolución de la pantalla
-  const NIV = self.captura ? [{ d: 2, e: .9, m: 4, n: 1 }] : chico ? [{ d: 1.6, e: .50, m: 2, n: 1 }, { d: 1.35, e: .42, m: 2, n: .7 }, { d: 1.2, e: .36, m: 0, n: .5 }] : [{ d: 1.5, e: .55, m: 4, n: 1 }, { d: 1.25, e: .50, m: 2, n: .7 }, { d: 1, e: .46, m: 2, n: .55 }, { d: 1, e: .36, m: 0, n: .4 }];
+  const NIV = self.captura ? [{ d: 2, e: .9, m: 4, n: 1 }] : chico ? [{ d: 1.6, e: .50, m: 2, n: 1 }, { d: 1.35, e: .42, m: 2, n: .7 }, { d: 1.2, e: .36, m: 2, n: .5 }] : [{ d: 1.5, e: .55, m: 4, n: 1 }, { d: 1.25, e: .50, m: 2, n: .7 }, { d: 1.15, e: .42, m: 2, n: .5 }];
   const mide = () => { W = innerWidth; H = lienzo.clientHeight || innerHeight; angosto = W / H < .95; const nv = NIV[nivel], dpr = Math.max(1, Math.min(devicePixelRatio || 1, nv.d)); r.setPixelRatio(dpr); r.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); for (const q of [comp.renderTarget1, comp.renderTarget2]) if (q.samples !== nv.m) { q.samples = nv.m; q.dispose(); } const e = nv.e * (chico ? .8 : 1); rtE.setSize(Math.round(W * dpr * e), Math.round(H * dpr * e)); cam.aspect = W / H; menos(nv.n); };
   mide(); addEventListener('resize', mide);
 
@@ -242,7 +244,8 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
       A.h.rotation.y = ratonS.x * .07 * (1 - suave(1.46, 1.6, P));
     }
     { const f = Math.max(casco.visible || P > 6.74 ? 1 : 0, A.h.visible ? suave(1.7, 1.55, P) : 0) ; brillo.threshold = .98 + f * 1.5; brillo.strength = .42 - f * .16; }
-    { const act = P < .92 ? 0 : P < 1.04 ? 1 : P < 1.16 ? 2 : P < 1.27 ? 3 : 4; capas.forEach(({ el, i, al }) => { const o = A.h.visible ? suave(.84 + i * .115, .90 + i * .115, P) * suave(1.60, 1.50, P) * (angosto && i !== act ? 0 : 1) : 0; el.style.opacity = o; el.style.visibility = o > .02 ? 'visible' : 'hidden'; if (o > .02) { const w = A.h.localToWorld(al.clone()).project(cam); el.style.transform = `translate(${lim((w.x * .5 + .5) * W, 64, W - (angosto ? 96 : 64)).toFixed(1)}px,${lim((-w.y * .5 + .5) * H, 104, H - 104).toFixed(1)}px)`; } }); }
+    // los cinco conceptos se van sumando y se quedan juntos
+    capas.forEach(({ el, i, al }) => { const o = A.h.visible ? suave(.84 + i * .115, .90 + i * .115, P) * suave(1.62, 1.52, P) : 0; el.style.opacity = o; el.style.visibility = o > .02 ? 'visible' : 'hidden'; if (o > .02) { const w = A.h.localToWorld(al.clone()).project(cam); guia.pega(el, (w.x * .5 + .5) * W, (-w.y * .5 + .5) * H); } });
     uE.uHay.value = suave(1.50, 1.80, P) * suave(2.62, 2.5, Q); uE.uLuz.value = (1 - suave(6.72, 6.75, P)) * (1 - .72 * suave(.70, .95, P) * suave(1.75, 1.55, P));
 
     // nave
@@ -304,7 +307,7 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
     if (ms > 900) { mu = []; tm = 0; lento = 0; return; } if (quieta) return; mu.push(ms); tm += ms; if (mu.length < 40 && (tm < 1500 || mu.length < 5)) return;
     const med = mu.sort((a, b) => a - b)[mu.length >> 1]; mu = []; tm = 0;   // la mitad de los cuadros tardó menos que esto
     if (med > 21 && nivel < NIV.length - 1) { nivel++; mide(); return; }
-    lento = med > (chico ? 34 : 45) ? lento + 1 : 0; if (lento > 2 || med > 150) suelta3d();   // tres veces seguidas, para no soltarlo por un tropiezo
+    lento = med > (chico ? 34 : 42) ? lento + 1 : 0; if (lento > 2 || med > 150) suelta3d();   // tres veces seguidas, para no soltarlo por un tropiezo
   };
   requestAnimationFrame(bucle);
 }
