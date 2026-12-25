@@ -15,9 +15,11 @@
   var PASO = [[0, 0], [.36, .553], [.70, .567], [1, 1]];
   // y la segunda también: los conceptos se construyen uno por uno y se quedan un rato para leerlos juntos
   var PASO1 = [[0, 1], [.32, 1.38], [.62, 1.46], [1, 2]];
+  // y en el mapa, cuando ya están las cinco identidades
+  var PASO5 = [[0, 5], [.34, 5.42], [.62, 5.47], [1, 6]];
   function dobla(L, x, a, b) { for (var i = 1; i < L.length - 1 && x > L[i][a]; i++); var p = L[i - 1], q = L[i]; return p[b] + (q[b] - p[b]) * (x - p[a]) / (q[a] - p[a]); }
-  function meta() { var j = 0; while (j < 7 && scrollY >= T[j + 1]) j++; var f = (scrollY - T[j]) / (T[j + 1] - T[j]); return lim(j === 0 ? dobla(PASO, f, 0, 1) : j === 1 ? dobla(PASO1, f, 0, 1) : j + f, 0, 8); }
-  function altura(S) { if (S < 1) S = dobla(PASO, S, 1, 0); else if (S < 2) S = 1 + dobla(PASO1, S, 1, 0); var j = Math.min(7, Math.floor(S)); return T[j] + (S - j) * (T[j + 1] - T[j]) + (S >= 8 ? innerHeight * .35 : 0); }
+  function meta() { var j = 0; while (j < 7 && scrollY >= T[j + 1]) j++; var f = (scrollY - T[j]) / (T[j + 1] - T[j]); return lim(j === 0 ? dobla(PASO, f, 0, 1) : j === 1 ? dobla(PASO1, f, 0, 1) : j === 5 ? dobla(PASO5, f, 0, 1) : j + f, 0, 8); }
+  function altura(S) { if (S < 1) S = dobla(PASO, S, 1, 0); else if (S < 2) S = 1 + dobla(PASO1, S, 1, 0); else if (S >= 5 && S < 6) S = 5 + dobla(PASO5, S, 1, 0); var j = Math.min(7, Math.floor(S)); return T[j] + (S - j) * (T[j + 1] - T[j]) + (S >= 8 ? innerHeight * .35 : 0); }
   function mapa(S) { return S <= 6.42 ? S : S < 7.42 ? 6.42 : S - 1; }
 
   // los cuadros: en qué avance entra cada uno y a qué escena pertenece (se acercan juntos)
@@ -47,9 +49,9 @@
   function visto(el, o) { el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; }
 
   // pone un concepto en su punto, sin que se salga de la pantalla ni se meta debajo del menú
-  function pega(el, x, y) {
+  function pega(el, x, y, tope) {
     var s = el.firstChild, w = s.offsetWidth, lado = el.classList.contains('izq'), hilo = W > 1100 ? 54 : 20, der = W / H < .95 ? 44 : 20;
-    x = lado ? lim(x, w + hilo + 10, W - 20) : lim(x, w / 2 + 10, W - w / 2 - der); y = lim(y, lado ? 96 : 168, H - 40);
+    x = lado ? lim(x, w + hilo + 10, W - 20) : lim(x, w / 2 + 10, W - w / 2 - der); y = lim(y, tope || (lado ? 96 : 168), H - 40);
     el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
   }
   function pinta() {
@@ -67,15 +69,14 @@
     var arriba = -1; for (i = 0; i < n; i++) if (op[i] > .5) arriba = i;
     var puestas = {}, marcas = arriba >= 0 ? d.m[arriba] : [], k = Math.max(W / d.w, H / d.h), an = d.w * k, al = d.h * k; g = arriba >= 0 ? GRUPO[DE[arriba]] : 0; f = g && !quieto.matches ? 1 + (g[2] - 1) * lim((S - g[0]) / (g[1] - g[0]), 0, 1) : 1;
     var fin = arriba < 0 ? 0 : suave(g[1] + .02, g[1] - .06, S), estrecho = W / H < .95;
-    if (W < 1180 && marcas.length > 1 && marcas[0][0] > 4 && marcas[0][0] < 10) marcas = marcas.slice(-1);   // en ventanas chicas, una identidad a la vez
-    marcas.forEach(function (m) { puestas[m[0]] = 1; var el = piezas[m[0]], x = W / 2 + ((m[1] - .5) * an) * f, y = H / 2 + ((m[2] - .5) * al) * f, r = estrecho ? Math.min(96, W * .25) : 70; if (m[0] < 5) { pega(el, x, y); el.style.opacity = fin * suave(.84 + m[0] * .115, .90 + m[0] * .115, S); el.style.visibility = 'visible'; return; } if (H < 620 && estrecho && m[0] === 11) y = Math.max(y, 200); el.style.transform = 'translate(' + lim(x, r, W - r).toFixed(1) + 'px,' + lim(y, estrecho ? 162 : 128, H - 60).toFixed(1) + 'px)'; el.style.opacity = fin; el.style.visibility = fin > .02 ? 'visible' : 'hidden'; });
+    marcas.forEach(function (m) { puestas[m[0]] = 1; var el = piezas[m[0]], x = W / 2 + ((m[1] - .5) * an) * f, y = H / 2 + ((m[2] - .5) * al) * f, r = estrecho ? Math.min(96, W * .25) : 70; if (m[0] > 4 && m[0] < 10) { pega(el, x, y, estrecho ? 158 : 112); el.style.opacity = fin; el.style.visibility = 'visible'; return; } if (m[0] < 5) { pega(el, x, y); el.style.opacity = fin * suave(.84 + m[0] * .115, .90 + m[0] * .115, S); el.style.visibility = 'visible'; return; } if (H < 620 && estrecho && m[0] === 11) y = Math.max(y, 200); el.style.transform = 'translate(' + lim(x, r, W - r).toFixed(1) + 'px,' + lim(y, estrecho ? 162 : 128, H - 60).toFixed(1) + 'px)'; el.style.opacity = fin; el.style.visibility = fin > .02 ? 'visible' : 'hidden'; });
     piezas.forEach(function (el, j) { if (!puestas[j]) { el.style.opacity = 0; el.style.visibility = 'hidden'; } });
     comunes(S, P);
   }
   // esto vale igual con 3D y sin 3D
   function comunes(S, P) {
     var ve = 0; textos.forEach(function (x, j) {
-      var o = j === 8 ? suave(7.78, 7.96, S) * suave(.52, .92, cierre.getBoundingClientRect().top / innerHeight) : j === 7 ? suave(6.66, 6.94, S) * suave(7.60, 7.44, S) : j === 0 ? suave(.32, .14, S) : suave(j - .32, j - .04, P) * (j === 1 ? suave(1.62, 1.50, P) : suave(j + .62, j + .44, P)) * (j === 6 ? 1 - suave(6.38, 6.54, S) : 1);
+      var o = j === 8 ? suave(7.78, 7.96, S) * suave(.52, .92, cierre.getBoundingClientRect().top / innerHeight) : j === 7 ? suave(6.66, 6.94, S) * suave(7.60, 7.44, S) : j === 0 ? suave(.32, .14, S) : suave(j - .32, j - .04, P) * (j === 1 ? suave(1.62, 1.50, P) : j === 5 ? suave(5.64, 5.52, P) : suave(j + .62, j + .44, P)) * (j === 6 ? 1 - suave(6.38, 6.54, S) : 1);
       visto(x, o); x.style.pointerEvents = o < .4 ? 'none' : ''; if (j < 8) ve = Math.max(ve, o); });
     var od = suave(.475, .542, S) * suave(.70, .61, S); visto(dentro, od); dentro.style.pointerEvents = od < .4 ? 'none' : '';
     velo.style.opacity = ve.toFixed(3);
@@ -95,7 +96,7 @@
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', todo); addEventListener('load', todo); if (document.fonts && document.fonts.ready) document.fonts.ready.then(todo);
 
   function va(y) { scrollTo({ top: y, behavior: quieto.matches ? 'auto' : 'smooth' }); }
-  var nombre; botones.forEach(function (b, j) { b.addEventListener('click', function () { va(altura(paradas[j])); botones.forEach(function (o) { o.classList.toggle('toca', o === b); }); clearTimeout(nombre); nombre = setTimeout(function () { b.classList.remove('toca'); }, 2400); }); });
+  botones.forEach(function (b, j) { b.addEventListener('click', function () { va(altura(paradas[j])); }); });
   var entrar = document.getElementById('entrar'); if (entrar) entrar.addEventListener('click', function () { va(altura(.56)); });
   var volver = document.getElementById('volver'); if (volver) volver.addEventListener('click', function () { va(0); });
 

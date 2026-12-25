@@ -86,8 +86,8 @@ export function plano({ uT, oro, oroHondo, obsid, luzOro, marcoRombo, pinta }) {
       const salto = (x) => { const c = 1.7; x = Math.min(1, Math.max(0, x)) - 1; return 1 + (c + 1) * x * x * x + c * x * x; };
       arcos.forEach(({ a, u: q, giro }) => { const e = (G - q + .055) / .06; a.visible = e > 0 && op > .02; a.scale.setScalar(Math.max(.001, salto(e)) * op); a.rotation.set(0, giro, (1 - Math.min(1, Math.max(0, e))) * 2.4); });
       marcas.forEach(({ m, u: q }) => { const e = (G - q) / .03; m.visible = e > 0 && op > .02; m.scale.setScalar(Math.max(.001, Math.min(1, e)) * op); m.rotation.y = t; });
-      let ult = -1; arcos.forEach(({ u: q }, k) => { if (G > q + .012 && !eti[k]?.hidden) ult = k; });
-      eti.forEach((el, k) => { const A = arcos[k]; if (!A) return; const o = suave(.008, .05, G - A.u) * suave(.7, 1, op) * (angosto && k !== ult ? 0 : 1); el.style.opacity = o; el.style.visibility = o > .02 ? 'visible' : 'hidden'; if (o > .02) { w.copy(A.a.position); w.y += 1.18; g.localToWorld(w).project(cam); el.style.transform = `translate(${Math.min(W - 70, Math.max(70, (w.x * .5 + .5) * W)).toFixed(1)}px,${Math.max(angosto ? 138 : 76, (-w.y * .5 + .5) * H).toFixed(1)}px)`; } });
+      // las cinco se van sumando y se quedan juntas
+      eti.forEach((el, k) => { const A = arcos[k]; if (!A) return; w.copy(A.a.position); w.y += 1.18; g.localToWorld(w).project(cam); const o = suave(.008, .05, G - A.u) * suave(.7, 1, op) * suave(1.12, .98, Math.abs(w.x)); el.style.opacity = o; el.style.visibility = o > .02 ? 'visible' : 'hidden'; if (o > .02) self.base.pega(el, (w.x * .5 + .5) * W, (-w.y * .5 + .5) * H, angosto ? 158 : 112); });
     },
     fuera() { eti.forEach((el) => { el.style.visibility = 'hidden'; }); },
   };

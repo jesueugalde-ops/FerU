@@ -222,7 +222,7 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
     const rm = quieto.matches; ratonS.lerp(rm ? raton.set(0, 0) : raton, 1 - Math.exp(-dt * 3.5));
     uE.uT.value = rm ? 12 : t; enRuta(P);
     // en teléfono la cámara va junto a la nave y al final se aleja para ver el plano completo
-    if (W / H < .95 && P > 4.6 && P < 5.7) { const w = suave(4.62, 4.80, P) * suave(5.66, 5.48, P), f = suave(1.0, 1.2, avance4), n = pl.U.uNave.value, x = (n.x - 1.2) * (1 - f); tmp.copy(PI_).add(V(x - 2.4, 7.4 + 17 * f, 12.5 + 21 * f)); pos.lerp(tmp, w); quat.slerp(mira(tmp, V(x + .5 * (1 - f), .3 - 2.4 * f, 0).add(PI_)), w); }
+    if (W / H < .95 && P > 4.6 && P < 5.7) { const w = suave(4.62, 4.80, P) * suave(5.66, 5.48, P), f = suave(.08, .90, avance4), lejos = 1 - .36 * suave(.52, .80, W / H), n = pl.U.uNave.value, x = (n.x - 1.2) * (1 - f); tmp.copy(PI_).add(V(x - 2.4 * (1 - .5 * f), 7.4 + 17 * f * lejos, 12.5 + 21 * f * lejos)); pos.lerp(tmp, w); quat.slerp(mira(tmp, V(x + .5 * (1 - f), .3 - 2.4 * f, 0).add(PI_)), w); }
     cam.position.copy(pos); cam.quaternion.copy(quat);
     // el cuadro se corre para dejarle lugar al texto; en teléfono, hacia arriba
     const cx = angosto ? (P > 2.6 && P < 3.6 ? .035 * suave(2.6, 2.9, P) * suave(3.6, 3.4, P) : 0) : corr, cy = angosto ? (.17 * (1 - suave(.5, .7, P) * suave(.98, .76, P)) * suave(6.74, 6.6, P)) : 0;
