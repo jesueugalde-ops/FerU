@@ -11,22 +11,37 @@
   // cada escena mide lo que mide en la pantalla de verdad
   var esc = $$('.parada').slice(0, 8), cierre = $('.cierre'), T = [];
   function mide() { T = esc.map(function (e) { return e.getBoundingClientRect().top + scrollY; }); T.push(esc[7].getBoundingClientRect().bottom + scrollY); }
-  function meta() { var j = 0; while (j < 7 && scrollY >= T[j + 1]) j++; return lim(j + (scrollY - T[j]) / (T[j + 1] - T[j]), 0, 8); }
-  function altura(S) { var j = Math.min(7, Math.floor(S)); return T[j] + (S - j) * (T[j + 1] - T[j]) + (S >= 8 ? innerHeight * .35 : 0); }
+  // la primera escena dura más: entras por la visera, adentro el viaje te espera a que elijas, y sigues
+  var PASO = [[0, 0], [.36, .553], [.70, .567], [1, 1]];
+  function dobla(x, a, b) { for (var i = 1; i < PASO.length - 1 && x > PASO[i][a]; i++); var p = PASO[i - 1], q = PASO[i]; return p[b] + (q[b] - p[b]) * (x - p[a]) / (q[a] - p[a]); }
+  function meta() { var j = 0; while (j < 7 && scrollY >= T[j + 1]) j++; var x = lim(j + (scrollY - T[j]) / (T[j + 1] - T[j]), 0, 8); return x < 1 ? dobla(x, 0, 1) : x; }
+  function altura(S) { if (S < 1) S = dobla(S, 1, 0); var j = Math.min(7, Math.floor(S)); return T[j] + (S - j) * (T[j + 1] - T[j]) + (S >= 8 ? innerHeight * .35 : 0); }
   function mapa(S) { return S <= 6.42 ? S : S < 7.42 ? 6.42 : S - 1; }
 
   // los cuadros: en qué avance entra cada uno y a qué escena pertenece (se acercan juntos)
   var ENTRA = [.66, .95, 1.06, 1.17, 1.30, 1.72, 2.2, 2.68, 2.95, 3.08, 3.66, 4.25, 4.60, 4.84, 4.97, 5.12, 5.30, 5.72, 6.02, 6.12, 6.26, 6.62, 7.66, 7.90];
-  var GRUPO = [[0, .8, 1.045], [.66, 1.72, 1.06], [1.72, 2.68, 1.12], [2.68, 3.66, 1.07], [3.66, 4.6, 1.10], [4.6, 5.72, 1.05], [5.72, 7.66, 1.06], [7.66, 8.1, 1.05]];
+  var GRUPO = [[0, .8, 1], [.66, 1.72, 1.06], [1.72, 2.68, 1.12], [2.68, 3.66, 1.07], [3.66, 4.6, 1.10], [4.6, 5.72, 1.05], [5.72, 7.66, 1.06], [7.66, 8.1, 1.05]];
   var DE = [1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7];
   var caja = document.createElement('div'); caja.className = 'cuadros'; caja.setAttribute('aria-hidden', 'true');
   var poster = $('.espera'); poster.parentNode.insertBefore(caja, poster.nextSibling); var pim = poster.querySelector('img');
   var ims = ENTRA.map(function (_, i) { var m = new Image(); m.alt = ''; m.decoding = 'async'; m.onload = function () { m.va = 1; pide(); }; caja.appendChild(m); return m; });
+  // el acercamiento a la visera: seis fotos que crecen con la medida exacta de la cámara
+  var ES = [0, .32, .40, .46, .51, .56], EN = [0, .32, .40, .46, .51, .524], en = ES.map(function (_, i) { if (!i) { pim.va = 1; return pim; } var m = new Image(); m.alt = ''; m.decoding = 'async'; m.className = 'en'; m.onload = function () { m.va = 1; pide(); }; caja.insertBefore(m, ims[0]); return m; });
+  function lugar(S) { var g = D[forma].e, i = 1; while (i < g.length - 1 && S > g[i][0]) i++; var a = g[i - 1], b = g[i], t = (S - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] * Math.pow(b[3] / a[3], t)]; }
+  function acerca(hay) {
+    var i, u = 0, o = [], d = D[forma], k = Math.max(W / d.w, H / d.h), an = d.w * k, al = d.h * k, ox = (W - an) / 2, q = lugar(Math.min(S, .62));
+    for (i = 0; i < 6; i++) { o[i] = en[i].va && (!quieto.matches || !i || i === 5) ? (i ? suave(EN[i], EN[i] + .022, S) : 1) : 0; if (o[i] >= .999) u = i; }
+    for (i = 0; i < 6; i++) {
+      var m = en[i], ve = hay && i >= u && o[i] > .004; m.style.visibility = ve ? 'visible' : 'hidden'; m.style.opacity = ve ? o[i].toFixed(3) : 0; if (!ve) continue;
+      var a = lugar(ES[i]), z = quieto.matches ? 1 : Math.max(1, q[2] / a[2]), x = ox + q[0] * an - z * (ox + a[0] * an), y = q[1] * al - z * a[1] * al; if (z === 1) x = y = 0;
+      m.style.transform = 'translate(' + lim(x, W - z * W, 0).toFixed(1) + 'px,' + lim(y, H - z * H, 0).toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
+    }
+  }
   var forma = '', W = 0, H = 0, S = 0, activa = true, corre = false;
-  function escoge() { var a = innerWidth / innerHeight, f = a <= .6 ? 't' : a <= .95 ? 'i' : 'c'; if (f !== forma) { forma = f; ims.forEach(function (m) { m.va = 0; m.removeAttribute('src'); m.dataset.s = ''; }); } }
+  function escoge() { var a = innerWidth / innerHeight, f = a <= .6 ? 't' : a <= .95 ? 'i' : 'c'; if (f !== forma) { forma = f; ims.forEach(function (m) { m.va = 0; m.removeAttribute('src'); m.dataset.s = ''; }); en.forEach(function (m, i) { if (i) { m.va = 0; m.src = 'img/v/' + f + '/e' + i + '.webp'; } }); } }
   function carga(i) { var m = ims[i]; if (m && !m.dataset.s) { m.dataset.s = 1; m.src = 'img/v/' + forma + '/' + (i < 10 ? '0' : '') + i + '.webp'; } }
 
-  var textos = $$('.parada .txt'), piezas = $$('.pieza'), velo = $('.velo'), botones = $$('.orbita button'), plumas = $$('.penacho path'), paradas = [0, 1.4, 2.1, 3.02, 4.1, 5.45, 6.36, 7.14, 8];
+  var textos = $$('.parada .txt'), dentro = $('.dentro'), piezas = $$('.pieza'), velo = $('.velo'), botones = $$('.orbita button'), plumas = $$('.penacho path'), paradas = [0, 1.4, 2.1, 3.02, 4.1, 5.45, 6.36, 7.14, 8];
   function visto(el, o) { el.style.opacity = o.toFixed(3); el.style.visibility = o > .01 ? 'visible' : 'hidden'; }
 
   function pinta() {
@@ -37,7 +52,7 @@
       var ve = i >= ult && op[i] > .004; ims[i].style.opacity = ve ? op[i].toFixed(3) : 0; ims[i].style.visibility = ve ? 'visible' : 'hidden'; ims[i].style.willChange = ve ? 'transform,opacity' : 'auto';
       if (ve) { g = GRUPO[DE[i]]; f = quieto.matches ? 1 : 1 + (g[2] - 1) * lim((S - g[0]) / (g[1] - g[0]), 0, 1); ims[i].style.transform = 'scale(' + f.toFixed(4) + ')'; }
     }
-    pim.style.visibility = ult >= 0 ? 'hidden' : 'visible'; pim.style.transform = quieto.matches ? '' : 'scale(' + (1 + .06 * lim(S / .7, 0, 1)).toFixed(4) + ')';
+    acerca(ult < 0);
     for (i = 0; i < n; i++) if (S > ENTRA[i] - .8 && S < ENTRA[i] + .9) carga(i);
 
     // etiquetas: su lugar viene medido de cada cuadro
@@ -52,8 +67,9 @@
   // esto vale igual con 3D y sin 3D
   function comunes(S, P) {
     var ve = 0; textos.forEach(function (x, j) {
-      var o = j === 8 ? suave(7.78, 7.96, S) * suave(.52, .92, cierre.getBoundingClientRect().top / innerHeight) : j === 7 ? suave(6.66, 6.94, S) * suave(7.60, 7.44, S) : j === 0 ? suave(.50, .26, P) : suave(j - .32, j - .04, P) * suave(j + .62, j + .44, P) * (j === 6 ? 1 - suave(6.38, 6.54, S) : 1);
+      var o = j === 8 ? suave(7.78, 7.96, S) * suave(.52, .92, cierre.getBoundingClientRect().top / innerHeight) : j === 7 ? suave(6.66, 6.94, S) * suave(7.60, 7.44, S) : j === 0 ? suave(.32, .14, S) : suave(j - .32, j - .04, P) * suave(j + .62, j + .44, P) * (j === 6 ? 1 - suave(6.38, 6.54, S) : 1);
       visto(x, o); x.style.pointerEvents = o < .4 ? 'none' : ''; if (j < 8) ve = Math.max(ve, o); });
+    var od = suave(.475, .542, S) * suave(.70, .61, S); visto(dentro, od); dentro.style.pointerEvents = od < .4 ? 'none' : '';
     velo.style.opacity = ve.toFixed(3);
     var i = lim(Math.round(S - .08), 0, 8); if (raiz.dataset.i !== String(i)) { raiz.dataset.i = i; botones.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
     plumas.forEach(function (m, k) { m.classList.toggle('va', P > k + .96); });
@@ -72,6 +88,7 @@
 
   function va(y) { scrollTo({ top: y, behavior: quieto.matches ? 'auto' : 'smooth' }); }
   botones.forEach(function (b, j) { b.addEventListener('click', function () { va(altura(paradas[j])); }); });
+  var entrar = document.getElementById('entrar'); if (entrar) entrar.addEventListener('click', function () { va(altura(.56)); });
   var volver = document.getElementById('volver'); if (volver) volver.addEventListener('click', function () { va(0); });
 
   var base = self.base = { comunes: comunes, meta: meta, mapa: mapa, altura: altura, mide: mide,
