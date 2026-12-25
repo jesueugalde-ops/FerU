@@ -41,7 +41,7 @@ async function arranca() {
   const BH = V(0, -1.5, -60), RS = 1.6;
   const rtE = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
   const inc = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.10, 0, -.30)));
-  const uE = { uCielo: { value: cielo }, uInvP: { value: cam.projectionMatrixInverse }, uInvV: { value: cam.matrixWorld }, uOjo: { value: cam.position }, uBH: { value: BH }, uRs: { value: RS }, uT: { value: 0 }, uHay: { value: 1 }, uLuz: { value: 1 }, uInc: { value: inc } };
+  const uE = { uCielo: { value: cielo }, uInvP: { value: cam.projectionMatrixInverse }, uInvV: { value: cam.matrixWorld }, uOjo: { value: cam.position }, uBH: { value: BH }, uRs: { value: RS }, uT: { value: 0 }, uHay: { value: 1 }, uLuz: { value: 1 }, uInc: { value: inc }, uPix: { value: .02 } };
   const pant = new THREE.BufferGeometry(); pant.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
   const eFondo = new THREE.Scene(), camF = new THREE.Camera();
   const tri = new THREE.Mesh(pant, new THREE.ShaderMaterial({ vertexShader: S.ESPACIO_V, fragmentShader: S.ESPACIO_F, uniforms: uE, depthTest: false, depthWrite: false })); tri.frustumCulled = false; eFondo.add(tri);
@@ -200,7 +200,10 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
   let W = 0, H = 0, nivel = 0, angosto = false;
   // si el equipo va lento, primero se ahorra en el fondo; la figura nunca baja de la resolución de la pantalla
   const NIV = self.captura ? [{ d: 2, e: .9, m: 4, n: 1 }] : chico ? [{ d: 1.6, e: .50, m: 2, n: 1 }, { d: 1.35, e: .42, m: 2, n: .7 }, { d: 1.2, e: .36, m: 2, n: .5 }] : [{ d: 1.5, e: .55, m: 4, n: 1 }, { d: 1.25, e: .50, m: 2, n: .7 }, { d: 1.15, e: .42, m: 2, n: .5 }];
-  const mide = () => { W = innerWidth; H = lienzo.clientHeight || innerHeight; angosto = W / H < .95; const nv = NIV[nivel], dpr = Math.max(1, Math.min(devicePixelRatio || 1, nv.d)); r.setPixelRatio(dpr); r.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); for (const q of [comp.renderTarget1, comp.renderTarget2]) if (q.samples !== nv.m) { q.samples = nv.m; q.dispose(); } const e = nv.e * (chico ? .8 : 1); rtE.setSize(Math.round(W * dpr * e), Math.round(H * dpr * e)); cam.aspect = W / H; menos(nv.n); };
+  // el hoyo negro es pura luz fina: en su escena, el fondo se dibuja con detalle completo y baja solo si el aparato no alcanza
+  const EH = self.captura ? [2] : [1.25, 1, .8, .64]; let eF = 1, hN = !self.captura && innerWidth * innerHeight > 7e5 ? 1 : 0, alt = 0;
+  const lienzoF = (hoyo) => { const e = hoyo ? Math.max(eF, self.captura ? 2 : Math.min(EH[hN], devicePixelRatio || 1)) : eF, w = Math.round(W * e), h = Math.round(H * e); if (rtE.width !== w || rtE.height !== h) { rtE.setSize(w, h); alt = 0; } uE.uPix.value = 2 * Math.tan(cam.fov * Math.PI / 360) / h * cam.position.distanceTo(BH) / RS; };
+  const mide = () => { W = innerWidth; H = lienzo.clientHeight || innerHeight; angosto = W / H < .95; const nv = NIV[nivel], dpr = Math.max(1, Math.min(devicePixelRatio || 1, nv.d)); r.setPixelRatio(dpr); r.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); for (const q of [comp.renderTarget1, comp.renderTarget2]) if (q.samples !== nv.m) { q.samples = nv.m; q.dispose(); } eF = dpr * nv.e * (chico ? .8 : 1); cam.aspect = W / H; menos(nv.n); };
   mide(); addEventListener('resize', mide);
 
   // dos puntos del traje: i, en la foto de Fernando; l, en el explorador
@@ -285,13 +288,15 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
         const g = suave(6.52, 6.64, S1), k = suave(6.62, 6.84, S1); foto.style.setProperty('--r', (40 + 92 * g + 900 * k).toFixed(0) + 'px'); foto.style.setProperty('--s', (26 + 330 * k).toFixed(0) + 'px'); } }
     guia.comunes(S1, P);
 
-    r.setRenderTarget(rtE); const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.render(eFondo, camF); r.toneMapping = tm; r.setRenderTarget(null); comp.render(dt);
+    const hoyo = uE.uHay.value > .01; lienzoF(hoyo);
+    if (!hoyo || !hN || self.sinBucle || (alt = !alt)) { r.setRenderTarget(rtE); const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.render(eFondo, camF); r.toneMapping = tm; r.setRenderTarget(null); }
+    comp.render(dt);
   }
 
 
   await r.compileAsync(escena, cam).catch(() => {}); avance(1);
   cuadro(0, .016); guia.cede();
-  self.viaje = { nivel(n) { nivel = n; mide(); }, ver(p, t = 8) { S1 = p; P = mapa(p); ratonS.set(0, 0); prim = true; cuadro(t, .016); prim = true; cuadro(t, .016); }, mide, altura, punto(x, y) { const w = casco.localToWorld(V(x, y, .9)).project(cam); return [(w.x * .5 + .5) * W, (-w.y * .5 + .5) * H]; }, deShot(fx, fy) { const v = V(fx * 2 - 1, 1 - fy * 2, .5).unproject(cam).sub(cam.position); const k = (casco.position.z + .9 * casco.scale.z - cam.position.z) / v.z; return casco.worldToLocal(cam.position.clone().addScaledVector(v, k)).toArray(); } };
+  self.viaje = { nivel(n) { nivel = n; mide(); }, hoyo(n) { hN = n; }, ver(p, t = 8) { S1 = p; P = mapa(p); ratonS.set(0, 0); prim = true; cuadro(t, .016); prim = true; cuadro(t, .016); }, mide, altura, punto(x, y) { const w = casco.localToWorld(V(x, y, .9)).project(cam); return [(w.x * .5 + .5) * W, (-w.y * .5 + .5) * H]; }, deShot(fx, fy) { const v = V(fx * 2 - 1, 1 - fy * 2, .5).unproject(cam).sub(cam.position); const k = (casco.position.z + .9 * casco.scale.z - cam.position.z) / v.z; return casco.worldToLocal(cam.position.clone().addScaledVector(v, k)).toArray(); } };
   if (self.sinBucle) return;
 
   // 60 cuadros por segundo al deslizar. Si la persona está leyendo, la mitad. Si el cierre ya lo tapa, ninguno
@@ -306,6 +311,7 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
     // una pausa de casi un segundo es una ventana oculta, no un aparato lento
     if (ms > 900) { mu = []; tm = 0; lento = 0; return; } if (quieta) return; mu.push(ms); tm += ms; if (mu.length < 40 && (tm < 1500 || mu.length < 5)) return;
     const med = mu.sort((a, b) => a - b)[mu.length >> 1]; mu = []; tm = 0;   // la mitad de los cuadros tardó menos que esto
+    if (med > 21 && uE.uHay.value > .01 && hN < EH.length - 1) { hN++; return; }
     if (med > 21 && nivel < NIV.length - 1) { nivel++; mide(); return; }
     lento = med > (chico ? 34 : 42) ? lento + 1 : 0; if (lento > 2 || med > 150) suelta3d();   // tres veces seguidas, para no soltarlo por un tropiezo
   };

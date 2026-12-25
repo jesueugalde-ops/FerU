@@ -49,14 +49,14 @@ void main(){
 export const ESPACIO_V = /* glsl */`varying vec2 vU;void main(){vU=position.xy;gl_Position=vec4(position.xy,1.,1.);}`;
 export const ESPACIO_F = /* glsl */`
 varying vec2 vU;
-uniform samplerCube uCielo;uniform mat4 uInvP,uInvV;uniform vec3 uOjo,uBH;uniform float uRs,uT,uHay,uLuz;uniform mat3 uInc;
+uniform samplerCube uCielo;uniform mat4 uInvP,uInvV;uniform vec3 uOjo,uBH;uniform float uRs,uT,uHay,uLuz,uPix;uniform mat3 uInc;
 ${RUIDO}
 vec4 disco(vec3 c,vec3 v){
   float r=length(c.xz);if(r<2.35||r>8.2)return vec4(0.);
   float t=(r-2.35)/5.85,a=atan(c.z,c.x)-uT*.22;
   vec3 o=vec3(cos(a),sin(a),0.);
-  float n=ruido(vec3(r*4.6,o.xy*2.6))*.55+ruido(vec3(r*13.,o.xy*4.5+3.))*.30+ruido(vec3(r*31.,o.xy*7.))*.15;
-  float dens=smoothstep(0.,.05,t)*pow(1.-t,1.35)*(.22+1.5*n*n);
+  float n=ruido(vec3(r*4.6,o.xy*2.6))*.55+mix(.5,ruido(vec3(r*13.,o.xy*4.5+3.)),smoothstep(.09,.03,uPix))*.30+mix(.5,ruido(vec3(r*31.,o.xy*7.)),smoothstep(.034,.012,uPix))*.15;   // las vetas más finas que un punto de la pantalla se borran: si no, parpadean
+  float fil=uPix/max(abs(normalize(v).y),.03)/5.85,dens=smoothstep(0.,max(.05,min(fil*2.2,.30)),t)*pow(1.-t,1.35)*(.22+1.5*n*n);
   vec3 giro=normalize(vec3(-c.z,0.,c.x));
   float dop=pow(clamp(1.+.52*dot(giro,-normalize(v)),.2,2.),2.8);
   vec3 col=mix(vec3(1.,.90,.70),vec3(1.,.52,.16),smoothstep(0.,.32,t));
@@ -68,7 +68,7 @@ void main(){
   vec3 col=vec3(0.),salida=rd;float alfa=0.;
   if(uHay>.001){
     vec3 p=uInc*((uOjo-uBH)/uRs),v=uInc*rd;const float R=14.;
-    float b=-dot(p,v),d2=dot(p,p)-b*b;
+    float b=-dot(p,v),d2=dot(p,p)-b*b,imp=sqrt(max(d2,0.)),fw=max(fwidth(imp),1e-4);vec3 p0=p;
     if(d2<R*R&&(b>0.||dot(p,p)<R*R)){
       p+=v*max(0.,b-sqrt(R*R-d2));
       vec3 hh=cross(p,v);float h2=dot(hh,hh),rm=99.;bool cae=false;int cr=0;
@@ -79,9 +79,11 @@ void main(){
         float dt=clamp(r*.13,.05,1.1);dt=min(dt,abs(p.y)*.6+.11);
         v+=-1.5*h2*p/(r2*r2*r)*dt;
         vec3 np=p+v*dt;
-        if(np.y*p.y<0.){vec4 k=disco(mix(p,np,p.y/(p.y-np.y)),v);if(cr>0)k*=smoothstep(1.505,1.545,rm);cr++;col+=(1.-alfa)*k.rgb;alfa+=(1.-alfa)*k.a;if(alfa>.97)break;}
+        if(np.y*p.y<0.){vec4 k=disco(mix(p,np,p.y/(p.y-np.y)),v);if(cr>0)k*=smoothstep(2.63,2.72,imp);cr++;col+=(1.-alfa)*k.rgb;alfa+=(1.-alfa)*k.a;if(alfa>.97)break;}
         p=np;
       }
+      // el anillo de luz: más delgado que un punto, así que se dibuja con su grueso exacto y sale continuo
+      {float an=max(.014,fw*.95),q=(imp-2.62)/an;vec3 pl=normalize(p0+v*b);col+=(1.-alfa)*vec3(1.,.80,.50)*exp(-q*q)*min(1.,.030/an)*(1.25+.75*pl.x);}
       if(cae)alfa=1.;
       col+=vec3(1.,.55,.2)*.018*exp(-max(rm-1.5,0.)*.75)*(1.-alfa);
       col*=uHay;alfa*=uHay;
