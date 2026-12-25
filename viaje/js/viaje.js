@@ -292,7 +292,7 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
   if (self.sinBucle) return;
 
   // 60 cuadros por segundo al deslizar. Si la persona está leyendo, la mitad. Si el cierre ya lo tapa, ninguno
-  let ult = performance.now(), mueve = ult, par = 0, y0 = scrollY, mu = [], fuera = false; const cierre = document.querySelector('.cierre');
+  let ult = performance.now(), mueve = ult, par = 0, y0 = scrollY, mu = [], tm = 0, lento = 0, fuera = false; const cierre = document.querySelector('.cierre');
   const toca = () => { mueve = performance.now(); }; addEventListener('scroll', toca, { passive: true }); addEventListener('pointermove', toca, { passive: true }); addEventListener('resize', toca);
   lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); suelta3d(); });
   const suelta3d = () => { if (fuera) return; fuera = true; foto.style.visibility = 'hidden'; guia.sigue(); };
@@ -300,9 +300,11 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
     if (fuera) return; requestAnimationFrame(bucle); const ms = ah - ult; ult = ah; if (document.hidden) { mu = []; return; }
     const quieta = ah - mueve > 900; if (cierre.getBoundingClientRect().top < -innerHeight * .36) return; if (quieta && (par ^= 1)) return;
     const dt = Math.min(.06, (quieta ? 2 : 1) * ms / 1000); S1 += (meta() - S1) * (quieto.matches ? 1 : 1 - Math.exp(-dt * 4.2)); P = mapa(S1); cuadro(ah / 1000, dt);
-    if (quieta) return; mu.push(ms); if (mu.length < 40) return;
-    const med = mu.sort((a, b) => a - b)[20]; mu = [];   // la mitad de los cuadros tardó menos que esto
-    if (med > 21 && nivel < NIV.length - 1) { nivel++; mide(); } else if (med > (chico ? 34 : 45)) suelta3d();
+    // una pausa de casi un segundo es una ventana oculta, no un aparato lento
+    if (ms > 900) { mu = []; tm = 0; lento = 0; return; } if (quieta) return; mu.push(ms); tm += ms; if (mu.length < 40 && (tm < 1500 || mu.length < 5)) return;
+    const med = mu.sort((a, b) => a - b)[mu.length >> 1]; mu = []; tm = 0;   // la mitad de los cuadros tardó menos que esto
+    if (med > 21 && nivel < NIV.length - 1) { nivel++; mide(); return; }
+    lento = med > (chico ? 34 : 45) ? lento + 1 : 0; if (lento > 2 || med > 150) suelta3d();   // tres veces seguidas, para no soltarlo por un tropiezo
   };
   requestAnimationFrame(bucle);
 }

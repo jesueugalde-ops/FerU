@@ -34,7 +34,7 @@
     // de atrás para adelante: solo se dibujan el cuadro de arriba y el que se está yendo
     for (i = 0; i < n; i++) { op[i] = ims[i].va ? suave(ENTRA[i] - .035, ENTRA[i] + .035 + (DE[i] !== DE[i - 1] ? .05 : 0), S) : 0; if (op[i] >= .999) ult = i; }
     for (i = 0; i < n; i++) {
-      var ve = i >= ult && op[i] > .004; ims[i].style.opacity = ve ? op[i].toFixed(3) : 0; ims[i].style.visibility = ve ? 'visible' : 'hidden';
+      var ve = i >= ult && op[i] > .004; ims[i].style.opacity = ve ? op[i].toFixed(3) : 0; ims[i].style.visibility = ve ? 'visible' : 'hidden'; ims[i].style.willChange = ve ? 'transform,opacity' : 'auto';
       if (ve) { g = GRUPO[DE[i]]; f = quieto.matches ? 1 : 1 + (g[2] - 1) * lim((S - g[0]) / (g[1] - g[0]), 0, 1); ims[i].style.transform = 'scale(' + f.toFixed(4) + ')'; }
     }
     pim.style.visibility = ult >= 0 ? 'hidden' : 'visible'; pim.style.transform = quieto.matches ? '' : 'scale(' + (1 + .06 * lim(S / .7, 0, 1)).toFixed(4) + ')';
