@@ -11,7 +11,7 @@ Páginas de Fer Ugalde · Fer U e Innovación Humana.
 | Directores de agencia | https://jesueugalde-ops.github.io/FerU/directores.html |
 | Agentes de seguros | https://jesueugalde-ops.github.io/FerU/agentes.html |
 | Líder de negocio | https://jesueugalde-ops.github.io/FerU/negocio.html |
-| Promotoría | https://jesueugalde-ops.github.io/FerU/promotoria.html |
+| Promotoría | https://jesueugalde-ops.github.io/ADC-Docs/promotoria.html |
 | Evaluación Espejo | https://jesueugalde-ops.github.io/FerU/mapa.html |
 
 Textos, fotos y diseño: © Fer Ugalde. Todos los derechos reservados.
