@@ -13,5 +13,6 @@ Páginas de Fer Ugalde · Fer U e Innovación Humana.
 | Líder de negocio | https://jesueugalde-ops.github.io/FerU/negocio.html |
 | Promotoría | https://jesueugalde-ops.github.io/ADC-Docs/promotoria.html |
 | Evaluación Espejo | https://jesueugalde-ops.github.io/FerU/mapa.html |
+| Invitación de un ex alumno | https://jesueugalde-ops.github.io/FerU/invitacion.html |
 
 Textos, fotos y diseño: © Fer Ugalde. Todos los derechos reservados.
