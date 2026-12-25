@@ -125,7 +125,7 @@ export const ESTRELLA_F = /* glsl */`varying float vA,vS;void main(){gl_FragColo
 
 // Partículas: de los pilares (ideas) al plano
 export const POLVO_V = /* glsl */`
-attribute vec3 aPlano,aCol,aColP;attribute float aS,aN;uniform float uM,uT,uPx,uAp,uSale,uG;uniform vec3 uNave;varying vec3 vC;varying float vA;
+attribute vec3 aPlano,aCol,aColP;attribute float aS,aN;uniform float uM,uT,uPx,uAp,uSale,uG,uMas;uniform vec3 uNave;varying vec3 vC;varying float vA;
 ${RUIDO}
 void main(){
   float k=smoothstep(0.,1.,clamp(uM*1.7-aS*.7,0.,1.));
@@ -137,14 +137,14 @@ void main(){
   p+=normalize(n+1e-4)*(1.-uAp)*(6.+16.*aS);
   vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;
   float d=-m.z;gl_PointSize=clamp(uPx*mix(.055+.10*aS*aS*aS,.050+.03*aS,k)/max(d,.4),1.,26.);
-  float es=mix(1.,.030+.45*step(.975,az.y),k);vC=mix(mix(aCol,vec3(.36,.22,.09),k)*es,aColP*(.55+1.9*exp(-max(uG-aN-.05,0.)*22.)),z);vA=uAp*uSale*smoothstep(.6,3.,d);
+  float es=mix(1.,.030+.45*step(.975,az.y),k);vC=mix(mix(aCol,vec3(.36,.22,.09),k)*es,aColP*(.55+1.9*exp(-max(uG-aN-.05,0.)*22.)),z)*uMas;vA=uAp*uSale*smoothstep(.6,3.,d);
 }`;
 export const POLVO_F = /* glsl */`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d);gl_FragColor=vec4(vC*a*vA,1.);}`;
 
 export const GAS_V = /* glsl */`
-attribute vec3 aCol;attribute float aS;uniform float uPx,uAp,uM,uT;varying vec3 vC;varying float vS;
+attribute vec3 aCol;attribute float aS;uniform float uPx,uAp,uM,uT,uGas;varying vec3 vC;varying float vS;
 void main(){vec3 p=position;p.x+=sin(uT*.07+aS*20.)*.3;vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;
-  gl_PointSize=min(uPx*(1.7+2.6*aS)/max(-m.z,1.),420.);vC=aCol*uAp*(1.-smoothstep(0.,.55,uM))*smoothstep(2.,8.,-m.z);vS=aS;}`;
+  gl_PointSize=min(uPx*(1.7+2.6*aS)/max(-m.z,1.),420.);vC=aCol*uGas*uAp*(1.-smoothstep(0.,.55,uM))*smoothstep(2.,8.,-m.z);vS=aS;}`;
 export const GAS_F = /* glsl */`varying vec3 vC;varying float vS;${RUIDO}
 void main(){vec2 q=gl_PointCoord-.5;float d=length(q);if(d>.5)discard;float n=fbm(vec3(q*4.5,vS*50.));
   gl_FragColor=vec4(vC*pow(smoothstep(.5,0.,d),1.5)*smoothstep(.28,.75,n)*.5,1.);}`;

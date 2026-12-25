@@ -14,13 +14,13 @@ const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = (a, b, v) => { const t = lim((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const raiz = document.documentElement, lienzo = document.getElementById('cielo');
-const barra = document.querySelector('.carga i');
-const avance = (n) => barra && (barra.style.transform = `scaleX(${n})`);
+const guia = self.base;   // los textos, el avance y los cuadros viven en base.js
+const avance = () => {};
 let semilla = 7; const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
 const gauss = () => Math.sqrt(-2 * Math.log(azar() + 1e-6)) * Math.cos(6.2832 * azar());
 
 async function arranca() {
-  const chico = innerWidth < 760;
+  const chico = innerWidth < 760 && !self.captura;
   const r = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' });
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .05, 400);
@@ -119,7 +119,7 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
 
   /* ---------- 3 y 4 · DE LAS IDEAS AL PLANO ---------- */
   const PI_ = V(60, 0, 130), ideas = new THREE.Group(); ideas.position.copy(PI_); escena.add(ideas);
-  const N = chico ? 26000 : 62000, uP = { uM: { value: 0 }, uT: uE.uT, uPx: { value: 900 }, uAp: { value: 0 }, uSale: { value: 1 } };
+  const N = chico ? 26000 : 62000, uP = { uM: { value: 0 }, uT: uE.uT, uPx: { value: 900 }, uAp: { value: 0 }, uSale: { value: 1 }, uMas: { value: 1 }, uGas: { value: 1 } }; let menosP, menosG; const menos = (f) => { menosP(f); menosG(f); };
   const pl = plano({ uT: uE.uT, oro, oroHondo, obsid, luzOro, marcoRombo, pinta }); ideas.add(pl.g); uP.uG = pl.U.uG; uP.uNave = pl.U.uNave; let avance4 = 0;
   { const a = new Float32Array(N * 3), b = new Float32Array(N * 3), ca = new Float32Array(N * 3), cb = new Float32Array(N * 3), s = new Float32Array(N), nc = new Float32Array(N), c = new THREE.Color();
     const col = [ // pilares: base x, z, alto, radio, inclinación
@@ -143,10 +143,10 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
       b.set([px, py, pz_], i * 3); c.setRGB(1, .70, .32).multiplyScalar(g * .20); cb.set([c.r, c.g, c.b], i * 3);
     }
     const g = new THREE.BufferGeometry(); const at = (n, v, k) => g.setAttribute(n, new THREE.BufferAttribute(v, k)); at('position', a, 3); at('aPlano', b, 3); at('aCol', ca, 3); at('aColP', cb, 3); at('aS', s, 1); at('aN', nc, 1);
-    const p = new THREE.Points(g, new THREE.ShaderMaterial({ vertexShader: S.POLVO_V, fragmentShader: S.POLVO_F, uniforms: uP, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); p.frustumCulled = false; ideas.add(p);
+    const p = new THREE.Points(g, new THREE.ShaderMaterial({ vertexShader: S.POLVO_V, fragmentShader: S.POLVO_F, uniforms: uP, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); p.frustumCulled = false; ideas.add(p); menosP = (f) => { g.setDrawRange(0, Math.round(N * f)); uP.uMas.value = 1 / Math.sqrt(f); };
     const G = 120, ga = new Float32Array(G * 3), gc = new Float32Array(G * 3), gs = new Float32Array(G); for (let i = 0; i < G; i++) { const j = Math.floor(azar() * N); ga.set([a[j * 3] + gauss() * 1.6, a[j * 3 + 1] + gauss() * 1.2, a[j * 3 + 2] - 1 - azar() * 5], i * 3); const h = (a[j * 3 + 1] + 7) / 15; c.setRGB(.60, .24, .07).lerp(new THREE.Color(.05, .11, .26), lim(1 - h * 1.1)); c.multiplyScalar(.42); gc.set([c.r, c.g, c.b], i * 3); gs[i] = azar(); }
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(ga, 3)); gg.setAttribute('aCol', new THREE.BufferAttribute(gc, 3)); gg.setAttribute('aS', new THREE.BufferAttribute(gs, 1));
-    const gas = new THREE.Points(gg, new THREE.ShaderMaterial({ vertexShader: S.GAS_V, fragmentShader: S.GAS_F, uniforms: uP, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); gas.frustumCulled = false; gas.renderOrder = -1; ideas.add(gas);
+    const gas = new THREE.Points(gg, new THREE.ShaderMaterial({ vertexShader: S.GAS_V, fragmentShader: S.GAS_F, uniforms: uP, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); gas.frustumCulled = false; gas.renderOrder = -1; ideas.add(gas); menosG = (f) => { gg.setDrawRange(0, Math.round(G * f)); uP.uGas.value = 1 / f; };
   }
   /* ---------- 5 · LA TIERRA ---------- */
   const TI = PI_.clone().add(V(0, -31.6, -62)), tierra = new THREE.Group(); tierra.position.copy(TI); escena.add(tierra);
@@ -191,31 +191,26 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
   const enRuta = (P) => { let i = 0; while (i < K.length - 2 && P > K[i + 1].P) i++; const a = K[i], b = K[i + 1], t = suave(a.P, b.P, P); pos.lerpVectors(a.p, b.p, t); quat.slerpQuaternions(a.q, b.q, t); corr = a.x + (b.x - a.x) * t; cam.fov = a.f + (b.f - a.f) * t; };
 
   /* ---------- salida ---------- */
-  const comp = new EffectComposer(r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: chico ? 2 : 4 }));
+  const comp = new EffectComposer(r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
   const brillo = new UnrealBloomPass(new THREE.Vector2(4, 4), .42, .50, .98), fin = new ShaderPass(S.FINAL);
+  { const m = brillo.setSize.bind(brillo); brillo.setSize = (w, h) => m(w * .5, h * .5); }   // el brillo es borroso por naturaleza: a la mitad se ve igual y cuesta la cuarta parte
   comp.addPass(new RenderPass(escena, cam)); comp.addPass(brillo); comp.addPass(new OutputPass()); comp.addPass(fin);
   let W = 0, H = 0, nivel = 0, angosto = false;
   // si el equipo va lento, primero se ahorra en el fondo; la figura nunca baja de la resolución de la pantalla
-  const NIV = [{ d: 1.6, e: .62, m: 4 }, { d: 1.25, e: .50, m: 4 }, { d: 1, e: .46, m: 4 }, { d: 1, e: .34, m: 2 }];
-  const mide = () => { W = innerWidth; H = lienzo.clientHeight || innerHeight; angosto = W / H < .95; const nv = NIV[nivel], dpr = Math.max(1, Math.min(devicePixelRatio || 1, nv.d)); r.setPixelRatio(dpr); r.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); for (const q of [comp.renderTarget1, comp.renderTarget2]) if (q.samples !== (chico ? 2 : nv.m)) { q.samples = chico ? 2 : nv.m; q.dispose(); } const e = nv.e * (chico ? .8 : 1); rtE.setSize(Math.round(W * dpr * e), Math.round(H * dpr * e)); cam.aspect = W / H; };
+  const NIV = self.captura ? [{ d: 2, e: .9, m: 4, n: 1 }] : chico ? [{ d: 1.6, e: .50, m: 2, n: 1 }, { d: 1.35, e: .42, m: 2, n: .7 }, { d: 1.2, e: .36, m: 0, n: .5 }] : [{ d: 1.5, e: .55, m: 4, n: 1 }, { d: 1.25, e: .50, m: 2, n: .7 }, { d: 1, e: .46, m: 2, n: .55 }, { d: 1, e: .36, m: 0, n: .4 }];
+  const mide = () => { W = innerWidth; H = lienzo.clientHeight || innerHeight; angosto = W / H < .95; const nv = NIV[nivel], dpr = Math.max(1, Math.min(devicePixelRatio || 1, nv.d)); r.setPixelRatio(dpr); r.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); for (const q of [comp.renderTarget1, comp.renderTarget2]) if (q.samples !== nv.m) { q.samples = nv.m; q.dispose(); } const e = nv.e * (chico ? .8 : 1); rtE.setSize(Math.round(W * dpr * e), Math.round(H * dpr * e)); cam.aspect = W / H; menos(nv.n); };
   mide(); addEventListener('resize', mide);
 
   // dos puntos del traje: i, en la foto de Fernando; l, en el explorador
   const ANC = [{ i: [446, 335], l: [0.01756, 0.46204, 0.90004] }, { i: [446, 635], l: [-0.01802, -1.02614, 0.89996] }], pantalla = ({ l }) => { const w = casco.localToWorld(V(...l)).project(cam); return [(w.x * .5 + .5) * W, (-w.y * .5 + .5) * H]; };
   const eti = [...document.querySelectorAll('.pieza[data-p]')].map((el) => ({ el, g: pz[el.dataset.p], al: el.dataset.p === 'marca' ? V(0, 1.55, 0) : el.dataset.p === 'equipo' ? V(-.50, -.72, 0) : el.dataset.p === 'familia' ? V(0, .87, 0) : V(0, -.42, 0) }));
-  const capas = [...document.querySelectorAll('.pieza[data-c]')].map((el, i) => ({ el, i, al: V(...per.al[el.dataset.c]) })), marcas = [...document.querySelectorAll('.penacho path')];
-  const CA = PI_.clone().add(V(0, .86, -18.4)), paradas = [0, 1.4, 2.1, 3.06, 4.1, 5.2, 6.36, 7.14, 8];
-  const botones = [...document.querySelectorAll('.orbita button')], textos = [...document.querySelectorAll('.parada .txt')], velo = document.querySelector('.velo');
+  const capas = [...document.querySelectorAll('.pieza[data-c]')].map((el, i) => ({ el, i, al: V(...per.al[el.dataset.c]) }));
+  const CA = PI_.clone().add(V(0, .86, -18.4));
   const raton = new THREE.Vector2(), ratonS = new THREE.Vector2();
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') raton.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
-  // cada escena mide lo que mide en la pantalla de verdad; así las barras del teléfono no desfasan los textos
-  const esc = [...document.querySelectorAll('.parada')].slice(0, 8); let TO = [];
-  const mideE = () => { TO = esc.map((e) => e.getBoundingClientRect().top + scrollY); const u = esc[7].getBoundingClientRect(); TO.push(u.bottom + scrollY); };
-  mideE(); addEventListener('resize', mideE); addEventListener('load', mideE); document.fonts?.ready.then(mideE);
-  const meta = () => { let j = 0; while (j < 7 && scrollY >= TO[j + 1]) j++; return lim(j + (scrollY - TO[j]) / (TO[j + 1] - TO[j]), 0, 8); };
-  const altura = (S) => { const j = Math.min(7, Math.floor(S)); return TO[j] + (S - j) * (TO[j + 1] - TO[j]) + (S >= 8 ? innerHeight * .35 : 0); }, cierre = document.querySelector('.cierre');
+  const { meta, altura, mapa } = guia;
   // S es el avance de la página; P, el del viaje. Mientras aparece Fernando, el viaje se queda quieto detrás de él
-  const mapa = (S) => S <= 6.42 ? S : S < 7.42 ? 6.42 : S - 1, foto = document.querySelector('.fer');
+  const foto = document.querySelector('.fer'); foto.src = foto.dataset.src;
   const ant = V(0, 0, 0), vel = V(0, 0, 0), tmp = V(0, 0, 0); let S1 = meta(), P = mapa(S1), prim = true;
 
   function cuadro(t, dt) {
@@ -278,34 +273,38 @@ const vuelo = new THREE.Group(), suelta = A.suelta; suelta.rotation.z = Math.PI 
       vuelo.visible = ve || cae; if (ve) { const al = 5, hh = Math.tan(cam.fov * Math.PI / 360) * al, ww = hh * W / H, a = f * f * (3 - 2 * f), des = angosto ? .0 : cx * 2; const x = THREE.MathUtils.lerp(-1.15, .90, a) , y = -.75 + 1.60 * Math.pow(a, 1.5) + Math.sin(a * 6.3) * .13;
         vuelo.position.set((x - des) * ww, (y - cy * 2) * hh, -al).applyMatrix4(cam.matrixWorld); vuelo.quaternion.copy(cam.quaternion); vuelo.rotateZ(1.2 - a * 1.9 + Math.sin(a * 9) * .35); vuelo.rotateY(Math.sin(a * 8) * .9); vuelo.scale.setScalar(THREE.MathUtils.lerp(angosto ? .62 : .95, .10, a * a) * suave(0, .12, f)); A.US.uOp.value = 1; }
       if (cae) { const a = rm ? .8 : (t * .045) % 1, k = suave(0, .1, a) * suave(1, .9, a); vuelo.position.copy(HO).add(V((angosto ? .1 : -1.3) + Math.sin(a * 11) * .45, 4.2 - a * 4.0, -8.6)); vuelo.quaternion.identity(); vuelo.rotateZ(1.15 + Math.sin(a * 11 + 1) * .55); vuelo.rotateY(a * 5); vuelo.scale.setScalar(angosto ? .45 : .62); A.US.uOp.value = k * suave(6.76, 6.95, P); }
-      marcas.forEach((m, k) => m.classList.toggle('va', P > k + .96)); }
+    }
     hogar.g.visible = P > 6.7; if (hogar.g.visible) { hogar.U.uOp.value = suave(6.74, 6.9, P); hogar.pon(W / H, angosto ? 56.8 : 40, P, H, rm); }
-    const i = Math.min(8, Math.max(0, Math.round(S1 - .08))); if (raiz.dataset.i !== String(i)) { raiz.dataset.i = i; botones.forEach((b, j) => b.toggleAttribute('aria-current', j === i)); }
     // Fernando: su traje se encima con el del explorador, punto por punto. Primero se aclara la visera, después se va el casco
     { const o = suave(6.50, 6.62, S1) * suave(7.60, 7.42, S1); foto.style.opacity = o.toFixed(3); foto.style.visibility = o > .01 ? 'visible' : 'hidden';
       if (o > .01) { const [ax, ay] = pantalla(ANC[0]), [bx, by] = pantalla(ANC[1]), L = ANC[1].i[1] - ANC[0].i[1], c = (by - ay) / L, n = -(bx - ax) / L, z = 1 + (angosto ? .20 : .05) * suave(6.90, 7.30, S1), sube = angosto ? -.055 * H * suave(6.90, 7.30, S1) : 0, ix = ANC[0].i[0], iy = ANC[0].i[1];
         foto.style.transform = `matrix(${c * z},${n * z},${-n * z},${c * z},${ax - (c * ix - n * iy) * z},${ay - (n * ix + c * iy) * z + sube})`;
         const g = suave(6.52, 6.64, S1), k = suave(6.62, 6.84, S1); foto.style.setProperty('--r', (40 + 92 * g + 900 * k).toFixed(0) + 'px'); foto.style.setProperty('--s', (26 + 330 * k).toFixed(0) + 'px'); } }
-    let ve = 0; textos.forEach((x, j) => { const o = j === 8 ? suave(6.78, 6.96, P) * suave(.52, .92, cierre.getBoundingClientRect().top / innerHeight) : j === 7 ? suave(6.66, 6.94, S1) * suave(7.60, 7.44, S1) : j === 0 ? suave(.50, .26, P) : suave(j - .32, j - .04, P) * suave(j + .62, j + .44, P) * (j === 6 ? 1 - suave(6.38, 6.54, S1) : 1); x.style.opacity = o.toFixed(3); x.style.pointerEvents = o < .4 ? 'none' : ''; if (j < 8) ve = Math.max(ve, o); }); velo.style.opacity = ve.toFixed(3);
+    guia.comunes(S1, P);
 
     r.setRenderTarget(rtE); const tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.render(eFondo, camF); r.toneMapping = tm; r.setRenderTarget(null); comp.render(dt);
   }
 
-  botones.forEach((b, j) => b.addEventListener('click', () => scrollTo({ top: altura(paradas[j]), behavior: quieto.matches ? 'auto' : 'smooth' })));
-  document.getElementById('volver')?.addEventListener('click', () => scrollTo({ top: 0, behavior: quieto.matches ? 'auto' : 'smooth' }));
 
   await r.compileAsync(escena, cam).catch(() => {}); avance(1);
-  cuadro(0, .016); raiz.classList.add('listo');
+  cuadro(0, .016); guia.cede();
   self.viaje = { nivel(n) { nivel = n; mide(); }, ver(p, t = 8) { S1 = p; P = mapa(p); ratonS.set(0, 0); prim = true; cuadro(t, .016); prim = true; cuadro(t, .016); }, mide, altura, punto(x, y) { const w = casco.localToWorld(V(x, y, .9)).project(cam); return [(w.x * .5 + .5) * W, (-w.y * .5 + .5) * H]; }, deShot(fx, fy) { const v = V(fx * 2 - 1, 1 - fy * 2, .5).unproject(cam).sub(cam.position); const k = (casco.position.z + .9 * casco.scale.z - cam.position.z) / v.z; return casco.worldToLocal(cam.position.clone().addScaledVector(v, k)).toArray(); } };
   if (self.sinBucle) return;
 
-  let ult = performance.now(), cuenta = 0, suma = 0;
+  // 60 cuadros por segundo al deslizar. Si la persona está leyendo, la mitad. Si el cierre ya lo tapa, ninguno
+  let ult = performance.now(), mueve = ult, par = 0, y0 = scrollY, mu = [], fuera = false; const cierre = document.querySelector('.cierre');
+  const toca = () => { mueve = performance.now(); }; addEventListener('scroll', toca, { passive: true }); addEventListener('pointermove', toca, { passive: true }); addEventListener('resize', toca);
+  lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); suelta3d(); });
+  const suelta3d = () => { if (fuera) return; fuera = true; foto.style.visibility = 'hidden'; guia.sigue(); };
   const bucle = (ah) => {
-    requestAnimationFrame(bucle); const dt = Math.min(.06, (ah - ult) / 1000); suma += ah - ult; ult = ah; if (document.hidden) { suma = cuenta = 0; return; }
-    S1 += (meta() - S1) * (quieto.matches ? 1 : 1 - Math.exp(-dt * 4.2)); P = mapa(S1); cuadro(ah / 1000, dt);
-    if (++cuenta === 45) { const ms = suma / 45; if (ms > 42 && nivel < 3) { nivel++; mide(); } cuenta = suma = 0; }
+    if (fuera) return; requestAnimationFrame(bucle); const ms = ah - ult; ult = ah; if (document.hidden) { mu = []; return; }
+    const quieta = ah - mueve > 900; if (cierre.getBoundingClientRect().top < -innerHeight * .36) return; if (quieta && (par ^= 1)) return;
+    const dt = Math.min(.06, (quieta ? 2 : 1) * ms / 1000); S1 += (meta() - S1) * (quieto.matches ? 1 : 1 - Math.exp(-dt * 4.2)); P = mapa(S1); cuadro(ah / 1000, dt);
+    if (quieta) return; mu.push(ms); if (mu.length < 40) return;
+    const med = mu.sort((a, b) => a - b)[20]; mu = [];   // la mitad de los cuadros tardó menos que esto
+    if (med > 21 && nivel < NIV.length - 1) { nivel++; mide(); } else if (med > (chico ? 34 : 45)) suelta3d();
   };
   requestAnimationFrame(bucle);
 }
 const uFuego = { value: 0 };
-arranca().catch((e) => { console.error(e); raiz.classList.add('listo', 'sin3d'); });
+arranca().catch((e) => { console.warn('Sin 3D: sigue la versión ligera', e); raiz.dataset.modo = 'ligero'; raiz.classList.add('sin3d'); });
