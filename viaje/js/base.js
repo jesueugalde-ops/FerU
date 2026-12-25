@@ -95,7 +95,7 @@
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', todo); addEventListener('load', todo); if (document.fonts && document.fonts.ready) document.fonts.ready.then(todo);
 
   function va(y) { scrollTo({ top: y, behavior: quieto.matches ? 'auto' : 'smooth' }); }
-  botones.forEach(function (b, j) { b.addEventListener('click', function () { va(altura(paradas[j])); }); });
+  var nombre; botones.forEach(function (b, j) { b.addEventListener('click', function () { va(altura(paradas[j])); botones.forEach(function (o) { o.classList.toggle('toca', o === b); }); clearTimeout(nombre); nombre = setTimeout(function () { b.classList.remove('toca'); }, 2400); }); });
   var entrar = document.getElementById('entrar'); if (entrar) entrar.addEventListener('click', function () { va(altura(.56)); });
   var volver = document.getElementById('volver'); if (volver) volver.addEventListener('click', function () { va(0); });
 
