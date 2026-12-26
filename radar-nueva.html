@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu radar de 12 áreas · Innovación Humana</title>
+<meta name="description" content="La página que abrimos juntos en tu Sesión de Mapeo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060608">
+<meta property="og:title" content="Tu radar de 12 áreas">
+<meta property="og:description" content="La página que abrimos juntos en tu Sesión de Mapeo.">
+<meta property="og:image" content="https://jesueugalde-ops.github.io/FerU/img/og-rombo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C9A84C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--n:#060608;--b:#F6F6F2;--g:#C9C9C2;--o:#C9A84C;--v:#E8C97A;--l:rgba(201,168,76,.34);--se:'Cormorant Garamond',Georgia,serif;--sa:Montserrat,system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-variant-numeric:lining-nums!important}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 620px at 82% 0,#1b140a,transparent 70%) no-repeat,var(--n);color:var(--b);font:400 16px/1.65 var(--sa);font-variant-numeric:lining-nums;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+a{color:var(--v);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--v);outline-offset:4px}
+header{display:flex;align-items:center;gap:12px;height:64px;padding-inline:clamp(20px,4vw,56px);border-bottom:1px solid var(--l);font:500 12.5px var(--sa);letter-spacing:.18em}
+header svg{width:26px;height:26px}
+#preguntas:not([hidden]){min-height:0}main{flex:1;width:min(1180px,100% - 40px);margin-inline:auto;padding-block:clamp(28px,5vh,64px)}
+h1,h2,h3{font-family:var(--se);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,66px);line-height:1.04}h1 em{color:var(--v)}
+.lead{margin-top:14px;font:400 clamp(19px,1.6vw,23px)/1.5 var(--se);color:#DCDCD6;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px;border:1px solid var(--o);border-radius:40px;background:linear-gradient(120deg,#E8C97A,#C9A84C);color:#14100a;font:600 14px var(--sa);letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center}
+.btn.dos{background:none;color:var(--v)}
+.liga{min-height:44px;border:0;background:none;color:var(--g);font:400 15px var(--sa);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.liga:disabled{opacity:.35;cursor:default}
+/* Acuerdos */
+.ac{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,84px);align-items:start}
+.ac ol{list-style:none;border-bottom:1px solid var(--l)}
+.ac ol li{position:relative;padding:15px 0 15px 44px;border-top:1px solid var(--l);color:var(--g);line-height:1.55}
+.ac ol li::before{content:'';position:absolute;left:5px;top:24px;width:11px;height:11px;rotate:45deg;border:1.5px solid var(--o)}
+.ac ol b{display:block;font:500 23px/1.25 var(--se);color:var(--b)}
+.campo{display:block;margin-top:26px}.campo span{display:block;font-size:15px;color:var(--g)}
+.campo input{width:100%;max-width:440px;min-height:50px;margin-top:4px;border:0;border-bottom:1px solid var(--o);background:none;color:var(--b);font:400 25px var(--se);border-radius:0}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;margin-top:18px;padding:16px 18px;border:1px solid var(--l);background:#ffffff08;cursor:pointer;line-height:1.55}
+.chk input{width:26px;height:26px;accent-color:#E8C97A;cursor:pointer}
+.chk small{display:block;font-size:14px;color:var(--g)}
+.ac .btn{margin-top:26px}
+.falta{min-height:24px;margin-top:12px;color:#F0B27A;font-size:15px}
+/* Preguntas */
+.pr{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.avance{display:flex;align-items:center;gap:16px;margin-bottom:24px;font-size:15px;color:var(--g)}
+.avance i{flex:1;height:2px;background:linear-gradient(90deg,var(--v),var(--v)) no-repeat 0 0/var(--p,0%) 100%,#C9A84C38;transition:background-size .5s}
+.pr h2{font-size:clamp(34px,3.7vw,54px);line-height:1.06;color:var(--v)}.pr h2:focus{outline:0}
+.q{margin-top:14px;min-height:4.3em;font:400 clamp(21px,1.8vw,26px)/1.42 var(--se);color:var(--b);text-wrap:pretty}
+.num{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:22px}
+.num button{min-height:54px;border:1px solid var(--l);background:#ffffff08;color:var(--b);font:500 18px var(--sa);cursor:pointer;transition:background .2s,color .2s}
+.num button:hover{border-color:var(--v)}.num [aria-pressed=true]{background:var(--v);border-color:var(--v);color:#14100a}
+.ex{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--g)}
+.pie-q{display:flex;justify-content:space-between;gap:16px;margin-top:20px}
+.radar svg{display:block;width:100%;height:auto;overflow:visible}
+.radar .aro{fill:none;stroke:#C9A84C;stroke-opacity:.36}.radar .eje{stroke:#C9A84C;stroke-opacity:.26}
+.radar .fig{fill:#E8C97A2b;stroke:var(--v);stroke-width:2.4;stroke-linejoin:round}
+.radar circle{fill:var(--v)}.radar text{font:400 15px var(--sa);fill:var(--g)}.radar text.hoy{fill:var(--v);font-weight:600}
+/* Resultado */
+.re{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:20px}
+.prom{display:flex;align-items:baseline;gap:14px}.prom b{font:400 clamp(66px,7vw,104px)/1 var(--se);color:var(--v)}.prom span{color:var(--g)}
+.re p.t{margin-top:16px;font:400 clamp(20px,1.6vw,23px)/1.5 var(--se)}
+.sec{margin-top:clamp(44px,6vw,80px)}.sec h2{font-size:clamp(32px,3.2vw,46px)}
+.sec>p{max-width:42em;margin-top:10px;color:var(--g)}
+.esp{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,64px);margin-top:22px}
+.esp li{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--l);color:var(--g);font-size:15.5px;line-height:1.35}
+.esp b{display:block;margin-bottom:7px;font:500 27px/1 var(--se);color:var(--b)}.esp span:last-child{text-align:right}
+.esp i{justify-self:center;width:11px;height:11px;rotate:45deg;border:1.5px solid var(--o)}
+.esp .lejos i{background:var(--v)}.esp .lejos b{color:var(--v)}
+.lista{list-style:none;columns:2;column-gap:clamp(28px,4vw,64px);margin-top:20px}
+.lista li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--l);break-inside:avoid;color:var(--g)}.lista b{color:var(--v);font-weight:600}
+.acc{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+footer{padding:26px clamp(20px,4vw,56px) 34px;border-top:1px solid var(--l);color:#B9B9B2;font-size:14px;line-height:1.6}
+footer p{max-width:62em;margin-inline:auto;text-align:center}
+@media(min-width:861px) and (max-height:640px){main{padding-block:22px}header{height:54px}.avance{margin-bottom:12px}.pr h2{font-size:36px}.q{min-height:3.6em;margin-top:8px;font-size:20px}.num{margin-top:12px}.num button{min-height:46px}.pie-q{margin-top:8px}.pr .radar{max-width:calc(100vh - 96px);margin-inline:auto;width:100%}}
+@media(max-width:860px){.ac,.pr,.re{grid-template-columns:minmax(0,1fr)}.pr{gap:14px}.pr .radar{max-width:min(300px,25svh);width:100%;margin-inline:auto;order:-1}.pr .radar text{display:none}.num{grid-template-columns:repeat(5,1fr)}.q{min-height:4.4em;margin-top:8px}.num{margin-top:12px}.pie-q{margin-top:6px}.avance{margin-bottom:8px}main{padding-top:18px}.re .radar text{font-size:24px;fill:var(--v)}.re .radar{order:-1}.esp{grid-template-columns:1fr}.acc .btn,.ac .btn{width:100%}}
+@media(max-width:560px){.lista{columns:1}header{font-size:11px;letter-spacing:.12em}.chk{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="16,2 30,16 16,30 2,16" stroke="#C9A84C" stroke-width="1.5"/><polygon points="16,6 26,16 16,26 6,16" stroke="#E8C97A" stroke-opacity=".6"/><circle cx="16" cy="16" r="3.5" fill="#C9A84C"/></svg>INNOVACIÓN HUMANA</header>
+<main>
+<section id="acuerdos" class="ac">
+  <div><h1>Antes de empezar, <em>nuestros acuerdos</em></h1><p class="lead">Son cinco y se leen en un minuto. Si algo no te queda claro, pregúntame ahora: estoy aquí contigo.</p></div>
+  <form id="f" novalidate>
+    <ol>
+      <li><b>Esto no es terapia</b>Es acompañamiento. No te diagnostico ni sustituyo a un profesional de la salud, y no aplica la confidencialidad legal que hay entre un paciente y su terapeuta.</li>
+      <li><b>Tus respuestas son delicadas</b>Pueden tocar tu salud, tu pareja, tus creencias y tu dinero. Puedes saltarte la pregunta que quieras.</li>
+      <li><b>Son para acompañarte, no para venderse</b>No vendo ni comparto tu información con fines comerciales. Puedes pedirme verla, corregirla o borrarla cuando quieras.</li>
+      <li><b>La inteligencia artificial, solo si tú quieres</b>Me ayuda a preparar tus sesiones, con un código en lugar de tu nombre. No te diagnostica ni decide por ti. Si dices que no, trabajamos igual.</li>
+      <li><b>No te prometo un resultado</b>Los resultados varían de una persona a otra. El camino es tuyo.</li>
+    </ol>
+    <label class="campo"><span>Tu nombre</span><input id="nombre" autocomplete="name" maxlength="60"></label>
+    <label class="chk"><input type="checkbox" id="si"><span>Acepto estos acuerdos, los <a href="terminos.html" target="_blank" rel="noopener">términos</a> y el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>, y doy permiso a Fernando Ugalde de usar mis respuestas, también las delicadas, para acompañarme. Soy mayor de 18 años.</span></label>
+    <label class="chk"><input type="checkbox" id="ia"><span>También acepto que use inteligencia artificial para leer mi radar.<small>Opcional. Puedes cambiar de opinión cuando quieras.</small></span></label>
+    <button class="btn" type="submit">Acepto y empiezo</button>
+    <p class="falta" id="falta" role="status"></p>
+  </form>
+</section>
+<section id="preguntas" class="pr" hidden>
+  <div>
+    <p class="avance"><span id="van"></span><i id="barra"></i></p>
+    <h2 id="area" tabindex="-1"></h2><p class="q" id="q"></p>
+    <div class="num" id="num" role="group" aria-label="Califica del 1 al 10"></div>
+    <p class="ex"><span>1, lo más bajo</span><span>10, lo más alto</span></p>
+    <p class="pie-q"><button class="liga" id="atras" type="button">Regresar</button><button class="liga" id="salta" type="button">Prefiero no contestar</button></p>
+  </div>
+  <div class="radar" id="r1" aria-hidden="true"></div>
+</section>
+<section id="resultado" hidden>
+  <h1 id="titulo" tabindex="-1"></h1>
+  <p class="lead">Es una fotografía de hoy, no una calificación de quién eres.</p>
+  <div class="re"><div class="radar" id="r2"></div><div><p class="prom"><b id="prom"></b><span>promedio, del 1 al 10</span></p><div id="lectura"></div></div></div>
+  <div class="sec"><h2>Tus espejos</h2><p>Lo que ves afuera es reflejo de lo que pasa adentro. Por eso cada área tiene su pareja. Donde hay 3 puntos o más de distancia, pregúntate: ¿qué tiene que ver una con la otra?</p><ul class="esp" id="esp"></ul></div>
+  <div class="sec"><h2>Tus 12 áreas</h2><ol class="lista" id="lista"></ol></div>
+  <div class="sec"><h2>Llévate tu radar</h2><p>Tus respuestas viven solo en esta pantalla. Si la cierras, se borran: descarga tu PDF antes de salir.</p>
+  <div class="acc"><button class="btn" type="button" id="pdf">Descargar mi PDF</button><a class="btn dos" id="avisa" target="_blank" rel="noopener">Enviarle a Fernando mi aceptación</a><button class="liga" type="button" id="corrige">Corregir mis respuestas</button></div>
+  <p class="falta" id="estado" role="status"></p></div>
+</section>
+</main>
+<footer><p>Innovación Humana ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: <a href="tel:8009112000">800 911 2000</a>, las 24 horas.<br><a href="aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Términos del servicio</a></p></footer>
+<script>
+/* Tu radar. Nada se guarda ni se envía desde esta página: todo vive en la pantalla hasta que se cierra. */
+(function(){'use strict';
+var VERSION='26-dic-2026, segunda';
+const DATA = {
+  personal: {
+    label: "Personal", short:"P", color:"var(--personal)", hex:"#C8993A",
+    note: "Aplica a cualquier persona, tenga o no un negocio.",
+    areas: [
+      {t:"Energía", q:"¿Con cuánta energía llegas al final de un día normal?"},
+      {t:"Seguridad", q:"¿Con cuánta seguridad decides algo importante sin que nadie más te lo apruebe?"},
+      {t:"Amor propio", q:"¿Qué tan en paz estás con quien eres, aunque hoy no logres nada nuevo?"},
+      {t:"Carácter", q:"¿Qué tanto cumples lo que te prometes a ti?"},
+      {t:"Propósito", q:"¿Qué tan claro tienes para qué te levantas cada día?"},
+      {t:"Vida social", q:"¿Qué tanto puedes ser tú con la gente que te rodea?"},
+      {t:"Inteligencia", q:"¿Qué tanto usas lo que ya sabes y lo que ya viviste cuando tienes un problema?"},
+      {t:"Pareja", q:"¿Qué tan en paz estás con tu vida de pareja hoy, tengas o no una relación?"},
+      {t:"Profesión", q:"¿Qué tanto de ti hay en el trabajo que haces hoy?"},
+      {t:"Calidad de vida", q:"¿Qué tanto te alcanza la semana para ti y para los tuyos?"},
+      {t:"Visión de vida", q:"¿Qué tan clara ves la vida que quieres en cinco años?"},
+      {t:"Finanzas", q:"¿Qué tan en paz estás con tu dinero, más allá de cuánto ganas?"}
+    ]
+  },
+  profesional: {
+    label: "Profesional", short:"PR", color:"var(--profesional)", hex:"#5588CC",
+    note: "Aplica sobre todo si diriges un negocio o un equipo.",
+    areas: [
+      {t:"Estabilidad Emocional bajo Presión", q:"¿Sostienes tu ritmo y tu claridad aunque la semana de trabajo sea difícil?"},
+      {t:"Seguridad y Autoridad Serena", q:"¿Tu autoridad como profesional nace de tu propia convicción, sin necesitar que otros la confirmen?"},
+      {t:"Honorabilidad y Alineación con tu Palabra", q:"¿Tu palabra profesional vale lo que dices que vale — cumples lo que prometes?"},
+      {t:"Responsabilidad sobre tus Resultados", q:"¿Asumes tus resultados profesionales sin buscar excusas externas?"},
+      {t:"Claridad de Propósito y Objetivos", q:"¿Tienes claro qué quieres lograr profesionalmente y por qué?"},
+      {t:"Gestión de tu Energía y tus Límites", q:"¿Sabes poner límites reales a tu tiempo y tu energía en el trabajo, o todo te desborda?"},
+      {t:"Comunicación Asertiva con tu Equipo", q:"¿Te comunicas con claridad y firmeza con quienes trabajan contigo?"},
+      {t:"Plan de Acción Diaria / Ejecución", q:"¿Tienes un plan real de lo que harás cada día, o improvisas según la urgencia?"},
+      {t:"Delegación Efectiva", q:"¿Sueltas tareas y confías en otros, o sientes que todo depende de ti?"},
+      {t:"Toma de Decisiones Estratégicas", q:"¿Tomas decisiones importantes con visión de mediano plazo, o solo reaccionas a lo urgente?"},
+      {t:"Retorno de tu Inversión de Tiempo", q:"¿Sientes que el tiempo que le entregas a tu profesión te devuelve resultados que de verdad importan — o se te va la vida trabajando, sin tiempo para ti ni para los tuyos, sin que lo logrado justifique lo que te está costando?"},
+      {t:"Liderazgo y Retención de tu Equipo", q:"¿Las personas que trabajan contigo se quedan y crecen, o hay una fuga constante que no logras frenar?"}
+    ]
+  },
+  comercial: {
+    label: "Comercial", short:"C", color:"var(--comercial)", hex:"#4A9F6A",
+    note: "Aplica sobre todo si vendes, cobras o diriges un modelo comercial.",
+    areas: [
+      {t:"Postura ante el Dinero / Merecimiento", q:"¿Crees genuinamente que mereces cobrar lo que cobras por lo que ofreces?"},
+      {t:"Confianza en el Valor de lo que Ofreces", q:"¿Crees con convicción que lo que vendes tiene un valor real para quien lo recibe?"},
+      {t:"Disposición Real ante el Rechazo y la Negociación", q:"¿Sostienes tu proceso comercial aunque te digan que no, sin tomarlo como algo personal?"},
+      {t:"Responsabilidad sobre tus Resultados Comerciales", q:"¿Asumes tus resultados de venta como tuyos, sin culpar solo al mercado?"},
+      {t:"Claridad de tu Cliente Ideal", q:"¿Tienes claro a quién le hablas, qué necesita y por qué tú eres la respuesta?"},
+      {t:"Dominio de tu Propuesta de Valor / Marca Personal", q:"¿Puedes explicar con seguridad por qué alguien debería elegirte a ti?"},
+      {t:"Estrategia de Marca y Modelo de Ventas", q:"¿Tienes un modelo claro de cómo vendes, o cada venta es un caso distinto sin sistema?"},
+      {t:"Prospección y Generación de Conversaciones", q:"¿Generas conversaciones comerciales de forma constante, o dependen de que alguien te busque?"},
+      {t:"Reclutamiento de Talento Comercial", q:"¿Atraes activamente a personas con potencial comercial y las haces crecer en tu modelo — o tus resultados dependen solo de tus propias manos porque “no hay buena gente”?"},
+      {t:"Cierre y Conversión", q:"¿Cierras las ventas que inicias, o se te quedan a medias con frecuencia?"},
+      {t:"Satisfacción del Cliente y Referidos", q:"¿Tus clientes quedan tan satisfechos que te recomiendan sin que se los pidas — o cada cliente nuevo lo sigues consiguiendo desde cero, sin que los actuales te traigan a los siguientes?"},
+      {t:"Ingresos y Resultados de Venta", q:"¿Qué tan en paz estás con lo que estás generando comercialmente hoy, frente a lo que sabes que puedes generar?"}
+    ]
+  }
+};
+var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Carácter", "Propósito", "Vida social", "Inteligencia", "Pareja", "Profesión", "Calidad de vida", "Visión de vida", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"]};
+var ESP=[[0,11],[1,10],[2,9],[3,8],[4,7],[5,6]];
+var $=function(i){return document.getElementById(i)},h=location.hash.slice(1),dim=DATA[h]?h:'personal',A=DATA[dim].areas,C=CORTO[dim];
+var V=new Array(12).fill(0),k=0,fin=false,acepto=null,espera=0; /* 0 sin contestar, -1 prefirio no contestar */
+function pt(i,r,c){var a=Math.PI*2*i/12-Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]}
+function radar(en,actual){var c=330,R=205,est=innerWidth<861,s='<svg viewBox="'+(est?actual<0?'62 62 536 536':'118 118 424 424':'0 0 660 660')+'" role="img" aria-label="Radar con tus calificaciones">',i,j,p;
+ for(j=1;j<6;j++){p=[];for(i=0;i<12;i++)p.push(pt(i,R*j/5,c).map(function(n){return n.toFixed(1)}).join());s+='<polygon class="aro" points="'+p.join(' ')+'"/>'}
+ for(i=0;i<12;i++){p=pt(i,R,c);s+='<line class="eje" x1="'+c+'" y1="'+c+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'}
+ var q=[];for(i=0;i<12;i++)if(V[i]>0)q.push(pt(i,R*V[i]/10,c).map(function(n){return n.toFixed(1)}));
+ if(q.length>2)s+='<polygon class="fig" points="'+q.join(' ')+'"/>';else if(q.length===2)s+='<polyline class="fig" points="'+q.join(' ')+'"/>';
+ q.forEach(function(z){s+='<circle cx="'+z[0]+'" cy="'+z[1]+'" r="5"/>'});
+ for(i=0;i<12;i++){p=pt(i,R+24,c);var w=est?[String(i+1)]:parte(C[i]),x=p[0],an=Math.abs(x-c)<8?'middle':x>c?'start':'end',y=p[1]+5-(w.length-1)*(p[1]<c?16:i===6?0:8);
+  s+='<text text-anchor="'+an+'"'+(i===actual?' class="hoy"':'')+'>'+w.map(function(t,n){return'<tspan x="'+x.toFixed(1)+'" y="'+(y+n*18).toFixed(1)+'">'+t+'</tspan>'}).join('')+'</text>'}
+ en.innerHTML=s+'</svg>'}
+function parte(t){var p=t.split(' '),a='',b='';if(t.length<13)return[t];p.forEach(function(w){if(!a||!b&&(a+' '+w).trim().length<=13)a=(a+' '+w).trim();else b=(b+' '+w).trim()});return b?[a,b]:[a]}
+/* 1. Acuerdos */
+$('f').addEventListener('submit',function(e){e.preventDefault();var n=$('nombre').value.trim();
+ if(!n){$('falta').textContent='Escribe tu nombre para empezar.';$('nombre').focus();return}
+ if(!$('si').checked){$('falta').textContent='Marca la primera casilla para empezar.';$('si').focus();return}
+ $('falta').textContent='';acepto={n:n,ia:$('ia').checked,f:new Date()};$('acuerdos').hidden=true;abre()});
+/* 2. Una pregunta a la vez */
+for(var n=1;n<11;n++){var b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.v=n;$('num').appendChild(b)}
+$('num').addEventListener('click',function(e){var v=+e.target.dataset.v;if(!v||espera)return;V[k]=v;pinta();espera=setTimeout(sigue,520)});
+$('salta').addEventListener('click',function(){if(!espera){V[k]=-1;sigue()}});
+$('atras').addEventListener('click',function(){if(k&&!espera){k--;pinta(true)}});
+function abre(){$('resultado').hidden=true;$('preguntas').hidden=false;pinta(true);scrollTo(0,0)}
+function sigue(){espera=0;if(k<11){k++;pinta(true)}else final()}
+function pinta(foco){$('van').textContent=(k+1)+' de 12';$('barra').style.setProperty('--p',(k+1)/12*100+'%');$('area').textContent=A[k].t.replace(' / ',' y ');$('q').textContent=A[k].q.replace(/ — (?=o[ ,]|cumples|libre)/g,', ').replace(/ — /g,': ');
+ [].forEach.call($('num').children,function(x){x.setAttribute('aria-pressed',String(+x.dataset.v===V[k]))});$('atras').disabled=!k;radar($('r1'),k);if(foco)$('area').focus({preventScroll:true})}
+/* 3. Resultado */
+function media(a){a=a.filter(function(x){return x>0});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0}
+function lee(){var m=media(V),t=[],a=V.filter(function(x){return x>0}),mn=Math.min.apply(0,a),j=[];
+ if(!a.length)return['Hoy preferiste no contestar. También está bien: lo platicamos.'];
+ t.push(m<=3?'Hoy varias áreas te pesan al mismo tiempo. No es una sentencia: es por dónde empezar a mirar.':m<=6?'Hay estructura, y todavía está en construcción: la sostienes, pero con esfuerzo.':m<=8?'Tienes una base que funciona. El trabajo desde aquí es afinar, no reconstruir.':'Hoy tienes una base firme en la que te puedes apoyar.');
+ V.forEach(function(x,i){if(x===mn)j.push(C[i])});
+ if(mn<9)t.push(j.length===1?'Tu área más baja es '+j[0]+', con '+mn+'. Puede ser un buen lugar para empezar.':j.length<4?'Tus áreas más bajas son '+j.slice(0,-1).join(', ')+' y '+j[j.length-1]+', con '+mn+'. Puede ser un buen lugar para empezar.':'Tienes '+j.length+' áreas con '+mn+', tu calificación más baja.');
+ var s=media(V.slice(0,6)),r=media(V.slice(6));if(s&&r&&s<r-1)t.push('Tus áreas de adentro, de la 1 a la 6, promedian '+s.toFixed(1)+'. Las de afuera, de la 7 a la 12, '+r.toFixed(1)+'. Puede ser que estés sosteniendo lo de afuera con mucho esfuerzo.');
+ return t}
+function val(x){return x>0?String(x):'sin contestar'}
+function final(){fin=true;$('preguntas').hidden=true;$('resultado').hidden=false;$('titulo').textContent='Tu radar, '+acepto.n.split(' ')[0];radar($('r2'),-1);
+ var m=media(V);$('prom').textContent=m?m.toFixed(1):'–';$('lectura').innerHTML='';lee().forEach(function(t){var p=document.createElement('p');p.className='t';p.textContent=t;$('lectura').appendChild(p)});
+ $('esp').innerHTML=ESP.map(function(e){var a=V[e[0]],b=V[e[1]],l=a>0&&b>0&&Math.abs(a-b)>=3;return'<li'+(l?' class="lejos"':'')+'><span><b>'+(a>0?a:'–')+'</b>'+C[e[0]]+'</span><i></i><span><b>'+(b>0?b:'–')+'</b>'+C[e[1]]+'</span></li>'}).join('');
+ $('lista').innerHTML=C.map(function(c,i){return'<li><span>'+(i+1)+'. '+c+'</span><b>'+val(V[i])+'</b></li>'}).join('');
+ $('avisa').href='https://wa.me/525643440676?text='+encodeURIComponent('Hola Fernando, soy '+acepto.n+'. Acepto los acuerdos de mi Sesión de Mapeo (versión '+VERSION+'), los términos y el aviso de privacidad, y te doy permiso de usar mis respuestas, también las delicadas, para acompañarme.\nInteligencia artificial para leer mi radar: '+(acepto.ia?'sí acepto.':'no acepto.')+'\n'+fecha(acepto.f));
+ $('titulo').focus({preventScroll:true});scrollTo(0,0)}
+function fecha(d){return d.toLocaleString('es-MX',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+$('corrige').addEventListener('click',function(){k=0;abre()});
+addEventListener('beforeunload',function(e){if(V.some(function(x){return x>0})&&!guardado){e.preventDefault();e.returnValue=''}});
+/* 4. El PDF se arma aqui mismo, sin mandar nada a ningun lado */
+var guardado=false;
+function hoja(){var W=1240,H=1754,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;
+ var S='"Cormorant Garamond"',M='Montserrat',N='#17130B',G='#4A4335',O='#8A6718';
+ x.fillStyle='#FBFBF8';x.fillRect(0,0,W,H);x.strokeStyle='#C9A84C';x.lineWidth=2;x.strokeRect(38,38,W-76,H-76);
+ function t(s,a,b,f,c,al){x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(s,a,b)}
+ function pf(s,a,b,w,f,c,l){x.font=f;x.fillStyle=c;x.textAlign='left';var r='';s.split(' ').forEach(function(p){if(x.measureText(r+p).width>w){x.fillText(r.trim(),a,b);b+=l;r=''}r+=p+' '});x.fillText(r.trim(),a,b);return b+l}
+ x.save();x.translate(104,112);x.rotate(Math.PI/4);x.strokeRect(-15,-15,30,30);x.fillStyle='#C9A84C';x.fillRect(-4,-4,8,8);x.restore();
+ t('INNOVACIÓN HUMANA',142,119,'500 19px '+M,N);t(acepto.f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-84,119,'400 19px '+M,G,'right');
+ t('El radar de '+acepto.n,84,214,'500 '+(acepto.n.length>26?46:60)+'px '+S,N);t('Una fotografía de hoy, no una calificación de quién eres.',84,254,'italic 500 27px '+S,O);
+ var c=400,d=562,R=205,i,j,p;function q(i,r){var a=Math.PI*2*i/12-Math.PI/2;return[c+r*Math.cos(a),d+r*Math.sin(a)]}
+ x.lineWidth=1.2;for(j=1;j<6;j++){x.beginPath();for(i=0;i<12;i++){p=q(i,R*j/5);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath();x.strokeStyle='#D9CDAA';x.stroke()}
+ for(i=0;i<12;i++){p=q(i,R);x.beginPath();x.moveTo(c,d);x.lineTo(p[0],p[1]);x.stroke()}
+ var z=[];for(i=0;i<12;i++)if(V[i]>0)z.push(q(i,R*V[i]/10));if(z.length>1){x.beginPath();z.forEach(function(e,n){n?x.lineTo(e[0],e[1]):x.moveTo(e[0],e[1])});x.closePath();x.fillStyle='rgba(201,168,76,.3)';x.fill();x.strokeStyle='#A87B25';x.lineWidth=3.5;x.stroke()}
+ z.forEach(function(e){x.beginPath();x.arc(e[0],e[1],6,0,7);x.fillStyle='#A87B25';x.fill()});
+ for(i=0;i<12;i++){p=q(i,R+20);var w=parte(C[i]),al=Math.abs(p[0]-c)<8?'center':p[0]>c?'left':'right',y=p[1]+6-(w.length-1)*(p[1]<d?17:i===6?0:9);w.forEach(function(e,n){t(e,p[0],y+n*20,'500 16.5px '+M,N,al)})}
+ var m=media(V);t(m?m.toFixed(1):'–',800,376,'500 78px '+M,O);t('promedio, del 1 al 10',938,374,'400 18px '+M,G);
+ y=430;lee().forEach(function(e){y=pf(e,800,y,356,'400 19.5px '+M,N,30)+14});
+ x.strokeStyle='#C9A84C';x.lineWidth=1.2;function raya(y){x.beginPath();x.moveTo(84,y);x.lineTo(W-84,y);x.stroke()}
+ y=900;t('Tus espejos',84,y,'500 42px '+S,N);y=pf('Lo que ves afuera es reflejo de lo que pasa adentro. Por eso cada área tiene su pareja. Donde hay 3 puntos o más de distancia, pregúntate: ¿qué tiene que ver una con la otra?',84,y+38,W-168,'400 18.5px '+M,G,28);
+ y+=4;ESP.forEach(function(e){var a=V[e[0]],b=V[e[1]],l=a>0&&b>0&&Math.abs(a-b)>=3;raya(y);x.font='500 18.5px '+M;t((e[0]+1)+'. '+C[e[0]],84,y+37,'500 18.5px '+M,N);t(a>0?a:'–',560,y+40,'600 26px '+M,l?O:N,'right');t(b>0?b:'–',680,y+40,'600 26px '+M,l?O:N);t((e[1]+1)+'. '+C[e[1]],W-84,y+37,'500 18.5px '+M,N,'right');
+  x.save();x.translate(620,y+30);x.rotate(Math.PI/4);x.strokeStyle='#A87B25';x.lineWidth=2;x.strokeRect(-7,-7,14,14);if(l){x.fillStyle='#A87B25';x.fillRect(-7,-7,14,14)}x.restore();x.strokeStyle='#C9A84C';x.lineWidth=1.2;y+=56});raya(y);
+ y+=62;t('Lo que me llevo de hoy',84,y,'500 34px '+S,N);x.strokeStyle='#D9CDAA';for(i=1;i<4;i++)raya(y+i*48);
+ y=1602;raya(y-26);y=pf('Aceptado por '+acepto.n+' el '+fecha(acepto.f)+': acuerdos de la Sesión de Mapeo (versión '+VERSION+'), términos y aviso de privacidad. Inteligencia artificial para leer este radar: '+(acepto.ia?'sí acepta.':'no acepta.'),84,y,W-168,'400 15.5px '+M,G,22);
+ pf('Innovación Humana ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: 800 911 2000, las 24 horas.',84,y+2,W-168,'400 15.5px '+M,G,22);
+ return cv}
+function pdf(cv){var b=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),e=[],o=[],L=0;function s(t){e.push(t);L+=t.length}
+ function obj(t){o.push(L);s(o.length+' 0 obj\n'+t+'\nendobj\n')}
+ s('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R/Lang(es-MX)>>');obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+ obj('<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.length+'>>\nstream\n'+b+'\nendstream');
+ var c='q 595 0 0 842 0 0 cm /I Do Q';obj('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');obj('<</Title(Mi radar)/Producer(Innovacion Humana)>>');
+ var x=L;s('xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+o.map(function(n){return('000000000'+n).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(o.length+1)+'/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+x+'\n%%EOF');
+ var t=e.join(''),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Blob([u],{type:'application/pdf'})}
+$('pdf').addEventListener('click',function(){var B=this,E=$('estado');B.disabled=true;E.textContent='Armando tu PDF…';
+ var F=document.fonts?Promise.all(['500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','500 20px Montserrat'].map(function(f){return document.fonts.load(f)})):Promise.resolve();
+ F.catch(function(){}).then(function(){var d=acepto.f,nom='Mi radar - '+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.pdf',bl=pdf(hoja()),fi=null;
+  function baja(){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);guardado=true;E.textContent='Listo. Búscalo en tus descargas.'}
+  try{fi=new File([bl],nom,{type:'application/pdf'})}catch(_){}
+  if(fi&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fi]}))return navigator.share({files:[fi],title:'Mi radar'}).then(function(){guardado=true;E.textContent='Listo.'},function(e){if(e&&e.name==='AbortError')E.textContent='';else baja()});
+  baja()}).catch(function(){E.textContent='No se pudo armar el PDF en este navegador. Abre esta página en Chrome o Safari.'}).then(function(){B.disabled=false})});
+})();
+</script>
+</body>
+</html>
