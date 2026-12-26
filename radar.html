@@ -239,16 +239,16 @@ const DATA = {
     label: "Agente novel", grupo:"rol",
     areas: [
       {t:"Estabilidad", q:"¿Qué tan constante eres después de una semana sin resultados?"},
-      {t:"Seguridad", q:"¿Qué tanto crees en el valor de lo que ofreces?"},
+      {t:"Seguridad", q:"¿Con cuánta seguridad sigues después de que te dicen que no?"},
       {t:"Entrega", q:"¿Qué tanto cumples también con la parte del trabajo que no te gusta?"},
       {t:"Responsabilidad", q:"¿Qué tanto asumes tus resultados como tuyos?"},
       {t:"Estrategia", q:"¿Qué tan claro tienes a qué tipo de persona le sirves mejor?"},
-      {t:"Dominio", q:"¿Con cuánta seguridad contestas las dudas sobre tus productos?"},
-      {t:"Cartera", q:"¿Qué tan completa está tu lista de personas por contactar?"},
+      {t:"Marca", q:"¿Qué tan fácil te es explicar por qué elegirte a ti?"},
+      {t:"Prospectos", q:"¿Qué tan compatibles contigo son las personas que tienes por contactar?"},
       {t:"Contacto", q:"¿Qué tan seguido empiezas una conversación con un prospecto?"},
-      {t:"Diagnóstico", q:"¿Qué tanto escuchas a la persona antes de hablarle del producto?"},
+      {t:"Detección de necesidades", q:"¿Qué tanto escuchas lo que la persona necesita antes de hablarle del producto?"},
       {t:"Propuesta", q:"¿Qué tan a la medida de cada persona es tu propuesta?"},
-      {t:"Cierre", q:"¿Qué tanto terminan en un pago las propuestas que presentas?"},
+      {t:"Cierre", q:"¿Qué tan seguido cierras la venta de un seguro de vida?"},
       {t:"Referidos", q:"¿Qué tan seguido le pides a un cliente que te presente a alguien?"}
     ]
   },
@@ -260,17 +260,17 @@ const DATA = {
       {t:"Entrega", q:"¿Qué tanto cuidas a tus clientes de años como cuando los conociste?"},
       {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyo lo que pasa con tu cartera?"},
       {t:"Estrategia", q:"¿Qué tan claro es tu plan para hacer crecer tu cartera?"},
-      {t:"Dominio", q:"¿Con cuánta seguridad resuelves un caso complicado?"},
+      {t:"Marca", q:"¿Qué tanto refleja tu marca a la persona que eres hoy?"},
       {t:"Cartera", q:"¿Qué tan bien conoces cómo está hoy toda tu cartera?"},
       {t:"Contacto", q:"¿Qué tan seguido buscas a tus clientes antes de que ellos te llamen?"},
-      {t:"Diagnóstico", q:"¿Qué tanto preguntas por la vida actual de tu cliente, más allá de su póliza?"},
+      {t:"Detección de necesidades", q:"¿Qué tan bien identificas qué otro seguro necesitan los clientes que ya tienes?"},
       {t:"Propuesta", q:"¿Qué tan a la medida de cada cliente es tu propuesta?"},
-      {t:"Cierre", q:"¿Qué tanto logras ampliar la protección de los clientes que ya tienes?"},
+      {t:"Cierre", q:"¿Qué tan constantes son tus cierres de seguros de vida durante el año?"},
       {t:"Referidos", q:"¿Qué tan seguido tus clientes te recomiendan con otras personas?"}
     ]
   }
 };
-var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Responsabilidad", "Propósito", "Confianza", "Comunicación", "Pareja", "Liderazgo", "Calidad de vida", "Familia", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"], "director": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Claridad", "Reclutamiento", "Formación", "Agente novel", "Agente consolidado", "Ventas", "Sucesión"], "gerente": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Formación", "Dominio", "Diagnóstico", "Sesión individual", "Trabajo en campo", "Números", "Gastos médicos", "Seguros de vida"], "reclutador": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Perfil", "Dominio", "Candidatos", "Primera entrevista", "Evaluación", "Segunda entrevista", "Arranque", "Referidos"], "novel": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"], "consolidado": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"]};
+var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Responsabilidad", "Propósito", "Confianza", "Comunicación", "Pareja", "Liderazgo", "Calidad de vida", "Familia", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"], "director": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Claridad", "Reclutamiento", "Formación", "Agente novel", "Agente consolidado", "Ventas", "Sucesión"], "gerente": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Formación", "Dominio", "Diagnóstico", "Sesión individual", "Trabajo en campo", "Números", "Gastos médicos", "Seguros de vida"], "reclutador": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Perfil", "Dominio", "Candidatos", "Primera entrevista", "Evaluación", "Segunda entrevista", "Arranque", "Referidos"], "novel": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Marca", "Prospectos", "Contacto", "Detección de necesidades", "Propuesta", "Cierre", "Referidos"], "consolidado": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Marca", "Cartera", "Contacto", "Detección de necesidades", "Propuesta", "Cierre", "Referidos"]};
 var ESP=[[0,11],[1,10],[2,9],[3,8],[4,7],[5,6]];
 var $=function(i){return document.getElementById(i)},h=location.hash.slice(1),dim=DATA[h]?h:'personal',A=DATA[dim].areas,C=CORTO[dim];
 $('cual').textContent=DATA[dim].label;if(dim!=='personal')$('toca').textContent='Pueden tocar tu trabajo, tu dinero y cómo te sientes.';$('jefe').hidden=DATA[dim].grupo!=='equipo';
