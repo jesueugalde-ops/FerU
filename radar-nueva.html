@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tu radar de 12 áreas · Innovación Humana</title>
-<meta name="description" content="La página que abrimos juntos en tu Sesión de Mapeo.">
+<meta name="description" content="La página que abrimos juntos en tu sesión.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060608">
 <meta property="og:title" content="Tu radar de 12 áreas">
-<meta property="og:description" content="La página que abrimos juntos en tu Sesión de Mapeo.">
+<meta property="og:description" content="La página que abrimos juntos en tu sesión.">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/FerU/img/og-rombo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C9A84C'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@ body{background:radial-gradient(900px 620px at 82% 0,#1b140a,transparent 70%) no
 a{color:var(--v);text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--v);outline-offset:4px}
 header{display:flex;align-items:center;gap:12px;height:64px;padding-inline:clamp(20px,4vw,56px);border-bottom:1px solid var(--l);font:500 12.5px var(--sa);letter-spacing:.18em}
-header svg{width:26px;height:26px}
+header svg{width:26px;height:26px;flex:none}#cual{margin-left:auto;letter-spacing:.02em;font-size:14px;color:var(--v);text-align:right;line-height:1.25}
 #preguntas:not([hidden]){min-height:0}main{flex:1;width:min(1180px,100% - 40px);margin-inline:auto;padding-block:clamp(28px,5vh,64px)}
 h1,h2,h3{font-family:var(--se);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(38px,4.6vw,66px);line-height:1.04}h1 em{color:var(--v)}
@@ -84,15 +84,15 @@ footer p{max-width:62em;margin-inline:auto;text-align:center}
 </style>
 </head>
 <body>
-<header><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="16,2 30,16 16,30 2,16" stroke="#C9A84C" stroke-width="1.5"/><polygon points="16,6 26,16 16,26 6,16" stroke="#E8C97A" stroke-opacity=".6"/><circle cx="16" cy="16" r="3.5" fill="#C9A84C"/></svg>INNOVACIÓN HUMANA</header>
+<header><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="16,2 30,16 16,30 2,16" stroke="#C9A84C" stroke-width="1.5"/><polygon points="16,6 26,16 16,26 6,16" stroke="#E8C97A" stroke-opacity=".6"/><circle cx="16" cy="16" r="3.5" fill="#C9A84C"/></svg>INNOVACIÓN HUMANA<span id="cual"></span></header>
 <main>
 <section id="acuerdos" class="ac">
   <div><h1>Antes de empezar, <em>nuestros acuerdos</em></h1><p class="lead">Son cinco y se leen en un minuto. Si algo no te queda claro, pregúntame ahora: estoy aquí contigo.</p></div>
   <form id="f" novalidate>
     <ol>
       <li><b>Esto no es terapia</b>Es acompañamiento. No te diagnostico ni sustituyo a un profesional de la salud, y no aplica la confidencialidad legal que hay entre un paciente y su terapeuta.</li>
-      <li><b>Tus respuestas son delicadas</b>Pueden tocar tu salud, tu pareja, tus creencias y tu dinero. Puedes saltarte la pregunta que quieras.</li>
-      <li><b>Son para acompañarte, no para venderse</b>No vendo ni comparto tu información con fines comerciales. Puedes pedirme verla, corregirla o borrarla cuando quieras.</li>
+      <li><b>Tus respuestas son delicadas</b><span id="toca">Pueden tocar tu salud, tu pareja, tus creencias y tu dinero.</span> Puedes saltarte la pregunta que quieras.</li>
+      <li><b>Son para acompañarte, no para venderse</b>No vendo ni comparto tu información con fines comerciales. Puedes pedirme verla, corregirla o borrarla cuando quieras.<span id="jefe" hidden> Tu director no ve tus respuestas: solo puede ver un resumen del equipo, sin nombres.</span></li>
       <li><b>La inteligencia artificial, solo si tú quieres</b>Me ayuda a preparar tus sesiones, con un código en lugar de tu nombre. No te diagnostica ni decide por ti. Si dices que no, trabajamos igual.</li>
       <li><b>No te prometo un resultado</b>Los resultados varían de una persona a otra. El camino es tuyo.</li>
     </ol>
@@ -131,7 +131,7 @@ footer p{max-width:62em;margin-inline:auto;text-align:center}
 var VERSION='26-dic-2026, segunda';
 const DATA = {
   personal: {
-    label: "Personal", short:"P", color:"var(--personal)", hex:"#C8993A",
+    label: "Mi vida", short:"P", color:"var(--personal)", hex:"#C8993A",
     note: "Aplica a cualquier persona, tenga o no un negocio.",
     areas: [
       {t:"Energía", q:"¿Con cuánta energía llegas al final de un día normal?"},
@@ -152,42 +152,128 @@ const DATA = {
     label: "Profesional", short:"PR", color:"var(--profesional)", hex:"#5588CC",
     note: "Aplica sobre todo si diriges un negocio o un equipo.",
     areas: [
-      {t:"Estabilidad Emocional bajo Presión", q:"¿Sostienes tu ritmo y tu claridad aunque la semana de trabajo sea difícil?"},
-      {t:"Seguridad y Autoridad Serena", q:"¿Tu autoridad como profesional nace de tu propia convicción, sin necesitar que otros la confirmen?"},
-      {t:"Honorabilidad y Alineación con tu Palabra", q:"¿Tu palabra profesional vale lo que dices que vale — cumples lo que prometes?"},
-      {t:"Responsabilidad sobre tus Resultados", q:"¿Asumes tus resultados profesionales sin buscar excusas externas?"},
-      {t:"Claridad de Propósito y Objetivos", q:"¿Tienes claro qué quieres lograr profesionalmente y por qué?"},
-      {t:"Gestión de tu Energía y tus Límites", q:"¿Sabes poner límites reales a tu tiempo y tu energía en el trabajo, o todo te desborda?"},
-      {t:"Comunicación Asertiva con tu Equipo", q:"¿Te comunicas con claridad y firmeza con quienes trabajan contigo?"},
-      {t:"Plan de Acción Diaria / Ejecución", q:"¿Tienes un plan real de lo que harás cada día, o improvisas según la urgencia?"},
-      {t:"Delegación Efectiva", q:"¿Sueltas tareas y confías en otros, o sientes que todo depende de ti?"},
-      {t:"Toma de Decisiones Estratégicas", q:"¿Tomas decisiones importantes con visión de mediano plazo, o solo reaccionas a lo urgente?"},
-      {t:"Retorno de tu Inversión de Tiempo", q:"¿Sientes que el tiempo que le entregas a tu profesión te devuelve resultados que de verdad importan — o se te va la vida trabajando, sin tiempo para ti ni para los tuyos, sin que lo logrado justifique lo que te está costando?"},
-      {t:"Liderazgo y Retención de tu Equipo", q:"¿Las personas que trabajan contigo se quedan y crecen, o hay una fuga constante que no logras frenar?"}
+      {t:"Estabilidad bajo presión", q:"¿Qué tan claro piensas en una semana difícil?"},
+      {t:"Autoridad serena", q:"¿Qué tanto te basta tu propia convicción para dirigir?"},
+      {t:"Alineación con mi palabra", q:"¿Qué tanto cumples lo que prometes en tu trabajo?"},
+      {t:"Responsabilidad por resultados", q:"¿Qué tanto asumes tus resultados como tuyos?"},
+      {t:"Claridad de propósito", q:"¿Qué tan claro tienes lo que quieres lograr en tu profesión?"},
+      {t:"Energía y límites", q:"¿Qué tanto respetas tus propios límites de tiempo en el trabajo?"},
+      {t:"Comunicación asertiva", q:"¿Con cuánta claridad le dices a tu equipo lo que necesitas?"},
+      {t:"Plan diario", q:"¿Qué tanto sigues un plan en tu día?"},
+      {t:"Delegación", q:"¿Qué tanto confías en otros para soltarles tareas?"},
+      {t:"Decisiones estratégicas", q:"¿Qué tanto decides más allá de lo urgente?"},
+      {t:"Retorno de mi tiempo", q:"¿Qué tanto vale la pena lo que logras por el tiempo que le das a tu trabajo?"},
+      {t:"Liderazgo y retención", q:"¿Qué tanto se queda contigo la gente que trabaja bien?"}
     ]
   },
   comercial: {
     label: "Comercial", short:"C", color:"var(--comercial)", hex:"#4A9F6A",
     note: "Aplica sobre todo si vendes, cobras o diriges un modelo comercial.",
     areas: [
-      {t:"Postura ante el Dinero / Merecimiento", q:"¿Crees genuinamente que mereces cobrar lo que cobras por lo que ofreces?"},
-      {t:"Confianza en el Valor de lo que Ofreces", q:"¿Crees con convicción que lo que vendes tiene un valor real para quien lo recibe?"},
-      {t:"Disposición Real ante el Rechazo y la Negociación", q:"¿Sostienes tu proceso comercial aunque te digan que no, sin tomarlo como algo personal?"},
-      {t:"Responsabilidad sobre tus Resultados Comerciales", q:"¿Asumes tus resultados de venta como tuyos, sin culpar solo al mercado?"},
-      {t:"Claridad de tu Cliente Ideal", q:"¿Tienes claro a quién le hablas, qué necesita y por qué tú eres la respuesta?"},
-      {t:"Dominio de tu Propuesta de Valor / Marca Personal", q:"¿Puedes explicar con seguridad por qué alguien debería elegirte a ti?"},
-      {t:"Estrategia de Marca y Modelo de Ventas", q:"¿Tienes un modelo claro de cómo vendes, o cada venta es un caso distinto sin sistema?"},
-      {t:"Prospección y Generación de Conversaciones", q:"¿Generas conversaciones comerciales de forma constante, o dependen de que alguien te busque?"},
-      {t:"Reclutamiento de Talento Comercial", q:"¿Atraes activamente a personas con potencial comercial y las haces crecer en tu modelo — o tus resultados dependen solo de tus propias manos porque “no hay buena gente”?"},
-      {t:"Cierre y Conversión", q:"¿Cierras las ventas que inicias, o se te quedan a medias con frecuencia?"},
-      {t:"Satisfacción del Cliente y Referidos", q:"¿Tus clientes quedan tan satisfechos que te recomiendan sin que se los pidas — o cada cliente nuevo lo sigues consiguiendo desde cero, sin que los actuales te traigan a los siguientes?"},
-      {t:"Ingresos y Resultados de Venta", q:"¿Qué tan en paz estás con lo que estás generando comercialmente hoy, frente a lo que sabes que puedes generar?"}
+      {t:"Dinero y merecimiento", q:"¿Qué tan en paz estás con lo que cobras?"},
+      {t:"Confianza en lo que ofrezco", q:"¿Qué tanto crees en el valor de lo que vendes?"},
+      {t:"Rechazo y negociación", q:"¿Qué tanto sigues adelante cuando te dicen que no?"},
+      {t:"Responsabilidad comercial", q:"¿Qué tanto asumes como tuyos tus resultados de venta?"},
+      {t:"Cliente ideal", q:"¿Qué tan claro tienes a quién le sirves mejor?"},
+      {t:"Propuesta de valor y marca", q:"¿Qué tan fácil te es explicar por qué elegirte a ti?"},
+      {t:"Marca y modelo de ventas", q:"¿Qué tan claro es el camino que sigue cada venta?"},
+      {t:"Prospección", q:"¿Qué tan seguido empiezas una conversación de venta?"},
+      {t:"Reclutamiento", q:"¿Qué tan bien te va al sumar personas que sepan vender?"},
+      {t:"Cierre y conversión", q:"¿Qué tanto cierras las ventas que empiezas?"},
+      {t:"Satisfacción y referidos", q:"¿Qué tan seguido te recomiendan tus clientes sin que se los pidas?"},
+      {t:"Ingresos y ventas", q:"¿Qué tan en paz estás con lo que vendes hoy?"}
+    ]
+  },
+  director: {
+    label: "Director de agencia", grupo:"rol",
+    areas: [
+      {t:"Estabilidad", q:"¿Qué tanto mantiene su ritmo tu agencia cuando tú no tienes un buen día?"},
+      {t:"Seguridad", q:"¿Con cuánta seguridad decides sin esperar a que otros te lo aprueben?"},
+      {t:"Entrega", q:"¿Qué tan presente estás para tu equipo en los meses difíciles?"},
+      {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyos los resultados de toda la agencia?"},
+      {t:"Estrategia", q:"¿Qué tan claro es tu plan de crecimiento para este año?"},
+      {t:"Dominio", q:"¿Qué tan fácil te es ver qué está frenando a tu agencia?"},
+      {t:"Reclutamiento", q:"¿Qué tan constante es la llegada de candidatos, aunque tú estés ocupado?"},
+      {t:"Formación", q:"¿Qué tanto se forma a tus agentes, además de pedirles números?"},
+      {t:"Agente novel", q:"¿Qué tan claro es lo que hace un agente nuevo en sus primeros 30 días?"},
+      {t:"Agente consolidado", q:"¿Qué tan claro es el camino de crecimiento de tus agentes con cartera?"},
+      {t:"Ritmo comercial", q:"¿Qué tanto se sostiene el seguimiento a tu equipo cuando nadie te presiona?"},
+      {t:"Sucesión", q:"¿Qué tan bien funcionaría tu agencia si te ausentaras seis meses?"}
+    ]
+  },
+  gerente: {
+    label: "Gerente", grupo:"equipo",
+    areas: [
+      {t:"Estabilidad", q:"¿Qué tanto mantienes la calma cuando tu grupo tiene una mala semana?"},
+      {t:"Seguridad", q:"¿Con cuánta seguridad formas a otros agentes?"},
+      {t:"Entrega", q:"¿Cuánta paciencia tienes con un agente que aprende lento?"},
+      {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyos los resultados de tu grupo?"},
+      {t:"Formación", q:"¿Qué tan claro es el camino con el que formas a un agente nuevo?"},
+      {t:"Dominio", q:"¿Qué tan bien enseñas cada paso de una venta?"},
+      {t:"Diagnóstico", q:"¿Qué tanto sabes en qué paso está atorado cada uno de tus agentes?"},
+      {t:"Sesión individual", q:"¿Qué tan seguido revisas a solas los acuerdos de cada agente?"},
+      {t:"Trabajo en campo", q:"¿Qué tan seguido acompañas a tus agentes con un cliente real?"},
+      {t:"Números", q:"¿Qué tan a tiempo corriges cuando bajan los números de tu grupo?"},
+      {t:"Gastos médicos", q:"¿Qué tan bien le va a tu grupo en ventas de gastos médicos?"},
+      {t:"Seguros de vida", q:"¿Qué tan bien le va a tu grupo en ventas de seguros de vida?"}
+    ]
+  },
+  reclutador: {
+    label: "Reclutador", grupo:"equipo",
+    areas: [
+      {t:"Estabilidad", q:"¿Qué tanto mantienes tu ritmo cuando pasan semanas sin que nadie entre?"},
+      {t:"Seguridad", q:"¿Qué tanto crees en la oportunidad que ofreces?"},
+      {t:"Entrega", q:"¿Qué tanto acompañas al candidato también en los trámites?"},
+      {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyos tus resultados de reclutamiento?"},
+      {t:"Perfil", q:"¿Qué tan claro tienes qué tipo de persona es compatible con tu agencia?"},
+      {t:"Dominio", q:"¿Qué tan bien conoces los pasos para dar de alta a un agente?"},
+      {t:"Candidatos", q:"¿Qué tan compatibles con tu agencia son los candidatos que tienes hoy?"},
+      {t:"Primera entrevista", q:"¿Qué tanto conoces de verdad a la persona en la primera entrevista?"},
+      {t:"Evaluación", q:"¿Qué tanto te ayudan tus pruebas a saber si la persona es compatible?"},
+      {t:"Segunda entrevista", q:"¿Qué tan claro queda lo que se espera de la persona antes de que decida entrar?"},
+      {t:"Arranque", q:"¿Qué tan claro tiene el agente nuevo lo que sigue en sus primeros 30 días?"},
+      {t:"Referidos", q:"¿Qué tan seguido te presentan candidatos las personas que ya entraron?"}
+    ]
+  },
+  novel: {
+    label: "Agente novel", grupo:"rol",
+    areas: [
+      {t:"Estabilidad", q:"¿Qué tan constante eres después de una semana sin resultados?"},
+      {t:"Seguridad", q:"¿Qué tanto crees en el valor de lo que ofreces?"},
+      {t:"Entrega", q:"¿Qué tanto cumples también con la parte del trabajo que no te gusta?"},
+      {t:"Responsabilidad", q:"¿Qué tanto asumes tus resultados como tuyos?"},
+      {t:"Estrategia", q:"¿Qué tan claro tienes a qué tipo de persona le sirves mejor?"},
+      {t:"Dominio", q:"¿Con cuánta seguridad contestas las dudas sobre tus productos?"},
+      {t:"Cartera", q:"¿Qué tan completa está tu lista de personas por contactar?"},
+      {t:"Contacto", q:"¿Qué tan seguido empiezas una conversación con un prospecto?"},
+      {t:"Diagnóstico", q:"¿Qué tanto escuchas a la persona antes de hablarle del producto?"},
+      {t:"Propuesta", q:"¿Qué tan a la medida de cada persona es tu propuesta?"},
+      {t:"Cierre", q:"¿Qué tanto terminan en un pago las propuestas que presentas?"},
+      {t:"Referidos", q:"¿Qué tan seguido le pides a un cliente que te presente a alguien?"}
+    ]
+  },
+  consolidado: {
+    label: "Agente consolidado", grupo:"rol",
+    areas: [
+      {t:"Estabilidad", q:"¿Qué tanto sostienes tu ritmo en los meses bajos?"},
+      {t:"Seguridad", q:"¿Qué tanto confías en tu criterio cuando un cliente duda de ti?"},
+      {t:"Entrega", q:"¿Qué tanto cuidas a tus clientes de años como cuando los conociste?"},
+      {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyo lo que pasa con tu cartera?"},
+      {t:"Estrategia", q:"¿Qué tan claro es tu plan para hacer crecer tu cartera?"},
+      {t:"Dominio", q:"¿Con cuánta seguridad resuelves un caso complicado?"},
+      {t:"Cartera", q:"¿Qué tan bien conoces cómo está hoy toda tu cartera?"},
+      {t:"Contacto", q:"¿Qué tan seguido buscas a tus clientes antes de que ellos te llamen?"},
+      {t:"Diagnóstico", q:"¿Qué tanto preguntas por la vida actual de tu cliente, más allá de su póliza?"},
+      {t:"Propuesta", q:"¿Qué tan a la medida de cada cliente es tu propuesta?"},
+      {t:"Cierre", q:"¿Qué tanto logras ampliar la protección de los clientes que ya tienes?"},
+      {t:"Referidos", q:"¿Qué tan seguido tus clientes te recomiendan con otras personas?"}
     ]
   }
 };
-var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Carácter", "Propósito", "Vida social", "Inteligencia", "Pareja", "Profesión", "Calidad de vida", "Visión de vida", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"]};
+var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Carácter", "Propósito", "Vida social", "Inteligencia", "Pareja", "Profesión", "Calidad de vida", "Visión de vida", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"], "director": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Reclutamiento", "Formación", "Agente novel", "Agente consolidado", "Ritmo comercial", "Sucesión"], "gerente": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Formación", "Dominio", "Diagnóstico", "Sesión individual", "Trabajo en campo", "Números", "Gastos médicos", "Seguros de vida"], "reclutador": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Perfil", "Dominio", "Candidatos", "Primera entrevista", "Evaluación", "Segunda entrevista", "Arranque", "Referidos"], "novel": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"], "consolidado": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"]};
 var ESP=[[0,11],[1,10],[2,9],[3,8],[4,7],[5,6]];
 var $=function(i){return document.getElementById(i)},h=location.hash.slice(1),dim=DATA[h]?h:'personal',A=DATA[dim].areas,C=CORTO[dim];
+$('cual').textContent=DATA[dim].label;if(dim!=='personal')$('toca').textContent='Pueden tocar tu trabajo, tu dinero y cómo te sientes.';$('jefe').hidden=DATA[dim].grupo!=='equipo';
 var V=new Array(12).fill(0),k=0,fin=false,acepto=null,espera=0; /* 0 sin contestar, -1 prefirio no contestar */
 function pt(i,r,c){var a=Math.PI*2*i/12-Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]}
 function radar(en,actual){var c=330,R=205,est=innerWidth<861,s='<svg viewBox="'+(est?actual<0?'62 62 536 536':'118 118 424 424':'0 0 660 660')+'" role="img" aria-label="Radar con tus calificaciones">',i,j,p;
@@ -228,7 +314,7 @@ function final(){fin=true;$('preguntas').hidden=true;$('resultado').hidden=false
  var m=media(V);$('prom').textContent=m?m.toFixed(1):'–';$('lectura').innerHTML='';lee().forEach(function(t){var p=document.createElement('p');p.className='t';p.textContent=t;$('lectura').appendChild(p)});
  $('esp').innerHTML=ESP.map(function(e){var a=V[e[0]],b=V[e[1]],l=a>0&&b>0&&Math.abs(a-b)>=3;return'<li'+(l?' class="lejos"':'')+'><span><b>'+(a>0?a:'–')+'</b>'+C[e[0]]+'</span><i></i><span><b>'+(b>0?b:'–')+'</b>'+C[e[1]]+'</span></li>'}).join('');
  $('lista').innerHTML=C.map(function(c,i){return'<li><span>'+(i+1)+'. '+c+'</span><b>'+val(V[i])+'</b></li>'}).join('');
- $('avisa').href='https://wa.me/525643440676?text='+encodeURIComponent('Hola Fernando, soy '+acepto.n+'. Acepto los acuerdos de mi Sesión de Mapeo (versión '+VERSION+'), los términos y el aviso de privacidad, y te doy permiso de usar mis respuestas, también las delicadas, para acompañarme.\nInteligencia artificial para leer mi radar: '+(acepto.ia?'sí acepto.':'no acepto.')+'\n'+fecha(acepto.f));
+ $('avisa').href='https://wa.me/525643440676?text='+encodeURIComponent('Hola Fernando, soy '+acepto.n+'. Acepto los acuerdos de mi radar «'+DATA[dim].label+'» (versión '+VERSION+'), los términos y el aviso de privacidad, y te doy permiso de usar mis respuestas, también las delicadas, para acompañarme.\nInteligencia artificial para leer mi radar: '+(acepto.ia?'sí acepto.':'no acepto.')+'\n'+fecha(acepto.f));
  $('titulo').focus({preventScroll:true});scrollTo(0,0)}
 function fecha(d){return d.toLocaleString('es-MX',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 $('corrige').addEventListener('click',function(){k=0;abre()});
@@ -241,7 +327,7 @@ function hoja(){var W=1240,H=1754,cv=document.createElement('canvas'),x=cv.getCo
  function t(s,a,b,f,c,al){x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(s,a,b)}
  function pf(s,a,b,w,f,c,l){x.font=f;x.fillStyle=c;x.textAlign='left';var r='';s.split(' ').forEach(function(p){if(x.measureText(r+p).width>w){x.fillText(r.trim(),a,b);b+=l;r=''}r+=p+' '});x.fillText(r.trim(),a,b);return b+l}
  x.save();x.translate(104,112);x.rotate(Math.PI/4);x.strokeRect(-15,-15,30,30);x.fillStyle='#C9A84C';x.fillRect(-4,-4,8,8);x.restore();
- t('INNOVACIÓN HUMANA',142,119,'500 19px '+M,N);t(acepto.f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-84,119,'400 19px '+M,G,'right');
+ t('INNOVACIÓN HUMANA  ·  '+DATA[dim].label,142,119,'500 19px '+M,N);t(acepto.f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-84,119,'400 19px '+M,G,'right');
  t('El radar de '+acepto.n,84,214,'500 '+(acepto.n.length>26?46:60)+'px '+S,N);t('Una fotografía de hoy, no una calificación de quién eres.',84,254,'italic 500 27px '+S,O);
  var c=400,d=562,R=205,i,j,p;function q(i,r){var a=Math.PI*2*i/12-Math.PI/2;return[c+r*Math.cos(a),d+r*Math.sin(a)]}
  x.lineWidth=1.2;for(j=1;j<6;j++){x.beginPath();for(i=0;i<12;i++){p=q(i,R*j/5);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath();x.strokeStyle='#D9CDAA';x.stroke()}
@@ -256,7 +342,7 @@ function hoja(){var W=1240,H=1754,cv=document.createElement('canvas'),x=cv.getCo
  y+=4;ESP.forEach(function(e){var a=V[e[0]],b=V[e[1]],l=a>0&&b>0&&Math.abs(a-b)>=3;raya(y);x.font='500 18.5px '+M;t((e[0]+1)+'. '+C[e[0]],84,y+37,'500 18.5px '+M,N);t(a>0?a:'–',560,y+40,'600 26px '+M,l?O:N,'right');t(b>0?b:'–',680,y+40,'600 26px '+M,l?O:N);t((e[1]+1)+'. '+C[e[1]],W-84,y+37,'500 18.5px '+M,N,'right');
   x.save();x.translate(620,y+30);x.rotate(Math.PI/4);x.strokeStyle='#A87B25';x.lineWidth=2;x.strokeRect(-7,-7,14,14);if(l){x.fillStyle='#A87B25';x.fillRect(-7,-7,14,14)}x.restore();x.strokeStyle='#C9A84C';x.lineWidth=1.2;y+=56});raya(y);
  y+=62;t('Lo que me llevo de hoy',84,y,'500 34px '+S,N);x.strokeStyle='#D9CDAA';for(i=1;i<4;i++)raya(y+i*48);
- y=1602;raya(y-26);y=pf('Aceptado por '+acepto.n+' el '+fecha(acepto.f)+': acuerdos de la Sesión de Mapeo (versión '+VERSION+'), términos y aviso de privacidad. Inteligencia artificial para leer este radar: '+(acepto.ia?'sí acepta.':'no acepta.'),84,y,W-168,'400 15.5px '+M,G,22);
+ y=1602;raya(y-26);y=pf('Aceptado por '+acepto.n+' el '+fecha(acepto.f)+': acuerdos de su radar (versión '+VERSION+'), términos y aviso de privacidad. Inteligencia artificial para leer este radar: '+(acepto.ia?'sí acepta.':'no acepta.'),84,y,W-168,'400 15.5px '+M,G,22);
  pf('Innovación Humana ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: 800 911 2000, las 24 horas.',84,y+2,W-168,'400 15.5px '+M,G,22);
  return cv}
 function pdf(cv){var b=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),e=[],o=[],L=0;function s(t){e.push(t);L+=t.length}
@@ -268,7 +354,7 @@ function pdf(cv){var b=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),e=[],o
  var t=e.join(''),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Blob([u],{type:'application/pdf'})}
 $('pdf').addEventListener('click',function(){var B=this,E=$('estado');B.disabled=true;E.textContent='Armando tu PDF…';
  var F=document.fonts?Promise.all(['500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','500 20px Montserrat'].map(function(f){return document.fonts.load(f)})):Promise.resolve();
- F.catch(function(){}).then(function(){var d=acepto.f,nom='Mi radar - '+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.pdf',bl=pdf(hoja()),fi=null;
+ F.catch(function(){}).then(function(){var d=acepto.f,nom='Mi radar - '+DATA[dim].label+' - '+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.pdf',bl=pdf(hoja()),fi=null;
   function baja(){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);guardado=true;E.textContent='Listo. Búscalo en tus descargas.'}
   try{fi=new File([bl],nom,{type:'application/pdf'})}catch(_){}
   if(fi&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fi]}))return navigator.share({files:[fi],title:'Mi radar'}).then(function(){guardado=true;E.textContent='Listo.'},function(e){if(e&&e.name==='AbortError')E.textContent='';else baja()});
