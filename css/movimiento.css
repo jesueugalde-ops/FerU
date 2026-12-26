@@ -3,7 +3,7 @@
 @font-face{font-family:'Cormorant Garamond';src:url(../fonts/cormorant-garamond.woff2) format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(../fonts/cormorant-garamond-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:Montserrat;src:url(../fonts/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
-body{font-variant-numeric:lining-nums} /* «1 a 1» se leía como letras */
+body,body *{font-variant-numeric:lining-nums!important} /* «1 a 1» se leía como letras; `font:` lo borraba en varios textos */
 .section.v2-planos{overflow:clip}
 .nav-progress{display:none}
 
@@ -25,6 +25,7 @@ body{font-variant-numeric:lining-nums} /* «1 a 1» se leía como letras */
 /* Los trazos se preparan para dibujarse. Las líneas punteadas solo aparecen. */
 .mov .v2-plano .t,.mov .v2-plano .d,.mov .v2-plano .g{stroke-dasharray:1 1.02}
 .mov .paso-editorial::before{transform-origin:0 50%}
+@media(max-width:860px){.hero .hero-foto{overflow:hidden}} /* la foto crece al entrar: sin esto se asoma una franja en celular */
 .mov .hero-foto img{animation:m-asienta 2s cubic-bezier(.2,.7,.2,1) both}
 .mov .v2-foto2{overflow:hidden}
 
