@@ -13,9 +13,8 @@
 <meta property="og:description" content="Te acompaño a ver lo que se repite en tu vida, a encontrar el problema de raíz y a practicar nuevas formas de decidir.">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/FerU/img/og-rombo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C9A84C'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/movimiento.css">
 <link rel="stylesheet" href="css/ih.css?v=51">
 <style>
 /* Solo lo propio de esta landing; todo lo demás viene de ih.css */
@@ -286,29 +285,51 @@
 </style>
 <style id="lider-familia">
 .hero.lf h1{font-size:min(clamp(38px,4.35vw,72px),9.2vh);line-height:1.04;text-wrap:balance}
+.hero.lf .hero-foto{overflow:hidden}
 .hero.lf h1 em{display:block}
+@media(min-width:861px){.hero.lf h1{max-width:min(36vw,600px)}}
 .lf-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(36px,4vw,60px)}
 .lf-tres img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9) contrast(1.03)}
 .lf-tres h3{margin:24px 0 8px;font:400 clamp(30px,2.6vw,42px)/1.1 var(--serif);color:var(--oro-vivo)}
 .lf-tres p{margin:0;font:300 clamp(20px,1.5vw,24px)/1.45 var(--serif);color:#DCDCD6;text-wrap:pretty}
 .lf-dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,5vw,96px);align-items:center}
-.lf-foto{position:relative;margin:32px 0 48px 16px;max-width:460px}
-.lf-foto::before{content:'';position:absolute;inset:16px 16px -16px -16px;border:1px solid #C9A84C8c}
-.lf-foto img{position:relative;display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 40%}
 .lf-rombo{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin-inline:auto}
 .lf-rombo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lf-rombo svg path{fill:none;stroke:#C9A84C;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.lf-rombo .brazo path{stroke-opacity:.38;fill:#C9A84C;fill-opacity:calc(.014 + var(--i)*.0046);transition:fill-opacity .6s,stroke-opacity .6s;transition-delay:calc((25 - var(--i))*22ms)}
-.lf-rombo .brazo .lomo{fill:none;stroke:#E8C97A;stroke-width:1.6;stroke-opacity:.9;transition-delay:.5s}
+.lf-rombo .brazo path{stroke-opacity:.38;fill:#C9A84C;fill-opacity:calc(.014 + var(--i)*.0046);transition:fill-opacity .35s,stroke-opacity .35s}
+.lf-rombo .brazo .lomo{fill:none;stroke:#E8C97A;stroke-width:1.6;stroke-opacity:.9;transition:stroke-opacity .7s}
 .lf-rombo .orilla{stroke-opacity:.8}
 .lf-rombo .centro path{fill:#0A0A0C;stroke:#E8C97A;stroke-width:1.5}.lf-rombo .centro circle{display:none}
 .lf-rombo .orbita{fill:none;stroke:#E8C97A;stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:1 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.js .lf-rombo.espera .brazo path{stroke-opacity:0;fill-opacity:0}
 .lf-rombo ul{list-style:none;margin:0;padding:0}
 .lf-rombo li{position:absolute;translate:-50% -50%;padding:8px 16px 12px;background:radial-gradient(closest-side,#0A0A0C 74%,transparent);font:500 clamp(23px,2vw,32px)/1.1 var(--serif);color:#F6F6F2;white-space:nowrap;text-align:center}
 .lf-rombo .p{left:6%;top:50%}.lf-rombo .f{left:50%;top:6%}.lf-rombo .r{left:94%;top:50%}.lf-rombo .c{left:50%;top:94%}
 .lf-rombo .e{left:81.1%;top:81.1%;color:#E8C97A}.lf-rombo .e span{display:block;margin-top:2px;font:italic 400 .72em/1.1 var(--serif);color:#C9C9C2}
 .lf-rombo b{position:absolute;left:50%;top:50%;translate:-50% -56%;font:italic 500 clamp(28px,3vw,46px)/1 var(--serif);color:#F6F6F2}
+/* Momento fuerte: el rombo se teje con el avance. Sin html.mov queda quieto y completo */
+.mov .lf-rombo .brazo path:not(.ya){stroke-opacity:0;fill-opacity:0}
+.mov .lf-rombo li,.mov .lf-rombo .orbita{transition:opacity .7s,color .7s}.mov .lf-rombo li:not(.ya){opacity:.3}.mov .lf-rombo .orbita:not(.ya){opacity:0}
+.mov .lf-escena{overflow:clip;padding:0;height:calc(100vh + 900px);height:calc(100svh + 900px)}
+.mov .lf-fijo{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:flex;align-items:center}
+.mov .lf-fijo .wrap{width:100%}
+.mov .lf-rombo{max-width:min(640px,calc(100vh - 104px));max-width:min(640px,calc(100svh - 104px))}
+.mov .sin-fijo.lf-escena{height:auto;padding:var(--aire,96px) 0}.mov .sin-fijo .lf-fijo{position:static;height:auto}
+.lf-tab{position:relative;overflow:clip;background:#060608;display:flex;align-items:center;min-height:min(46vw,640px)}
+.lf-tab>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:30% 34%;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 40%);mask:linear-gradient(90deg,transparent 3%,#000 40%)}
+.lf-tab::after{content:'';position:absolute;inset:0;background:linear-gradient(#0A0A0C,transparent 16%,transparent 80%,#0D0D10)}
+.lf-tab .wrap{position:relative;z-index:1;width:100%;padding-block:64px}.lf-tab .wrap>div{max-width:min(39%,480px)}
+.lf-frase{margin:0;font:400 clamp(30px,3.1vw,50px)/1.16 var(--serif);color:#F6F6F2;text-wrap:balance}
+.lf-tab .lm-nota{margin-top:24px;color:#C9C9C2}
+.lm-nota{font-size:14px}.foot-aviso{font-size:12.5px;letter-spacing:.02em}.hero.lf .hero-kicker{font-size:12px;letter-spacing:.09em}
+@supports (animation-timeline:view()){
+ .mov .lf-tres{view-timeline:--fotos}
+ .mov .lf-tres img{animation:lf-abre linear both;animation-timeline:--fotos;animation-range:cover calc(8% + var(--i)*8%) cover calc(28% + var(--i)*8%)}
+ .mov .lf-quien{animation:lf-entra linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+ .mov .lf-tab>img{animation:lf-acerca linear both;animation-timeline:view();animation-range:cover 0% cover 55%}
+}
+@keyframes lf-abre{from{clip-path:inset(0 0 88% 0)}to{clip-path:inset(0)}}
+@keyframes lf-entra{from{opacity:.25;translate:0 26px}}
+@keyframes lf-acerca{from{scale:1.1}}
 .lf-ideal{padding:clamp(14px,2vw,30px);background:radial-gradient(120% 90% at 50% 0,#FCFCFA,#F2F2EE 62%,#E4E3DC);color:#100D07}
 .lf-marfil{border:1px solid #C9A84C;outline:1px solid #C9A84C80;outline-offset:-7px;padding:clamp(52px,6vw,96px) clamp(26px,6vw,110px);text-align:center}
 .lf-para{margin:0 0 16px;font:italic 500 clamp(24px,2vw,32px)/1.2 var(--serif);color:#7A5A16}
@@ -348,10 +369,12 @@
 }
 @media(min-width:561px) and (max-width:860px){.hero.lf .hero-foto{aspect-ratio:16/9}.hero.lf .hero-foto img{object-position:50% 30%}.hero.lf h1{font-size:clamp(46px,7.4vw,62px)}.hero.lf .hero-content{margin-top:0}.hero.lf .cta .cta-btn{width:auto}}
 @media(max-width:560px){.hero.lf .hero-foto{aspect-ratio:5/4}.hero.lf .hero-intro{margin-top:16px}.hero.lf .cta{margin-top:22px}}
+@media(max-width:860px){.mov .lf-rombo{max-width:min(600px,calc(100svh - 330px))}.lf-fijo .lf-dos{gap:26px}.lf-tab{display:block;min-height:0}.lf-tab>img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.lf-tab .wrap{padding-block:0 72px;margin-top:-20px}.lf-tab .wrap>div{max-width:34em}}
+@media(max-width:860px){.mov .lf-tres img{animation-timeline:view();animation-range:cover 4% cover 28%}}
 @media(max-width:640px){.lf-tres{grid-template-columns:1fr;gap:44px}.lf-rombo{width:calc(100% + 16px);margin-inline:-8px}.lf-rombo li{font-size:21px;padding-inline:8px}.lf-rombo .p{left:14%}.lf-rombo .r{left:84%}.lf-rombo svg{scale:.84}.lf-rombo .f{top:13%}.lf-rombo .c{top:87%}.lf-rombo .e{left:79%;top:77%}.lf-cta .cta-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.lf-ruta li::before,.lf-firma path,.lf-rombo svg path{transition:none!important}}
 </style>
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(r){r.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("mov")})(document.documentElement)</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-rombo-mark" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="currentColor" stroke="none"/></symbol><pattern id="cuadricula" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#C9A84C" stroke-opacity=".11" stroke-width=".6"/></pattern></defs></svg>
@@ -374,37 +397,42 @@
 <section class="lf-ideal" id="ideal">
   <div class="lf-marfil">
     <p class="lf-para">Ideal para</p>
-    <p class="lf-quien">quien ya invirtió en terapias, coachings, talleres o ceremonias de sanación, <em>y busca un ciclo de reinvención con resultados tangibles.</em></p>
+    <p class="lf-quien">quien ya invirtió en terapias, coachings, talleres o ceremonias de sanación, y busca un ciclo de reinvención con resultados tangibles.</p>
   </div>
 </section>
 
 <section class="section alt" id="hacemos">
   <div class="wrap">
     <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Qué hacemos?</div>
-    <h2 class="sec-title">Primero tú. <em>Después, todo lo demás.</em></h2>
+    <h2 class="sec-title">Primero tú.<br>Después, todo lo demás.</h2>
     <div class="lf-tres">
-      <article><img src="img/ih-pregunta.webp" style="object-position:78% 30%" loading="lazy" decoding="async" alt="Un alumno piensa su respuesta mientras conversa con Fernando"><h3>Tú</h3><p>Confianza en quién eres y en cómo decides.</p></article>
-      <article><img src="img/feru-abrazo.webp" style="object-position:60% 30%" loading="lazy" decoding="async" alt="Fernando abraza a una persona cercana"><h3>Los tuyos</h3><p>Presencia con los que amas.</p></article>
-      <article><img src="img/casa-futuro.webp" style="object-position:60% 40%" loading="lazy" decoding="async" alt="Fernando y un alumno miran un pizarrón con su futuro dibujado"><h3>Tu propósito</h3><p>Claridad hacia dónde vas, y el tiempo para vivirlo.</p></article>
+      <article><img style="--i:0;object-position:78% 30%" src="img/ih-pregunta.webp" loading="lazy" decoding="async" alt="Un alumno piensa su respuesta mientras conversa con Fernando"><h3>Tú</h3><p>Confianza en quién eres y en cómo decides.</p></article>
+      <article><img style="--i:1;object-position:60% 30%" src="img/feru-abrazo.webp" loading="lazy" decoding="async" alt="Fernando abraza a una persona cercana"><h3>Los tuyos</h3><p>Presencia con los que amas.</p></article>
+      <article><img style="--i:2;object-position:60% 40%" src="img/casa-futuro.webp" loading="lazy" decoding="async" alt="Fernando y un alumno miran un pizarrón con su futuro dibujado"><h3>Tu propósito</h3><p>Claridad hacia dónde vas, y el tiempo para vivirlo.</p></article>
     </div>
   </div>
 </section>
 
-<section class="section" id="llevas">
-  <div class="wrap lf-dos">
+<section class="section lf-escena" id="llevas">
+  <div class="lf-fijo"><div class="wrap lf-dos">
     <div>
       <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Qué te llevas?</div>
-      <h2 class="sec-title">Un antes y un después <em>en tu vida.</em></h2>
-      <p class="sec-desc">Tu identidad, trabajada en sesiones y diseñada en un tablero que se queda contigo.</p>
-      <figure class="lf-foto"><img src="img/feru-planos.webp" loading="lazy" decoding="async" alt="El tablero de Fernando, abierto en su computadora"></figure>
-      <p class="lm-nota">Es mi intención y mi compromiso con el proceso, no una garantía de resultado: también depende de lo que practiques.</p>
+      <h2 class="sec-title">Un antes y un después en tu vida.</h2>
     </div>
-    <div class="lf-rombo espera" id="rombo">
+    <div class="lf-rombo" id="rombo">
       <svg class="figura" viewBox="-500 -500 1000 1000" aria-hidden="true"><circle class="orbita" r="440"/><g class="brazo b-espiritual"><path style="--i:0" d="M0.0 -440.0L25.1 -414.9L-414.9 -25.1Z"/><path style="--i:1" d="M25.1 -414.9L47.3 -389.8L-389.8 -47.3Z"/><path style="--i:2" d="M47.3 -389.8L66.9 -364.9L-364.9 -66.9Z"/><path style="--i:3" d="M66.9 -364.9L83.9 -340.2L-340.2 -83.9Z"/><path style="--i:4" d="M83.9 -340.2L98.5 -316.1L-316.1 -98.5Z"/><path style="--i:5" d="M98.5 -316.1L110.9 -292.4L-292.4 -110.9Z"/><path style="--i:6" d="M110.9 -292.4L121.3 -269.4L-269.4 -121.3Z"/><path style="--i:7" d="M121.3 -269.4L129.7 -247.1L-247.1 -129.7Z"/><path style="--i:8" d="M129.7 -247.1L136.4 -225.6L-225.6 -136.4Z"/><path style="--i:9" d="M136.4 -225.6L141.5 -205.0L-205.0 -141.5Z"/><path style="--i:10" d="M141.5 -205.0L145.1 -185.2L-185.2 -145.1Z"/><path style="--i:11" d="M145.1 -185.2L147.4 -166.4L-166.4 -147.4Z"/><path style="--i:12" d="M147.4 -166.4L148.5 -148.5L-148.5 -148.5Z"/><path style="--i:13" d="M148.5 -148.5L148.5 -131.5L-131.5 -148.5Z"/><path style="--i:14" d="M148.5 -131.5L147.5 -115.6L-115.6 -147.5Z"/><path style="--i:15" d="M147.5 -115.6L145.7 -100.6L-100.6 -145.7Z"/><path style="--i:16" d="M145.7 -100.6L143.1 -86.5L-86.5 -143.1Z"/><path style="--i:17" d="M143.1 -86.5L139.9 -73.4L-73.4 -139.9Z"/><path style="--i:18" d="M139.9 -73.4L136.1 -61.3L-61.3 -136.1Z"/><path style="--i:19" d="M136.1 -61.3L131.8 -50.0L-50.0 -131.8Z"/><path style="--i:20" d="M131.8 -50.0L127.2 -39.6L-39.6 -127.2Z"/><path style="--i:21" d="M127.2 -39.6L122.2 -30.1L-30.1 -122.2Z"/><path style="--i:22" d="M122.2 -30.1L116.9 -21.4L-21.4 -116.9Z"/><path style="--i:23" d="M116.9 -21.4L111.5 -13.5L-13.5 -111.5Z"/><path style="--i:24" d="M111.5 -13.5L105.9 -6.4L-6.4 -105.9Z"/><path style="--i:25" d="M105.9 -6.4L100.2 0.0L0.0 -100.2Z"/><path class="lomo" d="M0.0 -440.0L25.1 -414.9L47.3 -389.8L66.9 -364.9L83.9 -340.2L98.5 -316.1L110.9 -292.4L121.3 -269.4L129.7 -247.1L136.4 -225.6L141.5 -205.0L145.1 -185.2L147.4 -166.4L148.5 -148.5L148.5 -131.5L147.5 -115.6L145.7 -100.6L143.1 -86.5L139.9 -73.4L136.1 -61.3L131.8 -50.0L127.2 -39.6L122.2 -30.1L116.9 -21.4L111.5 -13.5L105.9 -6.4L100.2 0.0"/></g><g class="brazo b-profesional"><path style="--i:0" d="M440.0 0.0L414.9 25.1L25.1 -414.9Z"/><path style="--i:1" d="M414.9 25.1L389.8 47.3L47.3 -389.8Z"/><path style="--i:2" d="M389.8 47.3L364.9 66.9L66.9 -364.9Z"/><path style="--i:3" d="M364.9 66.9L340.2 83.9L83.9 -340.2Z"/><path style="--i:4" d="M340.2 83.9L316.1 98.5L98.5 -316.1Z"/><path style="--i:5" d="M316.1 98.5L292.4 110.9L110.9 -292.4Z"/><path style="--i:6" d="M292.4 110.9L269.4 121.3L121.3 -269.4Z"/><path style="--i:7" d="M269.4 121.3L247.1 129.7L129.7 -247.1Z"/><path style="--i:8" d="M247.1 129.7L225.6 136.4L136.4 -225.6Z"/><path style="--i:9" d="M225.6 136.4L205.0 141.5L141.5 -205.0Z"/><path style="--i:10" d="M205.0 141.5L185.2 145.1L145.1 -185.2Z"/><path style="--i:11" d="M185.2 145.1L166.4 147.4L147.4 -166.4Z"/><path style="--i:12" d="M166.4 147.4L148.5 148.5L148.5 -148.5Z"/><path style="--i:13" d="M148.5 148.5L131.5 148.5L148.5 -131.5Z"/><path style="--i:14" d="M131.5 148.5L115.6 147.5L147.5 -115.6Z"/><path style="--i:15" d="M115.6 147.5L100.6 145.7L145.7 -100.6Z"/><path style="--i:16" d="M100.6 145.7L86.5 143.1L143.1 -86.5Z"/><path style="--i:17" d="M86.5 143.1L73.4 139.9L139.9 -73.4Z"/><path style="--i:18" d="M73.4 139.9L61.3 136.1L136.1 -61.3Z"/><path style="--i:19" d="M61.3 136.1L50.0 131.8L131.8 -50.0Z"/><path style="--i:20" d="M50.0 131.8L39.6 127.2L127.2 -39.6Z"/><path style="--i:21" d="M39.6 127.2L30.1 122.2L122.2 -30.1Z"/><path style="--i:22" d="M30.1 122.2L21.4 116.9L116.9 -21.4Z"/><path style="--i:23" d="M21.4 116.9L13.5 111.5L111.5 -13.5Z"/><path style="--i:24" d="M13.5 111.5L6.4 105.9L105.9 -6.4Z"/><path style="--i:25" d="M6.4 105.9L0.0 100.2L100.2 0.0Z"/><path class="lomo" d="M440.0 0.0L414.9 25.1L389.8 47.3L364.9 66.9L340.2 83.9L316.1 98.5L292.4 110.9L269.4 121.3L247.1 129.7L225.6 136.4L205.0 141.5L185.2 145.1L166.4 147.4L148.5 148.5L131.5 148.5L115.6 147.5L100.6 145.7L86.5 143.1L73.4 139.9L61.3 136.1L50.0 131.8L39.6 127.2L30.1 122.2L21.4 116.9L13.5 111.5L6.4 105.9L0.0 100.2"/></g><g class="brazo b-comercial"><path style="--i:0" d="M0.0 440.0L-25.1 414.9L414.9 25.1Z"/><path style="--i:1" d="M-25.1 414.9L-47.3 389.8L389.8 47.3Z"/><path style="--i:2" d="M-47.3 389.8L-66.9 364.9L364.9 66.9Z"/><path style="--i:3" d="M-66.9 364.9L-83.9 340.2L340.2 83.9Z"/><path style="--i:4" d="M-83.9 340.2L-98.5 316.1L316.1 98.5Z"/><path style="--i:5" d="M-98.5 316.1L-110.9 292.4L292.4 110.9Z"/><path style="--i:6" d="M-110.9 292.4L-121.3 269.4L269.4 121.3Z"/><path style="--i:7" d="M-121.3 269.4L-129.7 247.1L247.1 129.7Z"/><path style="--i:8" d="M-129.7 247.1L-136.4 225.6L225.6 136.4Z"/><path style="--i:9" d="M-136.4 225.6L-141.5 205.0L205.0 141.5Z"/><path style="--i:10" d="M-141.5 205.0L-145.1 185.2L185.2 145.1Z"/><path style="--i:11" d="M-145.1 185.2L-147.4 166.4L166.4 147.4Z"/><path style="--i:12" d="M-147.4 166.4L-148.5 148.5L148.5 148.5Z"/><path style="--i:13" d="M-148.5 148.5L-148.5 131.5L131.5 148.5Z"/><path style="--i:14" d="M-148.5 131.5L-147.5 115.6L115.6 147.5Z"/><path style="--i:15" d="M-147.5 115.6L-145.7 100.6L100.6 145.7Z"/><path style="--i:16" d="M-145.7 100.6L-143.1 86.5L86.5 143.1Z"/><path style="--i:17" d="M-143.1 86.5L-139.9 73.4L73.4 139.9Z"/><path style="--i:18" d="M-139.9 73.4L-136.1 61.3L61.3 136.1Z"/><path style="--i:19" d="M-136.1 61.3L-131.8 50.0L50.0 131.8Z"/><path style="--i:20" d="M-131.8 50.0L-127.2 39.6L39.6 127.2Z"/><path style="--i:21" d="M-127.2 39.6L-122.2 30.1L30.1 122.2Z"/><path style="--i:22" d="M-122.2 30.1L-116.9 21.4L21.4 116.9Z"/><path style="--i:23" d="M-116.9 21.4L-111.5 13.5L13.5 111.5Z"/><path style="--i:24" d="M-111.5 13.5L-105.9 6.4L6.4 105.9Z"/><path style="--i:25" d="M-105.9 6.4L-100.2 0.0L0.0 100.2Z"/><path class="lomo" d="M0.0 440.0L-25.1 414.9L-47.3 389.8L-66.9 364.9L-83.9 340.2L-98.5 316.1L-110.9 292.4L-121.3 269.4L-129.7 247.1L-136.4 225.6L-141.5 205.0L-145.1 185.2L-147.4 166.4L-148.5 148.5L-148.5 131.5L-147.5 115.6L-145.7 100.6L-143.1 86.5L-139.9 73.4L-136.1 61.3L-131.8 50.0L-127.2 39.6L-122.2 30.1L-116.9 21.4L-111.5 13.5L-105.9 6.4L-100.2 0.0"/></g><g class="brazo b-personal"><path style="--i:0" d="M-440.0 0.0L-414.9 -25.1L-25.1 414.9Z"/><path style="--i:1" d="M-414.9 -25.1L-389.8 -47.3L-47.3 389.8Z"/><path style="--i:2" d="M-389.8 -47.3L-364.9 -66.9L-66.9 364.9Z"/><path style="--i:3" d="M-364.9 -66.9L-340.2 -83.9L-83.9 340.2Z"/><path style="--i:4" d="M-340.2 -83.9L-316.1 -98.5L-98.5 316.1Z"/><path style="--i:5" d="M-316.1 -98.5L-292.4 -110.9L-110.9 292.4Z"/><path style="--i:6" d="M-292.4 -110.9L-269.4 -121.3L-121.3 269.4Z"/><path style="--i:7" d="M-269.4 -121.3L-247.1 -129.7L-129.7 247.1Z"/><path style="--i:8" d="M-247.1 -129.7L-225.6 -136.4L-136.4 225.6Z"/><path style="--i:9" d="M-225.6 -136.4L-205.0 -141.5L-141.5 205.0Z"/><path style="--i:10" d="M-205.0 -141.5L-185.2 -145.1L-145.1 185.2Z"/><path style="--i:11" d="M-185.2 -145.1L-166.4 -147.4L-147.4 166.4Z"/><path style="--i:12" d="M-166.4 -147.4L-148.5 -148.5L-148.5 148.5Z"/><path style="--i:13" d="M-148.5 -148.5L-131.5 -148.5L-148.5 131.5Z"/><path style="--i:14" d="M-131.5 -148.5L-115.6 -147.5L-147.5 115.6Z"/><path style="--i:15" d="M-115.6 -147.5L-100.6 -145.7L-145.7 100.6Z"/><path style="--i:16" d="M-100.6 -145.7L-86.5 -143.1L-143.1 86.5Z"/><path style="--i:17" d="M-86.5 -143.1L-73.4 -139.9L-139.9 73.4Z"/><path style="--i:18" d="M-73.4 -139.9L-61.3 -136.1L-136.1 61.3Z"/><path style="--i:19" d="M-61.3 -136.1L-50.0 -131.8L-131.8 50.0Z"/><path style="--i:20" d="M-50.0 -131.8L-39.6 -127.2L-127.2 39.6Z"/><path style="--i:21" d="M-39.6 -127.2L-30.1 -122.2L-122.2 30.1Z"/><path style="--i:22" d="M-30.1 -122.2L-21.4 -116.9L-116.9 21.4Z"/><path style="--i:23" d="M-21.4 -116.9L-13.5 -111.5L-111.5 13.5Z"/><path style="--i:24" d="M-13.5 -111.5L-6.4 -105.9L-105.9 6.4Z"/><path style="--i:25" d="M-6.4 -105.9L-0.0 -100.2L-100.2 0.0Z"/><path class="lomo" d="M-440.0 0.0L-414.9 -25.1L-389.8 -47.3L-364.9 -66.9L-340.2 -83.9L-316.1 -98.5L-292.4 -110.9L-269.4 -121.3L-247.1 -129.7L-225.6 -136.4L-205.0 -141.5L-185.2 -145.1L-166.4 -147.4L-148.5 -148.5L-131.5 -148.5L-115.6 -147.5L-100.6 -145.7L-86.5 -143.1L-73.4 -139.9L-61.3 -136.1L-50.0 -131.8L-39.6 -127.2L-30.1 -122.2L-21.4 -116.9L-13.5 -111.5L-6.4 -105.9L-0.0 -100.2"/></g><path class="orilla" d="M0 -453L453 0L0 453L-453 0Z"/><g class="centro"><path d="M0 -100.2L100.2 0L0 100.2L-100.2 0Z"/><circle r="5"/></g></svg>
       <ul aria-label="Dimensiones de tu tablero"><li class="p">Personal</li><li class="f">Familiar</li><li class="r">Profesional</li><li class="c">Comercial</li><li class="e">Espiritual <span>si tú quieres</span></li></ul>
       <b aria-hidden="true">Tú</b>
     </div>
-  </div>
+  </div></div>
+</section>
+
+<section class="lf-tab" id="tablero">
+  <img src="img/feru-planos.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="El tablero de Fernando, abierto en su computadora">
+  <div class="wrap"><div>
+    <p class="lf-frase">Tu identidad, trabajada en sesiones y diseñada en un tablero que se queda contigo.</p>
+    <p class="lm-nota">Es mi intención y mi compromiso con el proceso, no una garantía de resultado: también depende de lo que practiques.</p>
+  </div></div>
 </section>
 
 <section class="section alt lm-quien" id="quien">
@@ -413,7 +441,7 @@
       <figure class="lm-foto"><img src="img/autor-fer.webp" width="640" height="800" loading="lazy" decoding="async" alt="Retrato de Fernando Ugalde"></figure>
       <div>
         <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Quién te acompaña?</div>
-        <h2 class="sec-title">Fernando <em>Ugalde</em></h2>
+        <h2 class="sec-title">Fernando Ugalde</h2>
         <p class="sec-desc lf-voz">Te comprendo. Yo también estuve como tú. Tenía una vida que parecía envidiable, pero yo no podía habitar mi propia piel.</p>
         <p class="sec-desc">Trabajo en mí desde 2008 y llevo 14 años acompañando a personas de diferentes partes del mundo, con problemas de diferentes raíces.</p>
         <p class="lm-link"><a href="index.html#historia">Conoce mi historia</a></p>
@@ -428,7 +456,7 @@
 <section class="section" id="ruta">
   <div class="wrap">
     <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> La ruta completa</div>
-    <h2 class="sec-title lf-ancho">Te acompaño en tu proceso <em>hasta que camines por ti mismo.</em></h2>
+    <h2 class="sec-title lf-ancho">Te acompaño en tu proceso hasta que camines por ti mismo.</h2>
     <p class="sec-desc">Tu propio ciclo de reinvención.</p>
     <ol class="lf-ruta" id="linea">
       <li><h3>Una conversación</h3><p class="t">15 minutos, sin costo</p><p>Me cuentas qué te trajo. Vemos si soy la persona indicada.</p></li>
@@ -443,7 +471,7 @@
 <section class="section alt" id="conversar">
   <div class="wrap">
     <div class="pr-dos">
-      <div><div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Tus dudas</div><h2 class="sec-title">Ahora es <em>el mejor momento.</em></h2>
+      <div><div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Tus dudas</div><h2 class="sec-title">Ahora es el mejor momento.</h2>
       <div class="cta lf-cta"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="cta-btn" target="_blank" rel="noopener">Pedir una conversación de 15 minutos</a></div></div>
       <div><details class="acordeon-item"><summary class="acordeon-header">¿Esto es para mí?</summary><div class="acordeon-body"><h4>Es para ti si…</h4><ul class="lm-lista"><li>Ya probaste otras formas y sigues volviendo a lo mismo.</li><li>Quieres hacerte responsable de tu cambio, con alguien a tu lado.</li></ul>
       <h4>No es para ti si…</h4><ul class="lm-lista"><li>Buscas una solución rápida, o que alguien te diga qué hacer.</li><li>Necesitas que todo sea cómodo: aquí se nombra, con respeto, lo que incomoda.</li><li>Necesitas atención clínica ahora: esto no sustituye la terapia, la psiquiatría ni la atención de emergencia.</li></ul></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Cuánto cuesta, y cuánto tiempo me pide?</summary><div class="acordeon-body"><p>Depende del programa que necesites, por eso primero conversamos. Conoces la inversión completa antes de decidir. Los 15 minutos no tienen costo ni compromiso.</p><p>Sesiones de 2 horas, al ritmo que acordemos. Entre una y otra, tus acuerdos y una bitácora breve.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Quién ve lo que te cuento?</summary><div class="acordeon-body"><p>Nadie más ve tus respuestas ni lo que me cuentas, salvo lo que tú autorices. Antes de empezar te pido tu consentimiento por escrito, y tú decides qué compartes.</p><p>Antes de empezar te pido tu consentimiento por escrito. No vendo tu información ni la comparto con fines comerciales. Como no es terapia, no la cubre la confidencialidad legal que existe entre un paciente y un terapeuta.</p><p>El detalle está en el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Esto sustituye una terapia?</summary><div class="acordeon-body"><p>Es acompañamiento personal y profesional, uno a uno. No soy psicólogo, psiquiatra, médico ni otro profesional de la salud con licencia. No diagnostico ni trato ninguna condición, y no receto, cambio ni opino sobre medicación.</p><p>No sustituye la terapia, la psiquiatría ni la atención médica. Si ya trabajas con un profesional, con gusto trabajo en paralelo, con tu consentimiento. Es para mayores de 18 años.</p><p>Si estás en crisis, llama a la Línea de la Vida (800 911 2000, las 24 horas) o al número de emergencias de tu localidad.</p></div></details><details class="lf-mas"><summary>Más preguntas</summary><details class="acordeon-item"><summary class="acordeon-header">¿Hay garantía? Pagos y cambios</summary><div class="acordeon-body"><p>Precios en pesos mexicanos, con IVA incluido. Se paga un anticipo y dos pagos en fechas que acordamos antes de empezar, por transferencia o tarjeta. Si necesitas factura, dímelo.</p><p>Puedes reprogramar con más de 24 horas de aviso y pausar hasta 2 semanas. Si necesitas cancelar por razones económicas, no hay problema.</p><p><strong>Garantía de satisfacción.</strong> Después de cada sesión calificas del 1 al 10 qué tan útil te resultó. Si al cumplir un tercio de tu programa el promedio está por debajo de 7.5, y cumpliste todas tus actividades y acuerdos, te devuelvo lo que hayas pagado y cerramos. Mide qué tan útil te resulta el proceso, no un resultado específico.</p><p>Las condiciones completas están en tu Acuerdo de Servicio y en los <a href="terminos.html">términos del servicio</a>.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué programa me toca?</summary><div class="acordeon-body"><ul class="lm-lista">
@@ -473,7 +501,22 @@ function v(){q=false;var r=l.getBoundingClientRect(),h=innerHeight,col=getComput
  t=col?(h*.92-r.top)/(h*.5):(h*.7-r.top)/r.height;t=Math.max(0,Math.min(1,t));l.style.setProperty('--va',t);
  p.forEach(function(e,i){var m=col?i/p.length:e.offsetTop/l.offsetHeight;e.classList.toggle('va',t>0&&t>=m)})}
 function s(){if(!q){q=true;requestAnimationFrame(v)}}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);v();
-['rombo','firma'].forEach(function(i){var e=document.getElementById(i);if(!('IntersectionObserver' in window)){e.classList.remove('espera');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.remove('espera');o.disconnect()}},{threshold:.35}).observe(e)})})();
+['firma'].forEach(function(i){var e=document.getElementById(i);if(!('IntersectionObserver' in window)){e.classList.remove('espera');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.remove('espera');o.disconnect()}},{threshold:.35}).observe(e)})})();
+</script>
+<script>
+/* El rombo se teje: personal, familiar, profesional, comercial y, al final, la orbita */
+(function(){if(!document.documentElement.classList.contains('mov'))return;
+var e=document.getElementById('llevas'),f=e.querySelector('.lf-fijo'),d=f.firstElementChild,r=document.getElementById('rombo'),
+ L=['b-personal','b-espiritual','b-profesional','b-comercial'].map(function(c){return [].slice.call(r.querySelectorAll('.'+c+' path'))}),
+ N=['p','f','r','c','e'].map(function(c){return r.querySelector('li.'+c)}),o=r.querySelector('.orbita'),T=0,u=-1,q=false;L.forEach(function(a){T+=a.length});
+function mide(){e.classList.remove('sin-fijo');if(d.offsetHeight>innerHeight-72)e.classList.add('sin-fijo');u=-1;pinta()}
+function pinta(){q=false;var x=e.getBoundingClientRect(),b=r.getBoundingClientRect(),h=innerHeight,
+ p=e.classList.contains('sin-fijo')?(h*.85-b.top)/(h*.6):(h*.25-x.top)/(900+h*.25-230);
+ p=Math.max(0,Math.min(1,p));var n=Math.round(p*(T+14));if(n===u)return;u=n;var k=0;
+ L.forEach(function(a,i){a.forEach(function(z){z.classList.toggle('ya',k++<n)});N[i].classList.toggle('ya',n>=k-a.length*.5)});
+ o.classList.toggle('ya',n>T+4);N[4].classList.toggle('ya',n>T+8)}
+function s(){if(!q){q=true;requestAnimationFrame(pinta)}}
+addEventListener('scroll',s,{passive:true});addEventListener('resize',mide);addEventListener('load',mide);if(document.fonts)document.fonts.ready.then(mide);mide()})();
 </script>
 </body>
 </html>
