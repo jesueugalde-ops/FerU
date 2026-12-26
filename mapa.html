@@ -22,9 +22,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Evaluación Espejo · Tu radar de 12 áreas · Innovación Humana">
 <meta name="twitter:image" content="https://jesueugalde-ops.github.io/FerU/img/og-mapa.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
   :root{
     --negro:#000000; --negro-2:#070707; --negro-3:#0F0E0C;
     --oro:#C8993A; --oro-claro:#E0B968; --oro-suave:#8A6E3A;
@@ -174,6 +176,32 @@
 .esp-pair.gap .ep-v{color:#E8C97A}
 .esp-pair.gap .ep-n::after{content:' ◆';color:#E8C97A}
 .esp-note{font-size:12.5px;color:#BBBBB6;margin-top:12px;line-height:1.6}
+
+/* ---- Letra legible: nada por debajo de 13 px ---- */
+:root{--gris:#A6A6A1}
+.eyebrow,.dim-note,.tab-dim .tn,.tab-dim .tcta,.name-hint,.q-indicator,.rbox .rsub,.reflexion .rtitle,.cta-sub,.esp-ttl,.espejo-explain .esp-title{font-size:13px}
+.eyebrow{letter-spacing:.16em}.tab-dim .tn,.tab-dim .tcta,.name-hint,.q-indicator,.rbox .rsub,.reflexion .rtitle,.espejo-explain .esp-title{letter-spacing:.06em}
+.lede{font-size:21px}.ctx-mini{font-size:15px;text-align:center}.qtitle{font-size:24px}.qtext,.reflexion p,.espejo-explain{font-size:15.5px}
+.leg-row,.esp-alert,.esp-ok,.esp-note{font-size:14px}.esp-pair{font-size:14.5px}.name-card input::placeholder{color:#948C78}
+.btn,.cta-block a{font-size:13.5px}.foot{font-size:13px;letter-spacing:0;line-height:1.6;color:#A6A6A1}.foot>span{font-size:14px!important;opacity:1!important}
+.foot a{display:inline-block;padding:10px 0}
+.sbtn{font-size:15px;color:#CFCAC0}.sbtn:focus-visible,.btn:focus-visible,.cta-block a:focus-visible{outline:2px solid #E8C97A;outline-offset:3px}
+@media(max-width:1180px){.srow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px}.sbtn{width:auto;height:44px}}
+@media(max-width:560px){.frame{padding:40px 18px 80px}.srow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sbtn{width:auto;height:46px}.qcard{padding:22px 18px}.rbox{padding:24px 18px}.name-card{padding:28px 20px 30px}.legend{grid-template-columns:1fr}#radar{max-width:100%;height:auto}}
+/* ---- Permiso antes de enviar ---- */
+.permiso{margin-top:26px;padding:18px;border:1px solid var(--oro-faded-borde);background:var(--negro-3)}
+.permiso label{display:grid;grid-template-columns:26px 1fr;gap:14px;font-size:15px;line-height:1.6;color:var(--hueso);cursor:pointer}
+.permiso input{width:26px;height:26px;margin:0;accent-color:#E8C97A;cursor:pointer}
+.permiso input:focus-visible{outline:2px solid #E8C97A;outline-offset:3px}
+.permiso a,.sin-datos a{color:#E8C97A;text-underline-offset:4px}
+.permiso p{margin-top:10px;padding-left:40px;font-size:14px;line-height:1.55;color:#F0B27A}
+.permiso p:empty{display:none}
+.permiso.falta{border-color:#F0B27A}
+.actions{margin-top:16px}
+button.btn-wa{font-family:var(--sans)}.btn-wa.espera{background:#4A3F27;border-color:#4A3F27;color:#EDE8DE}
+.sin-datos{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--gris);text-align:center}
+.sin-datos a{display:inline-block;padding:6px 0}
+@media print{.permiso,.sin-datos{display:none!important}}
 </style>
 </head>
 <body>
@@ -218,10 +246,15 @@
           <div id="reflexionText"></div>
         </div>
 
+        <div class="permiso" id="permiso">
+          <label for="acepto"><input type="checkbox" id="acepto"><span>Acepto enviarle mis respuestas a Fernando Ugalde por WhatsApp, para conversar sobre mi resultado. Pueden tocar temas sensibles, como mi salud, mis creencias o mi vida sexual. Leí el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+          <p id="permisoAviso" role="status"></p>
+        </div>
         <div class="actions">
-          <a href="#" class="btn btn-wa" id="btnWa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <a class="btn btn-wa espera" id="btnWa" role="button" tabindex="0" aria-describedby="permisoAviso">Enviar por WhatsApp</a>
           <button class="btn btn-print" onclick="window.print()">Imprimir Resultado</button>
         </div>
+        <p class="sin-datos">¿Prefieres no enviarlas? <a href="https://wa.me/525643440676?text=Hola%20Fer%2C%20hice%20la%20Evaluaci%C3%B3n%20Espejo%20y%20quiero%20conversar%2015%20minutos." target="_blank" rel="noopener">Escríbele sin tus respuestas</a>.</p>
       </div>
 
       <div class="cta-block">
@@ -310,7 +343,7 @@ let currentDim = DATA[_hash] ? _hash : "personal";
 let scores = { personal:Array(12).fill(0), profesional:Array(12).fill(0), comercial:Array(12).fill(0) };
 let nombre = "";
 
-document.getElementById("nombreInput").addEventListener("input", e=>{ nombre = e.target.value.trim(); });
+document.getElementById("nombreInput").addEventListener("input", e=>{ nombre = e.target.value.trim(); updateWaLink(); });
 
 function buildTabs(){
   const box = document.getElementById("tabsDim");
@@ -434,8 +467,8 @@ function drawRadar(){
     ctx.fill();
   }
   // labels
-  ctx.font = "10px JetBrains Mono";
-  ctx.fillStyle = "#8C8C8C";
+  ctx.font = "13px JetBrains Mono, monospace";
+  ctx.fillStyle = "#B5B5B0";
   for(let i=0;i<N;i++){
     const ang = (Math.PI*2*i/N) - Math.PI/2;
     const x = cx+(R+16)*Math.cos(ang), y=cy+(R+16)*Math.sin(ang);
@@ -542,10 +575,21 @@ function updateWaLink(){
   } else {
     msg += `\n(Resultado incompleto — ${answered}/12 áreas respondidas)`;
   }
-  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  document.getElementById("btnWa").href = url;
+  msg += `\n\nLeí el aviso de privacidad y acepto enviarte estas respuestas.`;
+  // El enlace con las respuestas solo existe cuando la persona acepta
+  const b = document.getElementById("btnWa"), si = document.getElementById("acepto").checked;
+  b.classList.toggle("espera", !si);
+  if(si){ b.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`; b.target = "_blank"; b.rel = "noopener"; b.removeAttribute("role"); }
+  else { b.removeAttribute("href"); b.removeAttribute("target"); b.setAttribute("role","button"); }
 }
 
+{
+  const c = document.getElementById("acepto"), caja = document.getElementById("permiso"), aviso = document.getElementById("permisoAviso"), b = document.getElementById("btnWa");
+  c.addEventListener("change", ()=>{ caja.classList.remove("falta"); aviso.textContent = ""; updateWaLink(); });
+  const pide = e=>{ if(c.checked) return; e.preventDefault(); caja.classList.add("falta"); aviso.textContent = "Marca la casilla para poder enviarlas."; c.focus(); };
+  b.addEventListener("click", pide);
+  b.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" ") pide(e); });
+}
 buildTabs();
 buildForm();
 renderResults();
