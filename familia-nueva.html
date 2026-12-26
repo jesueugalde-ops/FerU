@@ -292,18 +292,32 @@
 .lf-tres h3{margin:24px 0 8px;font:400 clamp(30px,2.6vw,42px)/1.1 var(--serif);color:var(--oro-vivo)}
 .lf-tres p{margin:0;font:300 clamp(20px,1.5vw,24px)/1.45 var(--serif);color:#DCDCD6;text-wrap:pretty}
 .lf-dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,5vw,96px);align-items:center}
-.lf-tablero{position:relative;padding:clamp(14px,1.4vw,22px);border:1px solid #C9A84C66;background:linear-gradient(#C9A84C14 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#C9A84C14 1px,transparent 1px) 0 0/22px 22px,#0B0A08}
-.lf-tablero ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lf-tablero li{min-height:clamp(128px,11.5vw,184px);padding:18px 20px;border:1px solid #C9A84C40;background:#0B0A08cc;display:flex;flex-wrap:wrap;gap:8px;align-content:space-between}
-.lf-tablero b{flex-basis:100%;font:400 clamp(24px,2vw,32px)/1.1 var(--serif);color:#F6F6F2}
-.lf-tablero li:nth-child(2) b,.lf-tablero li:nth-child(4) b{text-align:right}.lf-tablero li:nth-child(2),.lf-tablero li:nth-child(4){justify-content:flex-end}
-.lf-tablero i{width:22px;height:22px;background:#E8C97A;opacity:.85}.lf-tablero i:nth-of-type(2){opacity:.5}.lf-tablero i:nth-of-type(3){opacity:.25}
-.lf-tablero li:nth-child(3),.lf-tablero li:nth-child(4){flex-direction:row}.lf-tablero li:nth-child(3) b,.lf-tablero li:nth-child(4) b{order:2}
-.lf-tablero .inv{grid-column:1/-1;min-height:0;border-style:dashed;background:none;display:flex;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:12px;padding:16px}
-.lf-tablero .inv b{flex:none}.lf-tablero .inv span{font:italic 300 21px/1.2 var(--serif);color:#E8C97A}
-.lf-centro{position:absolute;left:50%;top:calc(clamp(14px,1.4vw,22px) + clamp(128px,11.5vw,184px) + 6px);width:clamp(104px,9vw,140px);translate:-50% -50%}
-.lf-centro svg{display:block}.lf-centro path{fill:#0B0A08;stroke:#C9A84C;stroke-width:1.4}
-.lf-centro span{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(26px,2.2vw,34px)/1 var(--serif);color:#E8C97A}
+.lf-foto{position:relative;margin:32px 0 48px 16px;max-width:460px}
+.lf-foto::before{content:'';position:absolute;inset:16px 16px -16px -16px;border:1px solid #C9A84C8c}
+.lf-foto img{position:relative;display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 40%}
+.lf-rombo{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin-inline:auto}
+.lf-rombo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lf-rombo svg path{fill:none;stroke:#C9A84C;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lf-rombo .brazo path{stroke-opacity:.38;fill:#C9A84C;fill-opacity:calc(.014 + var(--i)*.0046);transition:fill-opacity .6s,stroke-opacity .6s;transition-delay:calc((25 - var(--i))*22ms)}
+.lf-rombo .brazo .lomo{fill:none;stroke:#E8C97A;stroke-width:1.6;stroke-opacity:.9;transition-delay:.5s}
+.lf-rombo .orilla{stroke-opacity:.8}
+.lf-rombo .centro path{fill:#0A0A0C;stroke:#E8C97A;stroke-width:1.5}.lf-rombo .centro circle{display:none}
+.lf-rombo .orbita{fill:none;stroke:#E8C97A;stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:1 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.js .lf-rombo.espera .brazo path{stroke-opacity:0;fill-opacity:0}
+.lf-rombo ul{list-style:none;margin:0;padding:0}
+.lf-rombo li{position:absolute;translate:-50% -50%;padding:8px 16px 12px;background:radial-gradient(closest-side,#0A0A0C 74%,transparent);font:500 clamp(23px,2vw,32px)/1.1 var(--serif);color:#F6F6F2;white-space:nowrap;text-align:center}
+.lf-rombo .p{left:6%;top:50%}.lf-rombo .f{left:50%;top:6%}.lf-rombo .r{left:94%;top:50%}.lf-rombo .c{left:50%;top:94%}
+.lf-rombo .e{left:81.1%;top:81.1%;color:#E8C97A}.lf-rombo .e span{display:block;margin-top:2px;font:italic 400 .72em/1.1 var(--serif);color:#C9C9C2}
+.lf-rombo b{position:absolute;left:50%;top:50%;translate:-50% -56%;font:italic 500 clamp(28px,3vw,46px)/1 var(--serif);color:#F6F6F2}
+.lf-ideal{padding:clamp(14px,2vw,30px);background:radial-gradient(120% 90% at 50% 0,#FCFCFA,#F2F2EE 62%,#E4E3DC);color:#100D07}
+.lf-marfil{border:1px solid #C9A84C;outline:1px solid #C9A84C80;outline-offset:-7px;padding:clamp(52px,6vw,96px) clamp(26px,6vw,110px);text-align:center}
+.lf-para{margin:0 0 16px;font:italic 500 clamp(24px,2vw,32px)/1.2 var(--serif);color:#7A5A16}
+.lf-quien{margin:0 auto;max-width:21em;font:400 clamp(30px,3.5vw,56px)/1.14 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.lf-quien em{color:#7A5A16}
+.lf-firma{display:block;width:clamp(230px,24vw,360px);margin:0 auto clamp(56px,6vw,90px);overflow:visible}
+.lf-firma path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+.js .lf-firma.espera path{stroke-dashoffset:1.02}
+.lf-firma path{transition:stroke-dashoffset .8s .2s cubic-bezier(.5,.1,.3,1)}.lf-firma path:nth-of-type(2){transition-delay:.9s;transition-duration:.7s}.lf-firma path:nth-of-type(3){transition-delay:1.5s;transition-duration:1.8s}
 #quien .lf-voz{font-size:clamp(25px,2vw,32px);line-height:1.35;color:#F6F6F2}
 .lf-ancho{max-width:17em}
 .lf-ruta{--va:0;position:relative;list-style:none;margin:clamp(44px,5vw,76px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2vw,34px)}
@@ -316,9 +330,10 @@
 .lf-ruta p{margin:0;font:300 18px/1.5 var(--serif);font-size:19px;color:#C9C9C2}
 .lf-ruta .t{margin-bottom:10px;font:500 13px/1.5 Montserrat,sans-serif;color:#E8C97A}
 .lf-cta{margin-top:34px}
-.lf-cierre{margin:clamp(72px,8vw,130px) 0 clamp(48px,5vw,80px);text-align:center;font:300 clamp(36px,4.4vw,72px)/1.12 var(--serif);color:#F6F6F2;text-wrap:balance}.lf-cierre em{display:block;color:#E8C97A}
+.lf-cierre{margin:clamp(72px,8vw,130px) 0 clamp(26px,3vw,44px);text-align:center;font:300 clamp(36px,4.4vw,72px)/1.12 var(--serif);color:#F6F6F2;text-wrap:balance}.lf-cierre em{display:block;color:#E8C97A}
 .lf-mas{margin-top:22px}.lf-mas>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 14px/1.5 Montserrat,sans-serif;color:#B9B9B2;text-decoration:underline;text-underline-offset:5px}
-@media(min-width:861px) and (max-width:1240px){.hero.lf h1{font-size:min(4.05vw,8.6vh)}}
+@media(min-width:861px) and (max-width:1240px){.lf-rombo .p{left:10%}.lf-rombo .r{left:88%}.lf-rombo li{font-size:22px;padding-inline:10px}.lf-rombo .e{left:82%;top:82%}
+.hero.lf h1{font-size:min(4.05vw,8.6vh)}}
 @media(min-width:861px) and (max-height:640px){.hero.lf{padding-top:20px}.hero.lf .hero-kicker{margin-bottom:8px}.hero.lf h1{font-size:min(3.8vw,8.2vh);line-height:1}.hero.lf .cta{margin-top:12px}.hero.lf .hero-intro{margin-top:12px}}
 @media(max-width:1000px){
  .lf-ruta{grid-template-columns:1fr;gap:34px}
@@ -333,9 +348,10 @@
 }
 @media(min-width:561px) and (max-width:860px){.hero.lf .hero-foto{aspect-ratio:16/9}.hero.lf .hero-foto img{object-position:50% 30%}.hero.lf h1{font-size:clamp(46px,7.4vw,62px)}.hero.lf .hero-content{margin-top:0}.hero.lf .cta .cta-btn{width:auto}}
 @media(max-width:560px){.hero.lf .hero-foto{aspect-ratio:5/4}.hero.lf .hero-intro{margin-top:16px}.hero.lf .cta{margin-top:22px}}
-@media(max-width:640px){.lf-tres{grid-template-columns:1fr;gap:44px}.lf-tablero li{padding:14px}.lf-tablero b{font-size:23px}.lf-cta .cta-btn{width:100%}}
-@media(prefers-reduced-motion:reduce){.lf-ruta li::before{transition:none}}
+@media(max-width:640px){.lf-tres{grid-template-columns:1fr;gap:44px}.lf-rombo{width:calc(100% + 16px);margin-inline:-8px}.lf-rombo li{font-size:21px;padding-inline:8px}.lf-rombo .p{left:14%}.lf-rombo .r{left:84%}.lf-rombo svg{scale:.84}.lf-rombo .f{top:13%}.lf-rombo .c{top:87%}.lf-rombo .e{left:79%;top:77%}.lf-cta .cta-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.lf-ruta li::before,.lf-firma path,.lf-rombo svg path{transition:none!important}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-rombo-mark" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="currentColor" stroke="none"/></symbol><pattern id="cuadricula" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#C9A84C" stroke-opacity=".11" stroke-width=".6"/></pattern></defs></svg>
@@ -352,6 +368,13 @@
     <p class="hero-intro">Te acompaño a ver lo que se repite en tu vida, a encontrar el problema de raíz y a practicar nuevas formas de decidir.</p>
     <div class="cta"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="cta-btn" target="_blank" rel="noopener">Pedir una conversación de 15 minutos</a></div>
     <p class="lm-link">¿Ya lo tienes claro? <a href="https://calendly.com/fer-ugaldemx/sesion-de-mapeo-ih?utm_source=landing-mx&amp;utm_medium=web" target="_blank" rel="noopener">Agenda tu Sesión de Mapeo</a>.</p>
+  </div>
+</section>
+
+<section class="lf-ideal" id="ideal">
+  <div class="lf-marfil">
+    <p class="lf-para">Ideal para</p>
+    <p class="lf-quien">quien ya invirtió en terapias, coachings, talleres o ceremonias de sanación, <em>y busca un ciclo de reinvención con resultados tangibles.</em></p>
   </div>
 </section>
 
@@ -373,15 +396,13 @@
       <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Qué te llevas?</div>
       <h2 class="sec-title">Un antes y un después <em>en tu vida.</em></h2>
       <p class="sec-desc">Tu identidad, trabajada en sesiones y diseñada en un tablero que se queda contigo.</p>
+      <figure class="lf-foto"><img src="img/feru-planos.webp" loading="lazy" decoding="async" alt="El tablero de Fernando, abierto en su computadora"></figure>
       <p class="lm-nota">Es mi intención y mi compromiso con el proceso, no una garantía de resultado: también depende de lo que practiques.</p>
     </div>
-    <div class="lf-tablero">
-      <ul aria-label="Dimensiones de tu tablero">
-        <li><b>Personal</b><i></i><i></i><i></i></li><li><b>Familiar</b><i></i><i></i><i></i></li>
-        <li><b>Profesional</b><i></i><i></i><i></i></li><li><b>Comercial</b><i></i><i></i><i></i></li>
-        <li class="inv"><b>Espiritual</b><span>si tú quieres</span></li>
-      </ul>
-      <div class="lf-centro" aria-hidden="true"><svg viewBox="-60 -60 120 120"><path d="M0-56 56 0 0 56-56 0Z"/><path d="M0-44 44 0 0 44-44 0Z"/></svg><span>Tú</span></div>
+    <div class="lf-rombo espera" id="rombo">
+      <svg class="figura" viewBox="-500 -500 1000 1000" aria-hidden="true"><circle class="orbita" r="440"/><g class="brazo b-espiritual"><path style="--i:0" d="M0.0 -440.0L25.1 -414.9L-414.9 -25.1Z"/><path style="--i:1" d="M25.1 -414.9L47.3 -389.8L-389.8 -47.3Z"/><path style="--i:2" d="M47.3 -389.8L66.9 -364.9L-364.9 -66.9Z"/><path style="--i:3" d="M66.9 -364.9L83.9 -340.2L-340.2 -83.9Z"/><path style="--i:4" d="M83.9 -340.2L98.5 -316.1L-316.1 -98.5Z"/><path style="--i:5" d="M98.5 -316.1L110.9 -292.4L-292.4 -110.9Z"/><path style="--i:6" d="M110.9 -292.4L121.3 -269.4L-269.4 -121.3Z"/><path style="--i:7" d="M121.3 -269.4L129.7 -247.1L-247.1 -129.7Z"/><path style="--i:8" d="M129.7 -247.1L136.4 -225.6L-225.6 -136.4Z"/><path style="--i:9" d="M136.4 -225.6L141.5 -205.0L-205.0 -141.5Z"/><path style="--i:10" d="M141.5 -205.0L145.1 -185.2L-185.2 -145.1Z"/><path style="--i:11" d="M145.1 -185.2L147.4 -166.4L-166.4 -147.4Z"/><path style="--i:12" d="M147.4 -166.4L148.5 -148.5L-148.5 -148.5Z"/><path style="--i:13" d="M148.5 -148.5L148.5 -131.5L-131.5 -148.5Z"/><path style="--i:14" d="M148.5 -131.5L147.5 -115.6L-115.6 -147.5Z"/><path style="--i:15" d="M147.5 -115.6L145.7 -100.6L-100.6 -145.7Z"/><path style="--i:16" d="M145.7 -100.6L143.1 -86.5L-86.5 -143.1Z"/><path style="--i:17" d="M143.1 -86.5L139.9 -73.4L-73.4 -139.9Z"/><path style="--i:18" d="M139.9 -73.4L136.1 -61.3L-61.3 -136.1Z"/><path style="--i:19" d="M136.1 -61.3L131.8 -50.0L-50.0 -131.8Z"/><path style="--i:20" d="M131.8 -50.0L127.2 -39.6L-39.6 -127.2Z"/><path style="--i:21" d="M127.2 -39.6L122.2 -30.1L-30.1 -122.2Z"/><path style="--i:22" d="M122.2 -30.1L116.9 -21.4L-21.4 -116.9Z"/><path style="--i:23" d="M116.9 -21.4L111.5 -13.5L-13.5 -111.5Z"/><path style="--i:24" d="M111.5 -13.5L105.9 -6.4L-6.4 -105.9Z"/><path style="--i:25" d="M105.9 -6.4L100.2 0.0L0.0 -100.2Z"/><path class="lomo" d="M0.0 -440.0L25.1 -414.9L47.3 -389.8L66.9 -364.9L83.9 -340.2L98.5 -316.1L110.9 -292.4L121.3 -269.4L129.7 -247.1L136.4 -225.6L141.5 -205.0L145.1 -185.2L147.4 -166.4L148.5 -148.5L148.5 -131.5L147.5 -115.6L145.7 -100.6L143.1 -86.5L139.9 -73.4L136.1 -61.3L131.8 -50.0L127.2 -39.6L122.2 -30.1L116.9 -21.4L111.5 -13.5L105.9 -6.4L100.2 0.0"/></g><g class="brazo b-profesional"><path style="--i:0" d="M440.0 0.0L414.9 25.1L25.1 -414.9Z"/><path style="--i:1" d="M414.9 25.1L389.8 47.3L47.3 -389.8Z"/><path style="--i:2" d="M389.8 47.3L364.9 66.9L66.9 -364.9Z"/><path style="--i:3" d="M364.9 66.9L340.2 83.9L83.9 -340.2Z"/><path style="--i:4" d="M340.2 83.9L316.1 98.5L98.5 -316.1Z"/><path style="--i:5" d="M316.1 98.5L292.4 110.9L110.9 -292.4Z"/><path style="--i:6" d="M292.4 110.9L269.4 121.3L121.3 -269.4Z"/><path style="--i:7" d="M269.4 121.3L247.1 129.7L129.7 -247.1Z"/><path style="--i:8" d="M247.1 129.7L225.6 136.4L136.4 -225.6Z"/><path style="--i:9" d="M225.6 136.4L205.0 141.5L141.5 -205.0Z"/><path style="--i:10" d="M205.0 141.5L185.2 145.1L145.1 -185.2Z"/><path style="--i:11" d="M185.2 145.1L166.4 147.4L147.4 -166.4Z"/><path style="--i:12" d="M166.4 147.4L148.5 148.5L148.5 -148.5Z"/><path style="--i:13" d="M148.5 148.5L131.5 148.5L148.5 -131.5Z"/><path style="--i:14" d="M131.5 148.5L115.6 147.5L147.5 -115.6Z"/><path style="--i:15" d="M115.6 147.5L100.6 145.7L145.7 -100.6Z"/><path style="--i:16" d="M100.6 145.7L86.5 143.1L143.1 -86.5Z"/><path style="--i:17" d="M86.5 143.1L73.4 139.9L139.9 -73.4Z"/><path style="--i:18" d="M73.4 139.9L61.3 136.1L136.1 -61.3Z"/><path style="--i:19" d="M61.3 136.1L50.0 131.8L131.8 -50.0Z"/><path style="--i:20" d="M50.0 131.8L39.6 127.2L127.2 -39.6Z"/><path style="--i:21" d="M39.6 127.2L30.1 122.2L122.2 -30.1Z"/><path style="--i:22" d="M30.1 122.2L21.4 116.9L116.9 -21.4Z"/><path style="--i:23" d="M21.4 116.9L13.5 111.5L111.5 -13.5Z"/><path style="--i:24" d="M13.5 111.5L6.4 105.9L105.9 -6.4Z"/><path style="--i:25" d="M6.4 105.9L0.0 100.2L100.2 0.0Z"/><path class="lomo" d="M440.0 0.0L414.9 25.1L389.8 47.3L364.9 66.9L340.2 83.9L316.1 98.5L292.4 110.9L269.4 121.3L247.1 129.7L225.6 136.4L205.0 141.5L185.2 145.1L166.4 147.4L148.5 148.5L131.5 148.5L115.6 147.5L100.6 145.7L86.5 143.1L73.4 139.9L61.3 136.1L50.0 131.8L39.6 127.2L30.1 122.2L21.4 116.9L13.5 111.5L6.4 105.9L0.0 100.2"/></g><g class="brazo b-comercial"><path style="--i:0" d="M0.0 440.0L-25.1 414.9L414.9 25.1Z"/><path style="--i:1" d="M-25.1 414.9L-47.3 389.8L389.8 47.3Z"/><path style="--i:2" d="M-47.3 389.8L-66.9 364.9L364.9 66.9Z"/><path style="--i:3" d="M-66.9 364.9L-83.9 340.2L340.2 83.9Z"/><path style="--i:4" d="M-83.9 340.2L-98.5 316.1L316.1 98.5Z"/><path style="--i:5" d="M-98.5 316.1L-110.9 292.4L292.4 110.9Z"/><path style="--i:6" d="M-110.9 292.4L-121.3 269.4L269.4 121.3Z"/><path style="--i:7" d="M-121.3 269.4L-129.7 247.1L247.1 129.7Z"/><path style="--i:8" d="M-129.7 247.1L-136.4 225.6L225.6 136.4Z"/><path style="--i:9" d="M-136.4 225.6L-141.5 205.0L205.0 141.5Z"/><path style="--i:10" d="M-141.5 205.0L-145.1 185.2L185.2 145.1Z"/><path style="--i:11" d="M-145.1 185.2L-147.4 166.4L166.4 147.4Z"/><path style="--i:12" d="M-147.4 166.4L-148.5 148.5L148.5 148.5Z"/><path style="--i:13" d="M-148.5 148.5L-148.5 131.5L131.5 148.5Z"/><path style="--i:14" d="M-148.5 131.5L-147.5 115.6L115.6 147.5Z"/><path style="--i:15" d="M-147.5 115.6L-145.7 100.6L100.6 145.7Z"/><path style="--i:16" d="M-145.7 100.6L-143.1 86.5L86.5 143.1Z"/><path style="--i:17" d="M-143.1 86.5L-139.9 73.4L73.4 139.9Z"/><path style="--i:18" d="M-139.9 73.4L-136.1 61.3L61.3 136.1Z"/><path style="--i:19" d="M-136.1 61.3L-131.8 50.0L50.0 131.8Z"/><path style="--i:20" d="M-131.8 50.0L-127.2 39.6L39.6 127.2Z"/><path style="--i:21" d="M-127.2 39.6L-122.2 30.1L30.1 122.2Z"/><path style="--i:22" d="M-122.2 30.1L-116.9 21.4L21.4 116.9Z"/><path style="--i:23" d="M-116.9 21.4L-111.5 13.5L13.5 111.5Z"/><path style="--i:24" d="M-111.5 13.5L-105.9 6.4L6.4 105.9Z"/><path style="--i:25" d="M-105.9 6.4L-100.2 0.0L0.0 100.2Z"/><path class="lomo" d="M0.0 440.0L-25.1 414.9L-47.3 389.8L-66.9 364.9L-83.9 340.2L-98.5 316.1L-110.9 292.4L-121.3 269.4L-129.7 247.1L-136.4 225.6L-141.5 205.0L-145.1 185.2L-147.4 166.4L-148.5 148.5L-148.5 131.5L-147.5 115.6L-145.7 100.6L-143.1 86.5L-139.9 73.4L-136.1 61.3L-131.8 50.0L-127.2 39.6L-122.2 30.1L-116.9 21.4L-111.5 13.5L-105.9 6.4L-100.2 0.0"/></g><g class="brazo b-personal"><path style="--i:0" d="M-440.0 0.0L-414.9 -25.1L-25.1 414.9Z"/><path style="--i:1" d="M-414.9 -25.1L-389.8 -47.3L-47.3 389.8Z"/><path style="--i:2" d="M-389.8 -47.3L-364.9 -66.9L-66.9 364.9Z"/><path style="--i:3" d="M-364.9 -66.9L-340.2 -83.9L-83.9 340.2Z"/><path style="--i:4" d="M-340.2 -83.9L-316.1 -98.5L-98.5 316.1Z"/><path style="--i:5" d="M-316.1 -98.5L-292.4 -110.9L-110.9 292.4Z"/><path style="--i:6" d="M-292.4 -110.9L-269.4 -121.3L-121.3 269.4Z"/><path style="--i:7" d="M-269.4 -121.3L-247.1 -129.7L-129.7 247.1Z"/><path style="--i:8" d="M-247.1 -129.7L-225.6 -136.4L-136.4 225.6Z"/><path style="--i:9" d="M-225.6 -136.4L-205.0 -141.5L-141.5 205.0Z"/><path style="--i:10" d="M-205.0 -141.5L-185.2 -145.1L-145.1 185.2Z"/><path style="--i:11" d="M-185.2 -145.1L-166.4 -147.4L-147.4 166.4Z"/><path style="--i:12" d="M-166.4 -147.4L-148.5 -148.5L-148.5 148.5Z"/><path style="--i:13" d="M-148.5 -148.5L-131.5 -148.5L-148.5 131.5Z"/><path style="--i:14" d="M-131.5 -148.5L-115.6 -147.5L-147.5 115.6Z"/><path style="--i:15" d="M-115.6 -147.5L-100.6 -145.7L-145.7 100.6Z"/><path style="--i:16" d="M-100.6 -145.7L-86.5 -143.1L-143.1 86.5Z"/><path style="--i:17" d="M-86.5 -143.1L-73.4 -139.9L-139.9 73.4Z"/><path style="--i:18" d="M-73.4 -139.9L-61.3 -136.1L-136.1 61.3Z"/><path style="--i:19" d="M-61.3 -136.1L-50.0 -131.8L-131.8 50.0Z"/><path style="--i:20" d="M-50.0 -131.8L-39.6 -127.2L-127.2 39.6Z"/><path style="--i:21" d="M-39.6 -127.2L-30.1 -122.2L-122.2 30.1Z"/><path style="--i:22" d="M-30.1 -122.2L-21.4 -116.9L-116.9 21.4Z"/><path style="--i:23" d="M-21.4 -116.9L-13.5 -111.5L-111.5 13.5Z"/><path style="--i:24" d="M-13.5 -111.5L-6.4 -105.9L-105.9 6.4Z"/><path style="--i:25" d="M-6.4 -105.9L-0.0 -100.2L-100.2 0.0Z"/><path class="lomo" d="M-440.0 0.0L-414.9 -25.1L-389.8 -47.3L-364.9 -66.9L-340.2 -83.9L-316.1 -98.5L-292.4 -110.9L-269.4 -121.3L-247.1 -129.7L-225.6 -136.4L-205.0 -141.5L-185.2 -145.1L-166.4 -147.4L-148.5 -148.5L-131.5 -148.5L-115.6 -147.5L-100.6 -145.7L-86.5 -143.1L-73.4 -139.9L-61.3 -136.1L-50.0 -131.8L-39.6 -127.2L-30.1 -122.2L-21.4 -116.9L-13.5 -111.5L-6.4 -105.9L-0.0 -100.2"/></g><path class="orilla" d="M0 -453L453 0L0 453L-453 0Z"/><g class="centro"><path d="M0 -100.2L100.2 0L0 100.2L-100.2 0Z"/><circle r="5"/></g></svg>
+      <ul aria-label="Dimensiones de tu tablero"><li class="p">Personal</li><li class="f">Familiar</li><li class="r">Profesional</li><li class="c">Comercial</li><li class="e">Espiritual <span>si tú quieres</span></li></ul>
+      <b aria-hidden="true">Tú</b>
     </div>
   </div>
 </section>
@@ -433,6 +454,7 @@
       <p class="lm-nota">La inversión la conoces completa antes de decidir.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Hay lugar para lo espiritual?</summary><div class="acordeon-body"><p>Lo espiritual también es tuyo. Cada quien tiene su propia conexión: si quieres reforzarla, hay lugar para eso. Si no, no hace falta.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué hace la inteligencia artificial?</summary><div class="acordeon-body"><p>Me ayuda a ordenar tu bitácora y a leer tu avance. Se usa solo si lo autorizas por escrito, y puedes retirar tu permiso cuando quieras.</p><p>No te diagnostica y no decide por ti. Tú eliges qué puede leer. Tu Ficha de Salud nunca pasa por ella.</p></div></details></details></div>
     </div>
     <p class="lf-cierre">Seré tu espejo humano. <em>El camino es tuyo.</em></p>
+    <svg class="lf-firma espera" id="firma" viewBox="0 0 1444 368" role="img" aria-label="Firma de Fer U"><defs><linearGradient id="oro-firma" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#A87B25"/><stop offset=".28" stop-color="#F2DCA0"/><stop offset=".5" stop-color="#C9993F"/><stop offset=".74" stop-color="#F6E6B8"/><stop offset="1" stop-color="#B98A2F"/></linearGradient></defs><path stroke="url(#oro-firma)" pathLength="1" d="M659 43 C560 30 330 62 205 93 C140 109 85 120 30 126 C60 127 88 150 108 185 C140 240 155 290 181 337 C215 290 265 205 321 128"/><path stroke="url(#oro-firma)" pathLength="1" d="M105 281 C220 270 350 252 470 238 C500 228 527 226 519 239 C510 252 478 246 468 250 C474 268 505 274 540 268 C585 262 605 252 631 242 C612 262 622 272 636 268 C656 258 672 236 684 219 C684 244 712 241 798 241"/><path stroke="url(#oro-firma)" pathLength="1" d="M866 216 C858 180 876 150 925 119 C1000 74 1090 42 1152 38 C1190 34 1203 46 1186 76 C1150 132 1048 218 1000 280 C962 328 966 342 1000 340 C1070 328 1200 232 1330 148 C1360 126 1380 106 1396 85 C1360 130 1310 200 1291 250 C1276 286 1284 300 1310 290 C1350 272 1380 250 1420 238"/></svg>
     <p class="lm-cruce">¿Diriges un negocio? Hay una página <a href="negocio.html">para ti</a>. ¿Trabajas en seguros? Hay una para <a href="directores.html">directores</a> y otra para <a href="agentes.html">agentes</a>.</p>
   </div>
 </section>
@@ -450,7 +472,8 @@
 function v(){q=false;var r=l.getBoundingClientRect(),h=innerHeight,col=getComputedStyle(l).gridTemplateColumns.split(' ').length>1,
  t=col?(h*.92-r.top)/(h*.5):(h*.7-r.top)/r.height;t=Math.max(0,Math.min(1,t));l.style.setProperty('--va',t);
  p.forEach(function(e,i){var m=col?i/p.length:e.offsetTop/l.offsetHeight;e.classList.toggle('va',t>0&&t>=m)})}
-function s(){if(!q){q=true;requestAnimationFrame(v)}}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);v()})();
+function s(){if(!q){q=true;requestAnimationFrame(v)}}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);v();
+['rombo','firma'].forEach(function(i){var e=document.getElementById(i);if(!('IntersectionObserver' in window)){e.classList.remove('espera');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.remove('espera');o.disconnect()}},{threshold:.35}).observe(e)})})();
 </script>
 </body>
 </html>
