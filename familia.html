@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para tu vida y tu familia · Innovación Humana</title>
-<meta name="description" content="Innovación Humana para tu vida y tu familia: un proceso 1 a 1 y en línea para entender qué se repite y para qué quieres cambiar esta vez. Empieza con una conversación de 15 minutos, sin costo.">
+<meta name="description" content="Te acompaño a ver lo que se repite en tu vida, a encontrar el problema de raíz y a practicar nuevas formas de decidir.">
 <link rel="canonical" href="https://jesueugalde-ops.github.io/FerU/familia.html">
 <meta name="theme-color" content="#060608">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="Para tu vida y tu familia · Innovación Humana">
-<meta property="og:description" content="Un proceso 1 a 1 para entender qué se repite y para qué quieres cambiar esta vez.">
+<meta property="og:description" content="Te acompaño a ver lo que se repite en tu vida, a encontrar el problema de raíz y a practicar nuevas formas de decidir.">
 <meta property="og:image" content="https://jesueugalde-ops.github.io/FerU/img/og-rombo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C9A84C'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/movimiento.css?v=3">
 <link rel="stylesheet" href="css/ih.css?v=51">
 <style>
 /* Solo lo propio de esta landing; todo lo demás viene de ih.css */
@@ -284,6 +283,97 @@
  .hero .cta,.hero .cta-btn{width:100%}.hero .cta-btn{padding-inline:20px}
 }
 </style>
+<style id="lider-familia">
+.hero.lf h1{font-size:min(clamp(38px,4.35vw,72px),9.2vh);line-height:1.04;text-wrap:balance}
+.hero.lf h1 em{display:block}
+@media(min-width:861px){.hero.lf h1{max-width:min(36vw,600px)}}
+.lf-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(36px,4vw,60px)}
+.lf-tres img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9) contrast(1.03)}
+.lf-tres h3{margin:24px 0 8px;font:400 clamp(30px,2.6vw,42px)/1.1 var(--serif);color:var(--oro-vivo)}
+.lf-tres p{margin:0;font:300 clamp(20px,1.5vw,24px)/1.45 var(--serif);color:#DCDCD6;text-wrap:pretty}
+.lf-dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,5vw,96px);align-items:center}
+.lf-rombo{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin-inline:auto}
+.lf-rombo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lf-rombo svg path{fill:none;stroke:#C9A84C;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lf-rombo .brazo path{stroke-opacity:.38;fill:#C9A84C;fill-opacity:calc(.014 + var(--i)*.0046);transition:fill-opacity .35s,stroke-opacity .35s}
+.lf-rombo .brazo .lomo{fill:none;stroke:#E8C97A;stroke-width:1.6;stroke-opacity:.9;transition:stroke-opacity .7s}
+.lf-rombo .orilla{stroke-opacity:.8}
+.lf-rombo .centro path{fill:#0A0A0C;stroke:#E8C97A;stroke-width:1.5}.lf-rombo .centro circle{display:none}
+.lf-rombo .orbita{fill:none;stroke:#E8C97A;stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:1 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lf-rombo ul{list-style:none;margin:0;padding:0}
+.lf-rombo li{position:absolute;translate:-50% -50%;padding:8px 16px 12px;background:radial-gradient(closest-side,#0A0A0C 74%,transparent);font:500 clamp(23px,2vw,32px)/1.1 var(--serif);color:#F6F6F2;white-space:nowrap;text-align:center}
+.lf-rombo .p{left:6%;top:50%}.lf-rombo .f{left:50%;top:6%}.lf-rombo .r{left:94%;top:50%}.lf-rombo .c{left:50%;top:94%}
+.lf-rombo .e{left:81.1%;top:81.1%;color:#E8C97A}.lf-rombo .e span{display:block;margin-top:2px;font:italic 400 .72em/1.1 var(--serif);color:#C9C9C2}
+.lf-rombo b{position:absolute;left:50%;top:50%;translate:-50% -56%;font:italic 500 clamp(28px,3vw,46px)/1 var(--serif);color:#F6F6F2}
+/* Momento fuerte: el rombo se teje con el avance. Sin html.mov queda quieto y completo */
+.mov .lf-rombo .brazo path:not(.ya){stroke-opacity:0;fill-opacity:0}
+.mov .lf-rombo li,.mov .lf-rombo .orbita{transition:opacity .7s,color .7s}.mov .lf-rombo li:not(.ya){opacity:.3}.mov .lf-rombo .orbita:not(.ya){opacity:0}
+.mov .lf-escena{overflow:clip;padding:0;height:calc(100vh + 900px);height:calc(100svh + 900px)}
+.mov .lf-fijo{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:flex;align-items:center}
+.mov .lf-fijo .wrap{width:100%}
+.mov .lf-rombo{max-width:min(640px,calc(100vh - 104px));max-width:min(640px,calc(100svh - 104px))}
+.mov .sin-fijo.lf-escena{height:auto;padding:var(--aire,96px) 0}.mov .sin-fijo .lf-fijo{position:static;height:auto}
+.lf-tab{position:relative;overflow:clip;background:#060608;display:flex;align-items:center;min-height:min(46vw,640px)}
+.lf-tab>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:30% 34%;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 40%);mask:linear-gradient(90deg,transparent 3%,#000 40%)}
+.lf-tab::after{content:'';position:absolute;inset:0;background:linear-gradient(#0A0A0C,transparent 16%,transparent 80%,#0D0D10)}
+.lf-tab .wrap{position:relative;z-index:1;width:100%;padding-block:64px}.lf-tab .wrap>div{max-width:min(39%,480px)}
+.lf-frase{margin:0;font:400 clamp(30px,3.1vw,50px)/1.16 var(--serif);color:#F6F6F2;text-wrap:balance}
+.lf-tab .lm-nota{margin-top:24px;color:#C9C9C2}
+.lm-nota{font-size:14px}.foot-aviso{font-size:12.5px;letter-spacing:.02em}.hero.lf .hero-kicker{font-size:12px;letter-spacing:.09em}
+@supports (animation-timeline:view()){
+ .mov .lf-tres{view-timeline:--fotos}
+ .mov .lf-tres img{animation:lf-abre linear both;animation-timeline:--fotos;animation-range:cover calc(8% + var(--i)*8%) cover calc(28% + var(--i)*8%)}
+ .mov .lf-quien{animation:lf-entra linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+ .mov .lf-tab>img{animation:lf-acerca linear both;animation-timeline:view();animation-range:cover 0% cover 55%}
+}
+@keyframes lf-abre{from{clip-path:inset(0 0 88% 0)}to{clip-path:inset(0)}}
+@keyframes lf-entra{from{opacity:.25;translate:0 26px}}
+@keyframes lf-acerca{from{scale:1.1}}
+.lf-ideal{padding:clamp(14px,2vw,30px);background:radial-gradient(120% 90% at 50% 0,#FCFCFA,#F2F2EE 62%,#E4E3DC);color:#100D07}
+.lf-marfil{border:1px solid #C9A84C;outline:1px solid #C9A84C80;outline-offset:-7px;padding:clamp(52px,6vw,96px) clamp(26px,6vw,110px);text-align:center}
+.lf-para{margin:0 0 16px;font:italic 500 clamp(24px,2vw,32px)/1.2 var(--serif);color:#7A5A16}
+.lf-quien{margin:0 auto;max-width:21em;font:400 clamp(30px,3.5vw,56px)/1.14 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.lf-quien em{color:#7A5A16}
+.lf-firma{display:block;width:clamp(230px,24vw,360px);margin:0 auto clamp(56px,6vw,90px);overflow:visible}
+.lf-firma path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+.js .lf-firma.espera path{stroke-dashoffset:1.02}
+.lf-firma path{transition:stroke-dashoffset .8s .2s cubic-bezier(.5,.1,.3,1)}.lf-firma path:nth-of-type(2){transition-delay:.9s;transition-duration:.7s}.lf-firma path:nth-of-type(3){transition-delay:1.5s;transition-duration:1.8s}
+#quien .lf-voz{font-size:clamp(25px,2vw,32px);line-height:1.35;color:#F6F6F2}
+.lf-ancho{max-width:17em}
+.lf-ruta{--va:0;position:relative;list-style:none;margin:clamp(44px,5vw,76px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2vw,34px)}
+.lf-ruta::before,.lf-ruta::after{content:'';position:absolute;top:10px;left:0;width:100%;height:1px;background:#C9A84C40}
+.lf-ruta::after{height:2px;background:linear-gradient(90deg,#C9A84C,#E8C97A);transform:scaleX(var(--va));transform-origin:0 0}
+.lf-ruta li{position:relative;padding-top:46px}
+.lf-ruta li::before{content:'';position:absolute;z-index:1;left:4px;top:3px;width:14px;height:14px;rotate:45deg;background:#0A0A0C;border:1.5px solid #C9A84C;transition:background .4s}
+.lf-ruta li.va::before{background:#E8C97A}
+.lf-ruta h3{margin:0 0 8px;font:400 clamp(25px,1.9vw,31px)/1.15 var(--serif);color:#F6F6F2;text-wrap:balance}
+.lf-ruta p{margin:0;font:300 18px/1.5 var(--serif);font-size:19px;color:#C9C9C2}
+.lf-ruta .t{margin-bottom:10px;font:500 13px/1.5 Montserrat,sans-serif;color:#E8C97A}
+.lf-cta{margin-top:34px}
+.lf-cierre{margin:clamp(72px,8vw,130px) 0 clamp(26px,3vw,44px);text-align:center;font:300 clamp(36px,4.4vw,72px)/1.12 var(--serif);color:#F6F6F2;text-wrap:balance}.lf-cierre em{display:block;color:#E8C97A}
+.lf-mas{margin-top:22px}.lf-mas>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 14px/1.5 Montserrat,sans-serif;color:#B9B9B2;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:861px) and (max-width:1240px){.lf-rombo .p{left:10%}.lf-rombo .r{left:88%}.lf-rombo li{font-size:22px;padding-inline:10px}.lf-rombo .e{left:82%;top:82%}
+.hero.lf h1{font-size:min(4.05vw,8.6vh)}}
+@media(min-width:861px) and (max-height:640px){.hero.lf{padding-top:20px}.hero.lf .hero-kicker{margin-bottom:8px}.hero.lf h1{font-size:min(3.8vw,8.2vh);line-height:1}.hero.lf .cta{margin-top:12px}.hero.lf .hero-intro{margin-top:12px}}
+@media(max-width:1000px){
+ .lf-ruta{grid-template-columns:1fr;gap:34px}
+ .lf-ruta::before{left:10px;top:6px;width:1px;height:calc(100% - 20px)}
+ .lf-ruta::after{left:10px;top:6px;width:2px;height:calc(100% - 20px);background:linear-gradient(#C9A84C,#E8C97A);transform:scaleY(var(--va))}
+ .lf-ruta li{padding:0 0 0 44px}.lf-ruta li::before{top:9px}
+ .lf-ruta h3{font-size:29px}
+}
+@media(max-width:860px){
+ .hero.lf h1{font-size:clamp(37px,10.4vw,64px);line-height:1.02}
+ .lf-dos{grid-template-columns:1fr}
+}
+@media(min-width:561px) and (max-width:860px){.hero.lf .hero-foto{aspect-ratio:16/9}.hero.lf .hero-foto img{object-position:50% 30%}.hero.lf h1{font-size:clamp(46px,7.4vw,62px)}.hero.lf .hero-content{margin-top:0}.hero.lf .cta .cta-btn{width:auto}}
+@media(max-width:560px){.hero.lf .hero-foto{aspect-ratio:5/4}.hero.lf .hero-intro{margin-top:16px}.hero.lf .cta{margin-top:22px}}
+@media(max-width:860px){.mov .lf-rombo{max-width:min(600px,calc(100svh - 330px))}.lf-fijo .lf-dos{gap:26px}.lf-tab{display:block;min-height:0}.lf-tab>img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.lf-tab .wrap{padding-block:0 72px;margin-top:-20px}.lf-tab .wrap>div{max-width:34em}}
+@media(max-width:860px){.mov .lf-tres img{animation-timeline:view();animation-range:cover 4% cover 28%}}
+@media(max-width:640px){.lf-tres{grid-template-columns:1fr;gap:44px}.lf-rombo{width:calc(100% + 16px);margin-inline:-8px}.lf-rombo li{font-size:21px;padding-inline:8px}.lf-rombo .p{left:14%}.lf-rombo .r{left:84%}.lf-rombo svg{scale:.84}.lf-rombo .f{top:13%}.lf-rombo .c{top:87%}.lf-rombo .e{left:79%;top:77%}.lf-cta .cta-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.lf-ruta li::before,.lf-firma path,.lf-rombo svg path{transition:none!important}}
+</style>
+<script>(function(r){r.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("mov")})(document.documentElement)</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-rombo-mark" viewBox="0 0 24 24"><path d="M12 5 19 12 12 19 5 12Z" fill="currentColor" stroke="none"/></symbol><pattern id="cuadricula" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#C9A84C" stroke-opacity=".11" stroke-width=".6"/></pattern></defs></svg>
@@ -292,71 +382,67 @@
   <div class="nav-actions"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="nav-cta" target="_blank" rel="noopener"><span class="nav-cta-full">Conversar 15 minutos</span><span class="nav-cta-short">Conversar</span></a></div>
 </nav>
 <main>
-
-<section class="hero" id="hero" style="--foto:20% 35%;--foto-cel:28% 35%;--foto-ipad:24% 35%">
+<section class="hero lf" id="hero" style="--foto:20% 35%;--foto-cel:28% 35%;--foto-ipad:24% 35%">
   <figure class="hero-foto"><img src="img/casa-escucha.webp" width="1600" height="1068" fetchpriority="high" decoding="async" alt="Fernando Ugalde escucha de cerca a un alumno que escribe"></figure>
   <div class="hero-content">
     <p class="hero-kicker"><span class="pc">Innovación Humana para</span> tu vida y tu familia</p>
-    <h1>¿Sientes que vas <em>sin rumbo</em> aunque por fuera todo funcione?</h1>
-    <div class="linea" aria-hidden="true"></div>
-    <p class="hero-intro">Un proceso 1 a 1 para entender qué se repite, y para qué quieres cambiar esta vez.</p>
+    <h1>Antes de ser líder para los demás, <em>somos líderes de nosotros mismos.</em></h1>
+    <p class="hero-intro">Te acompaño a ver lo que se repite en tu vida, a encontrar el problema de raíz y a practicar nuevas formas de decidir.</p>
     <div class="cta"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="cta-btn" target="_blank" rel="noopener">Pedir una conversación de 15 minutos</a></div>
     <p class="lm-link">¿Ya lo tienes claro? <a href="https://calendly.com/fer-ugaldemx/sesion-de-mapeo-ih?utm_source=landing-mx&amp;utm_medium=web" target="_blank" rel="noopener">Agenda tu Sesión de Mapeo</a>.</p>
-    <ul class="lm-prueba"><li>14 años de campo</li><li>200+ procesos 1 a 1</li><li>En línea, desde donde estés</li></ul>
   </div>
 </section>
 
-<section class="section alt" id="llegada">
-  <div class="wrap">
-    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Reconocerte</div>
-    <h2 class="sec-title">¿Qué te trajo <em>hasta aquí?</em></h2>
-    <p class="sec-desc">Cada quien llega por algo distinto. Elige lo que más te pesa hoy.</p>
-    <div class="dr-btn" id="llegadas" role="group" aria-label="Elegir qué te trajo hasta aquí"><button type="button" aria-controls="ll-0" aria-pressed="true">Mi carga</button><button type="button" aria-controls="ll-1" aria-pressed="false">Mi pareja</button><button type="button" aria-controls="ll-2" aria-pressed="false">Mis hijos</button><button type="button" aria-controls="ll-3" aria-pressed="false">Mi rumbo</button><button type="button" aria-controls="ll-4" aria-pressed="false">Mi pasado</button><button type="button" aria-controls="ll-5" aria-pressed="false">Mi futuro</button></div>
-    <dl class="dr-rol on" id="ll-0"><div><dt>La pregunta</dt><dd>¿Qué pasaría si un día no puedes con todo?</dd></div><div><dt>Lo que vives</dt><dd>Cuidas a todos, y tu cuerpo lleva tiempo esperando turno.</dd></div><div><dt>Lo que se repite</dt><dd>Te dejas para después.</dd></div></dl><dl class="dr-rol" id="ll-1"><div><dt>La pregunta</dt><dd>¿Qué se repite en tus relaciones, aunque cambie la persona?</dd></div><div><dt>Lo que vives</dt><dd>Discuten, te alejas, o te vas antes de que duela más.</dd></div><div><dt>Lo que se repite</dt><dd>La misma pelea, con otras palabras.</dd></div></dl><dl class="dr-rol" id="ll-2"><div><dt>La pregunta</dt><dd>¿Qué están aprendiendo tus hijos de cómo vives?</dd></div><div><dt>Lo que vives</dt><dd>Te preocupan, y sientes que no estás siendo el ejemplo que querías.</dd></div><div><dt>Lo que se repite</dt><dd>Les pides lo que todavía no te das.</dd></div></dl><dl class="dr-rol" id="ll-3"><div><dt>La pregunta</dt><dd>¿Qué quieres de tu próxima etapa?</dd></div><div><dt>Lo que vives</dt><dd>Ya lograste mucho, y la vida perdió brillo.</dd></div><div><dt>Lo que se repite</dt><dd>Empiezas algo y lo dejas a la mitad.</dd></div></dl><dl class="dr-rol" id="ll-4"><div><dt>La pregunta</dt><dd>¿Qué sigues cargando que ya no te toca?</dd></div><div><dt>Lo que vives</dt><dd>Culpas, errores, o algo pendiente con tus padres.</dd></div><div><dt>Lo que se repite</dt><dd>Terapia, talleres, retiros, y regresas al mismo punto.</dd></div></dl><dl class="dr-rol" id="ll-5"><div><dt>La pregunta</dt><dd>¿Qué puedes preparar hoy, en lugar de solo preocuparte?</dd></div><div><dt>Lo que vives</dt><dd>Tu profesión está cambiando, y el dinero no se siente seguro.</dd></div><div><dt>Lo que se repite</dt><dd>Vives en lo que viene, y se te va lo que está pasando.</dd></div></dl>
-    <p class="lm-cierra" style="margin-top:56px">Puedes tener dinero y no tiempo. Poder y no libertad. Recursos, y a nadie con quien compartirlos.</p>
+<section class="lf-ideal" id="ideal">
+  <div class="lf-marfil">
+    <p class="lf-para">Ideal para</p>
+    <p class="lf-quien">quien ya invirtió en terapias, coachings, talleres o ceremonias de sanación, y busca un ciclo de reinvención con resultados tangibles.</p>
   </div>
 </section>
 
-<section class="section" id="espejo">
+<section class="section alt" id="hacemos">
   <div class="wrap">
-    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> La raíz</div>
-    <h2 class="sec-title">¿Para qué quieres <em>cambiar esta vez?</em></h2>
-    <div class="v2-cab v2-inv"><figure class="v2-foto2"><img src="img/ih-platica.webp" width="1300" height="866" loading="lazy" decoding="async" alt="Fernando y un alumno conversan sentados en la sala"></figure><div>
-        <p class="sec-desc">Quizá ya fuiste a terapia, a un taller o a un retiro, y algo te sirvió. Lo que suele faltar es integrarlo, y saber para qué.</p>
-        <p class="v2-texto">Aquí empezamos por verte completo: lo que vives adentro y cómo se nota afuera, con tu pareja, tu familia, tu trabajo y tu tiempo.</p>
-      </div></div>
-    <div class="v2-pliegues"><details class="acordeon-item v2-ancho" id="ciclo"><summary class="acordeon-header">Volver al mismo punto, o avanzar en espiral</summary><div class="acordeon-body"><div class="dr-medida">
-      <div class="li-ciclo" id="ciclo-grafica" role="img" aria-label="Dos formas de volver: un círculo que regresa al mismo punto y una espiral que pasa por lo mismo cada vez más lejos."><svg viewBox="-230 -230 460 460" aria-hidden="true"><path class="aro" d="M0.0 -205.0 26.8 -203.2 53.1 -198.0 78.5 -189.4 102.5 -177.5 124.8 -162.6 145.0 -145.0 162.6 -124.8 177.5 -102.5 189.4 -78.5 198.0 -53.1 203.2 -26.8 205.0 0.0 203.2 26.8 198.0 53.1 189.4 78.5 177.5 102.5 162.6 124.8 145.0 145.0 124.8 162.6 102.5 177.5 78.5 189.4 53.1 198.0 26.8 203.2 0.0 205.0 -26.8 203.2 -53.1 198.0 -78.5 189.4 -102.5 177.5 -124.8 162.6 -145.0 145.0 -162.6 124.8 -177.5 102.5 -189.4 78.5 -198.0 53.1 -203.2 26.8 -205.0 0.0 -203.2 -26.8 -198.0 -53.1 -189.4 -78.5 -177.5 -102.5 -162.6 -124.8 -145.0 -145.0 -124.8 -162.6 -102.5 -177.5 -78.5 -189.4 -53.1 -198.0 -26.8 -203.2 -0.0 -205.0"/><g class="vuelve"><path d="M0.0 -118.0 15.4 -117.0 30.5 -114.0 45.2 -109.0 59.0 -102.2 71.8 -93.6 83.4 -83.4 93.6 -71.8 102.2 -59.0 109.0 -45.2 114.0 -30.5 117.0 -15.4 118.0 0.0 117.0 15.4 114.0 30.5 109.0 45.2 102.2 59.0 93.6 71.8 83.4 83.4 71.8 93.6 59.0 102.2 45.2 109.0 30.5 114.0 15.4 117.0 0.0 118.0 -15.4 117.0 -30.5 114.0 -45.2 109.0 -59.0 102.2 -71.8 93.6 -83.4 83.4 -93.6 71.8 -102.2 59.0 -109.0 45.2 -114.0 30.5 -117.0 15.4 -118.0 0.0 -117.0 -15.4 -114.0 -30.5 -109.0 -45.2 -102.2 -59.0 -93.6 -71.8 -83.4 -83.4 -71.8 -93.6 -59.0 -102.2 -45.2 -109.0 -30.5 -114.0 -15.4 -117.0 -0.0 -118.0"/><path d="M0.0 -126.0 16.4 -124.9 32.6 -121.7 48.2 -116.4 63.0 -109.1 76.7 -100.0 89.1 -89.1 100.0 -76.7 109.1 -63.0 116.4 -48.2 121.7 -32.6 124.9 -16.4 126.0 0.0 124.9 16.4 121.7 32.6 116.4 48.2 109.1 63.0 100.0 76.7 89.1 89.1 76.7 100.0 63.0 109.1 48.2 116.4 32.6 121.7 16.4 124.9 0.0 126.0 -16.4 124.9 -32.6 121.7 -48.2 116.4 -63.0 109.1 -76.7 100.0 -89.1 89.1 -100.0 76.7 -109.1 63.0 -116.4 48.2 -121.7 32.6 -124.9 16.4 -126.0 0.0 -124.9 -16.4 -121.7 -32.6 -116.4 -48.2 -109.1 -63.0 -100.0 -76.7 -89.1 -89.1 -76.7 -100.0 -63.0 -109.1 -48.2 -116.4 -32.6 -121.7 -16.4 -124.9 -0.0 -126.0" style="opacity:.5"/><path d="M0.0 -110.0 14.4 -109.1 28.5 -106.3 42.1 -101.6 55.0 -95.3 67.0 -87.3 77.8 -77.8 87.3 -67.0 95.3 -55.0 101.6 -42.1 106.3 -28.5 109.1 -14.4 110.0 0.0 109.1 14.4 106.3 28.5 101.6 42.1 95.3 55.0 87.3 67.0 77.8 77.8 67.0 87.3 55.0 95.3 42.1 101.6 28.5 106.3 14.4 109.1 0.0 110.0 -14.4 109.1 -28.5 106.3 -42.1 101.6 -55.0 95.3 -67.0 87.3 -77.8 77.8 -87.3 67.0 -95.3 55.0 -101.6 42.1 -106.3 28.5 -109.1 14.4 -110.0 0.0 -109.1 -14.4 -106.3 -28.5 -101.6 -42.1 -95.3 -55.0 -87.3 -67.0 -77.8 -77.8 -67.0 -87.3 -55.0 -95.3 -42.1 -101.6 -28.5 -106.3 -14.4 -109.1 -0.0 -110.0" style="opacity:.5"/><circle cy="-118" r="10"/></g><g class="sale"><path d="M0.0 -34.0 4.6 -34.9 9.4 -35.1 14.4 -34.7 19.4 -33.6 24.3 -31.7 29.1 -29.1 33.6 -25.8 37.7 -21.8 41.3 -17.1 44.3 -11.9 46.7 -6.1 48.2 0.0 49.0 6.5 48.9 13.1 47.9 19.8 45.9 26.5 43.0 33.0 39.2 39.2 34.4 44.9 28.9 50.0 22.6 54.5 15.6 58.1 8.0 60.8 0.0 62.5 -8.3 63.1 -16.8 62.7 -25.3 61.0 -33.6 58.2 -41.7 54.3 -49.2 49.2 -56.2 43.1 -62.4 36.0 -67.6 28.0 -71.8 19.2 -74.9 9.9 -76.8 0.0 -77.3 -10.2 -76.4 -20.5 -74.2 -30.7 -70.6 -40.8 -65.6 -50.3 -59.3 -59.3 -51.8 -67.5 -43.1 -74.7 -33.5 -80.8 -22.9 -85.6 -11.7 -89.0 -0.0 -91.0 12.0 -91.4 24.2 -90.2 36.2 -87.4 47.9 -82.9 59.0 -76.9 69.4 -69.4 78.8 -60.5 87.0 -50.2 93.9 -38.9 99.4 -26.6 103.2 -13.6 105.2 -0.0 105.5 13.9 104.0 27.9 100.5 41.6 95.3 55.0 88.2 67.7 79.5 79.5 69.1 90.1 57.4 99.4 44.4 107.1 30.3 113.1 15.4 117.3 0.0 119.5 -15.8 119.7 -31.5 117.7 -47.1 113.7 -62.1 107.6 -76.4 99.5 -89.5 89.5 -101.4 77.8 -111.7 64.5 -120.3 49.8 -126.9 34.0 -131.4 17.3 -133.8 0.0 -133.8 -17.6 -131.5 -35.2 -126.9 -52.5 -119.9 -69.2 -110.8 -85.0 -99.6 -99.6 -86.5 -112.7 -71.6 -124.1 -55.3 -133.4 -37.7 -140.7 -19.2 -145.6 -0.0 -148.0 19.5 -147.9 38.9 -145.3 58.0 -140.0 76.4 -132.3 93.7 -122.1 109.7 -109.7 124.0 -95.2 136.4 -78.8 146.6 -60.7 154.4 -41.4 159.7 -21.0 162.2 -0.0 162.0 21.3 159.0 42.6 153.2 63.5 144.6 83.5 133.4 102.4 119.8 119.8 103.8 135.3 85.9 148.7 66.2 159.8 45.1 168.2 22.9 173.8 0.0 176.5 -23.2 176.2 -46.3 172.8 -68.9 166.4 -90.6 157.0 -111.1 144.7 -129.8 129.8 -146.6 112.5 -161.1 93.0 -172.9 71.6 -182.0 48.8 -187.9 24.7 -190.8 0.0 -190.3 -25.1 -186.5 -50.0 -179.5 -74.4 -169.3 -97.7 -156.0 -119.7 -139.9 -139.9 -121.2 -157.9 -100.1 -173.4 -77.1 -186.1 -52.4 -195.7 -26.6 -202.1 -0.0 -205.0"/><circle cx="-0.0" cy="-205.0" r="10"/><circle cy="-34" r="5"/></g></svg></div>
-      <div>
-        <div class="dr-btn" id="ritmos" role="group" aria-label="Comparar formas de volver"><button type="button" aria-pressed="true">Volver al mismo punto</button><button type="button" aria-pressed="false">Avanzar en espiral</button></div>
-        <ul class="lm-lista dr-lectura"><li><strong>Ves</strong> lo que se repite, sin juicio.</li><li><strong>Decides</strong> para qué quieres cambiarlo.</li><li><strong>Practicas</strong> en tu vida, con acuerdos que tú eliges.</li></ul>
-        <p class="lm-nota">Puedes seguir con tu terapia. Este proceso no la sustituye.</p>
-      </div>
-    </div></div></details></div>
+    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Qué hacemos?</div>
+    <h2 class="sec-title">Primero tú.<br>Después, todo lo demás.</h2>
+    <div class="lf-tres">
+      <article><img style="--i:0;object-position:78% 30%" src="img/ih-pregunta.webp" loading="lazy" decoding="async" alt="Un alumno piensa su respuesta mientras conversa con Fernando"><h3>Tú</h3><p>Confianza en quién eres y en cómo decides.</p></article>
+      <article><img style="--i:1;object-position:60% 30%" src="img/feru-abrazo.webp" loading="lazy" decoding="async" alt="Fernando abraza a una persona cercana"><h3>Los tuyos</h3><p>Presencia con los que amas.</p></article>
+      <article><img style="--i:2;object-position:60% 40%" src="img/casa-futuro.webp" loading="lazy" decoding="async" alt="Fernando y un alumno miran un pizarrón con su futuro dibujado"><h3>Tu propósito</h3><p>Claridad hacia dónde vas, y el tiempo para vivirlo.</p></article>
+    </div>
   </div>
 </section>
 
-<section class="section alt" id="cambio">
-  <div class="wrap">
-    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Para qué hacerlo</div>
-    <h2 class="sec-title">Un antes y un después <em>en tu vida</em></h2>
-    <p class="sec-desc" style="max-width:40em">He acompañado a personas que viven lo que tú estás viviendo. Este programa se diseñó para ellas, y se ajusta a ti.</p>
-    <ul class="pr-antes"><li class="pr-cab" aria-hidden="true"><p>Hoy</p><p>Lo que buscamos</p></li><li><p>Cargas con todo, y te dejas para el final.</p><p>Tienes un lugar en tu propia agenda.</p></li><li><p>Repites la misma pelea, con otras palabras.</p><p>Dices lo pendiente, y pones límites con calma.</p></li><li><p>Vives en lo que viene.</p><p>Sabes qué sigue, y vives lo que está pasando.</p></li></ul>
-    <p class="pr-firme">Tú tienes la respuesta. Yo te ayudo a encontrarla y a llevarla a cabo. Lo diseñamos entre los dos, para que lo sostengas cuando terminemos.</p>
+<section class="section lf-escena" id="llevas">
+  <div class="lf-fijo"><div class="wrap lf-dos">
+    <div>
+      <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Qué te llevas?</div>
+      <h2 class="sec-title">Un antes y un después en tu vida.</h2>
+    </div>
+    <div class="lf-rombo" id="rombo">
+      <svg class="figura" viewBox="-500 -500 1000 1000" aria-hidden="true"><circle class="orbita" r="440"/><g class="brazo b-espiritual"><path style="--i:0" d="M0.0 -440.0L25.1 -414.9L-414.9 -25.1Z"/><path style="--i:1" d="M25.1 -414.9L47.3 -389.8L-389.8 -47.3Z"/><path style="--i:2" d="M47.3 -389.8L66.9 -364.9L-364.9 -66.9Z"/><path style="--i:3" d="M66.9 -364.9L83.9 -340.2L-340.2 -83.9Z"/><path style="--i:4" d="M83.9 -340.2L98.5 -316.1L-316.1 -98.5Z"/><path style="--i:5" d="M98.5 -316.1L110.9 -292.4L-292.4 -110.9Z"/><path style="--i:6" d="M110.9 -292.4L121.3 -269.4L-269.4 -121.3Z"/><path style="--i:7" d="M121.3 -269.4L129.7 -247.1L-247.1 -129.7Z"/><path style="--i:8" d="M129.7 -247.1L136.4 -225.6L-225.6 -136.4Z"/><path style="--i:9" d="M136.4 -225.6L141.5 -205.0L-205.0 -141.5Z"/><path style="--i:10" d="M141.5 -205.0L145.1 -185.2L-185.2 -145.1Z"/><path style="--i:11" d="M145.1 -185.2L147.4 -166.4L-166.4 -147.4Z"/><path style="--i:12" d="M147.4 -166.4L148.5 -148.5L-148.5 -148.5Z"/><path style="--i:13" d="M148.5 -148.5L148.5 -131.5L-131.5 -148.5Z"/><path style="--i:14" d="M148.5 -131.5L147.5 -115.6L-115.6 -147.5Z"/><path style="--i:15" d="M147.5 -115.6L145.7 -100.6L-100.6 -145.7Z"/><path style="--i:16" d="M145.7 -100.6L143.1 -86.5L-86.5 -143.1Z"/><path style="--i:17" d="M143.1 -86.5L139.9 -73.4L-73.4 -139.9Z"/><path style="--i:18" d="M139.9 -73.4L136.1 -61.3L-61.3 -136.1Z"/><path style="--i:19" d="M136.1 -61.3L131.8 -50.0L-50.0 -131.8Z"/><path style="--i:20" d="M131.8 -50.0L127.2 -39.6L-39.6 -127.2Z"/><path style="--i:21" d="M127.2 -39.6L122.2 -30.1L-30.1 -122.2Z"/><path style="--i:22" d="M122.2 -30.1L116.9 -21.4L-21.4 -116.9Z"/><path style="--i:23" d="M116.9 -21.4L111.5 -13.5L-13.5 -111.5Z"/><path style="--i:24" d="M111.5 -13.5L105.9 -6.4L-6.4 -105.9Z"/><path style="--i:25" d="M105.9 -6.4L100.2 0.0L0.0 -100.2Z"/><path class="lomo" d="M0.0 -440.0L25.1 -414.9L47.3 -389.8L66.9 -364.9L83.9 -340.2L98.5 -316.1L110.9 -292.4L121.3 -269.4L129.7 -247.1L136.4 -225.6L141.5 -205.0L145.1 -185.2L147.4 -166.4L148.5 -148.5L148.5 -131.5L147.5 -115.6L145.7 -100.6L143.1 -86.5L139.9 -73.4L136.1 -61.3L131.8 -50.0L127.2 -39.6L122.2 -30.1L116.9 -21.4L111.5 -13.5L105.9 -6.4L100.2 0.0"/></g><g class="brazo b-profesional"><path style="--i:0" d="M440.0 0.0L414.9 25.1L25.1 -414.9Z"/><path style="--i:1" d="M414.9 25.1L389.8 47.3L47.3 -389.8Z"/><path style="--i:2" d="M389.8 47.3L364.9 66.9L66.9 -364.9Z"/><path style="--i:3" d="M364.9 66.9L340.2 83.9L83.9 -340.2Z"/><path style="--i:4" d="M340.2 83.9L316.1 98.5L98.5 -316.1Z"/><path style="--i:5" d="M316.1 98.5L292.4 110.9L110.9 -292.4Z"/><path style="--i:6" d="M292.4 110.9L269.4 121.3L121.3 -269.4Z"/><path style="--i:7" d="M269.4 121.3L247.1 129.7L129.7 -247.1Z"/><path style="--i:8" d="M247.1 129.7L225.6 136.4L136.4 -225.6Z"/><path style="--i:9" d="M225.6 136.4L205.0 141.5L141.5 -205.0Z"/><path style="--i:10" d="M205.0 141.5L185.2 145.1L145.1 -185.2Z"/><path style="--i:11" d="M185.2 145.1L166.4 147.4L147.4 -166.4Z"/><path style="--i:12" d="M166.4 147.4L148.5 148.5L148.5 -148.5Z"/><path style="--i:13" d="M148.5 148.5L131.5 148.5L148.5 -131.5Z"/><path style="--i:14" d="M131.5 148.5L115.6 147.5L147.5 -115.6Z"/><path style="--i:15" d="M115.6 147.5L100.6 145.7L145.7 -100.6Z"/><path style="--i:16" d="M100.6 145.7L86.5 143.1L143.1 -86.5Z"/><path style="--i:17" d="M86.5 143.1L73.4 139.9L139.9 -73.4Z"/><path style="--i:18" d="M73.4 139.9L61.3 136.1L136.1 -61.3Z"/><path style="--i:19" d="M61.3 136.1L50.0 131.8L131.8 -50.0Z"/><path style="--i:20" d="M50.0 131.8L39.6 127.2L127.2 -39.6Z"/><path style="--i:21" d="M39.6 127.2L30.1 122.2L122.2 -30.1Z"/><path style="--i:22" d="M30.1 122.2L21.4 116.9L116.9 -21.4Z"/><path style="--i:23" d="M21.4 116.9L13.5 111.5L111.5 -13.5Z"/><path style="--i:24" d="M13.5 111.5L6.4 105.9L105.9 -6.4Z"/><path style="--i:25" d="M6.4 105.9L0.0 100.2L100.2 0.0Z"/><path class="lomo" d="M440.0 0.0L414.9 25.1L389.8 47.3L364.9 66.9L340.2 83.9L316.1 98.5L292.4 110.9L269.4 121.3L247.1 129.7L225.6 136.4L205.0 141.5L185.2 145.1L166.4 147.4L148.5 148.5L131.5 148.5L115.6 147.5L100.6 145.7L86.5 143.1L73.4 139.9L61.3 136.1L50.0 131.8L39.6 127.2L30.1 122.2L21.4 116.9L13.5 111.5L6.4 105.9L0.0 100.2"/></g><g class="brazo b-comercial"><path style="--i:0" d="M0.0 440.0L-25.1 414.9L414.9 25.1Z"/><path style="--i:1" d="M-25.1 414.9L-47.3 389.8L389.8 47.3Z"/><path style="--i:2" d="M-47.3 389.8L-66.9 364.9L364.9 66.9Z"/><path style="--i:3" d="M-66.9 364.9L-83.9 340.2L340.2 83.9Z"/><path style="--i:4" d="M-83.9 340.2L-98.5 316.1L316.1 98.5Z"/><path style="--i:5" d="M-98.5 316.1L-110.9 292.4L292.4 110.9Z"/><path style="--i:6" d="M-110.9 292.4L-121.3 269.4L269.4 121.3Z"/><path style="--i:7" d="M-121.3 269.4L-129.7 247.1L247.1 129.7Z"/><path style="--i:8" d="M-129.7 247.1L-136.4 225.6L225.6 136.4Z"/><path style="--i:9" d="M-136.4 225.6L-141.5 205.0L205.0 141.5Z"/><path style="--i:10" d="M-141.5 205.0L-145.1 185.2L185.2 145.1Z"/><path style="--i:11" d="M-145.1 185.2L-147.4 166.4L166.4 147.4Z"/><path style="--i:12" d="M-147.4 166.4L-148.5 148.5L148.5 148.5Z"/><path style="--i:13" d="M-148.5 148.5L-148.5 131.5L131.5 148.5Z"/><path style="--i:14" d="M-148.5 131.5L-147.5 115.6L115.6 147.5Z"/><path style="--i:15" d="M-147.5 115.6L-145.7 100.6L100.6 145.7Z"/><path style="--i:16" d="M-145.7 100.6L-143.1 86.5L86.5 143.1Z"/><path style="--i:17" d="M-143.1 86.5L-139.9 73.4L73.4 139.9Z"/><path style="--i:18" d="M-139.9 73.4L-136.1 61.3L61.3 136.1Z"/><path style="--i:19" d="M-136.1 61.3L-131.8 50.0L50.0 131.8Z"/><path style="--i:20" d="M-131.8 50.0L-127.2 39.6L39.6 127.2Z"/><path style="--i:21" d="M-127.2 39.6L-122.2 30.1L30.1 122.2Z"/><path style="--i:22" d="M-122.2 30.1L-116.9 21.4L21.4 116.9Z"/><path style="--i:23" d="M-116.9 21.4L-111.5 13.5L13.5 111.5Z"/><path style="--i:24" d="M-111.5 13.5L-105.9 6.4L6.4 105.9Z"/><path style="--i:25" d="M-105.9 6.4L-100.2 0.0L0.0 100.2Z"/><path class="lomo" d="M0.0 440.0L-25.1 414.9L-47.3 389.8L-66.9 364.9L-83.9 340.2L-98.5 316.1L-110.9 292.4L-121.3 269.4L-129.7 247.1L-136.4 225.6L-141.5 205.0L-145.1 185.2L-147.4 166.4L-148.5 148.5L-148.5 131.5L-147.5 115.6L-145.7 100.6L-143.1 86.5L-139.9 73.4L-136.1 61.3L-131.8 50.0L-127.2 39.6L-122.2 30.1L-116.9 21.4L-111.5 13.5L-105.9 6.4L-100.2 0.0"/></g><g class="brazo b-personal"><path style="--i:0" d="M-440.0 0.0L-414.9 -25.1L-25.1 414.9Z"/><path style="--i:1" d="M-414.9 -25.1L-389.8 -47.3L-47.3 389.8Z"/><path style="--i:2" d="M-389.8 -47.3L-364.9 -66.9L-66.9 364.9Z"/><path style="--i:3" d="M-364.9 -66.9L-340.2 -83.9L-83.9 340.2Z"/><path style="--i:4" d="M-340.2 -83.9L-316.1 -98.5L-98.5 316.1Z"/><path style="--i:5" d="M-316.1 -98.5L-292.4 -110.9L-110.9 292.4Z"/><path style="--i:6" d="M-292.4 -110.9L-269.4 -121.3L-121.3 269.4Z"/><path style="--i:7" d="M-269.4 -121.3L-247.1 -129.7L-129.7 247.1Z"/><path style="--i:8" d="M-247.1 -129.7L-225.6 -136.4L-136.4 225.6Z"/><path style="--i:9" d="M-225.6 -136.4L-205.0 -141.5L-141.5 205.0Z"/><path style="--i:10" d="M-205.0 -141.5L-185.2 -145.1L-145.1 185.2Z"/><path style="--i:11" d="M-185.2 -145.1L-166.4 -147.4L-147.4 166.4Z"/><path style="--i:12" d="M-166.4 -147.4L-148.5 -148.5L-148.5 148.5Z"/><path style="--i:13" d="M-148.5 -148.5L-131.5 -148.5L-148.5 131.5Z"/><path style="--i:14" d="M-131.5 -148.5L-115.6 -147.5L-147.5 115.6Z"/><path style="--i:15" d="M-115.6 -147.5L-100.6 -145.7L-145.7 100.6Z"/><path style="--i:16" d="M-100.6 -145.7L-86.5 -143.1L-143.1 86.5Z"/><path style="--i:17" d="M-86.5 -143.1L-73.4 -139.9L-139.9 73.4Z"/><path style="--i:18" d="M-73.4 -139.9L-61.3 -136.1L-136.1 61.3Z"/><path style="--i:19" d="M-61.3 -136.1L-50.0 -131.8L-131.8 50.0Z"/><path style="--i:20" d="M-50.0 -131.8L-39.6 -127.2L-127.2 39.6Z"/><path style="--i:21" d="M-39.6 -127.2L-30.1 -122.2L-122.2 30.1Z"/><path style="--i:22" d="M-30.1 -122.2L-21.4 -116.9L-116.9 21.4Z"/><path style="--i:23" d="M-21.4 -116.9L-13.5 -111.5L-111.5 13.5Z"/><path style="--i:24" d="M-13.5 -111.5L-6.4 -105.9L-105.9 6.4Z"/><path style="--i:25" d="M-6.4 -105.9L-0.0 -100.2L-100.2 0.0Z"/><path class="lomo" d="M-440.0 0.0L-414.9 -25.1L-389.8 -47.3L-364.9 -66.9L-340.2 -83.9L-316.1 -98.5L-292.4 -110.9L-269.4 -121.3L-247.1 -129.7L-225.6 -136.4L-205.0 -141.5L-185.2 -145.1L-166.4 -147.4L-148.5 -148.5L-131.5 -148.5L-115.6 -147.5L-100.6 -145.7L-86.5 -143.1L-73.4 -139.9L-61.3 -136.1L-50.0 -131.8L-39.6 -127.2L-30.1 -122.2L-21.4 -116.9L-13.5 -111.5L-6.4 -105.9L-0.0 -100.2"/></g><path class="orilla" d="M0 -453L453 0L0 453L-453 0Z"/><g class="centro"><path d="M0 -100.2L100.2 0L0 100.2L-100.2 0Z"/><circle r="5"/></g></svg>
+      <ul aria-label="Dimensiones de tu tablero"><li class="p">Personal</li><li class="f">Familiar</li><li class="r">Profesional</li><li class="c">Comercial</li><li class="e">Espiritual <span>si tú quieres</span></li></ul>
+      <b aria-hidden="true">Tú</b>
+    </div>
+  </div></div>
+</section>
+
+<section class="lf-tab" id="tablero">
+  <img src="img/feru-planos.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="El tablero de Fernando, abierto en su computadora">
+  <div class="wrap"><div>
+    <p class="lf-frase">Tu identidad, trabajada en sesiones y diseñada en un tablero que se queda contigo.</p>
     <p class="lm-nota">Es mi intención y mi compromiso con el proceso, no una garantía de resultado: también depende de lo que practiques.</p>
-  </div>
+  </div></div>
 </section>
 
-<section class="section lm-quien" id="quien">
+<section class="section alt lm-quien" id="quien">
   <div class="wrap">
     <div class="lm-par inv">
       <figure class="lm-foto"><img src="img/autor-fer.webp" width="640" height="800" loading="lazy" decoding="async" alt="Retrato de Fernando Ugalde"></figure>
       <div>
-        <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Tu acompañante</div>
-        <h2 class="sec-title">Fernando Ugalde, <em>directo contigo</em></h2>
-        <p class="sec-desc">Emprendí 18 veces, gané y perdí todo. Lo que me cambió no fue otro logro: fue volver al origen.</p>
-        <p class="sec-desc">Trabajo en mí desde 2008. De ahí, y de 14 años acompañando a otras personas, sale lo que hago contigo.</p>
-        <p class="dr-cred">Certificado en coaching directivo por Talanton Coaching, Querétaro, 2012. Solo acompaño a 5 personas 1 a 1 a la vez.</p>
+        <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> ¿Quién te acompaña?</div>
+        <h2 class="sec-title">Fernando Ugalde</h2>
+        <p class="sec-desc lf-voz">Te comprendo. Yo también estuve como tú. Tenía una vida que parecía envidiable, pero yo no podía habitar mi propia piel.</p>
+        <p class="sec-desc">Trabajo en mí desde 2008 y llevo 14 años acompañando a personas de diferentes partes del mundo, con problemas de diferentes raíces.</p>
         <p class="lm-link"><a href="index.html#historia">Conoce mi historia</a></p>
       </div>
     </div>
@@ -366,44 +452,37 @@
   </div>
 </section>
 
-<section class="section alt" id="trabajo">
+<section class="section" id="ruta">
   <div class="wrap">
-    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Cómo trabajamos</div>
-    <h2 class="sec-title">Primero tú. <em>Después, todo lo demás.</em></h2>
-    <div class="lm-exp tres"><article class="cham"><h3>Tú</h3><p class="dr-coach">Cómo te hablas y cómo decides</p><dl><dt>Encuentras</dt><dd>La idea con la que te exiges y te juzgas.</dd><dt>Buscamos recuperar</dt><dd>Tu paz, y confianza en lo que decides.</dd></dl></article><article class="cham"><h3>Los tuyos</h3><p class="dr-coach">Pareja, hijos, padres y amigos</p><dl><dt>Encuentras</dt><dd>Lo que repites con quienes más te importan.</dd><dt>Buscamos recuperar</dt><dd>Presencia con las personas que amas.</dd></dl></article><article class="cham"><h3>Tu vocación</h3><p class="dr-coach">Tu rol, tu profesión y tu servicio</p><dl><dt>Encuentras</dt><dd>Lo que sigue siendo tuyo, aunque tu profesión cambie.</dd><dt>Buscamos recuperar</dt><dd>Rumbo, y tiempo para vivirlo.</dd></dl></article></div>
-    <p class="lm-nota">Trabajo con coaching racional emotivo. Es una intención, no una promesa: depende de ti. No es psicoterapia ni la sustituye.</p>
-    <h3 class="lm-sub v2-sub" id="proceso">Un ciclo completo, <em>de inicio a fin</em></h3>
-    <div class="proceso-editorial-grid dr-4"><div class="paso-editorial"><div class="paso-num">1</div><h4>Conversación</h4><p class="dr-tiempo">15 minutos, sin costo</p><p>Me cuentas qué te trajo. Vemos si soy la persona indicada.</p><p class="dr-lleva"><b>Te llevas</b>Un siguiente paso claro, conmigo o por otro camino.</p></div><div class="paso-editorial"><div class="paso-num">2</div><h4>Sesión de Mapeo</h4><p class="dr-tiempo">60 minutos, 1 a 1</p><p>Encontramos el problema de raíz, para poder enfrentarlo. Lo que pagas se abona a tu programa.</p><p class="dr-lleva"><b>Te llevas</b>Claridad de lo que se repite, y una propuesta a tu medida.</p></div><div class="paso-editorial"><div class="paso-num">3</div><h4>Programa</h4><p class="dr-tiempo">12 sesiones de 2 horas</p><p>Empezamos por ti, seguimos con los tuyos y cerramos con tu próxima etapa.</p><p class="dr-lleva"><b>Te llevas</b>Los planos de tu próxima etapa: quién eres hoy, tu sistema familiar, tu vocación y tus acuerdos.</p><p class="dr-lleva"><b>Medimos</b>Tu avance cada cuatro sesiones, y tus acuerdos cada día.</p></div><div class="paso-editorial"><div class="paso-num">4</div><h4>Graduación</h4><p class="dr-tiempo">Cuando ya caminas por tu cuenta</p><p>Comparas cómo llegaste y cómo te vas.</p><p class="dr-lleva"><b>Te llevas</b>Tu propio criterio para seguir.</p></div></div>
-    
+    <div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> La ruta completa</div>
+    <h2 class="sec-title lf-ancho">Te acompaño en tu proceso hasta que camines por ti mismo.</h2>
+    <p class="sec-desc">Tu propio ciclo de reinvención.</p>
+    <ol class="lf-ruta" id="linea">
+      <li><h3>Una conversación</h3><p class="t">15 minutos, sin costo</p><p>Me cuentas qué te trajo. Vemos si soy la persona indicada.</p></li>
+      <li><h3>Una Sesión de Mapeo</h3><p class="t">60 minutos, 1 a 1</p><p>Encontramos el problema de raíz, para poder enfrentarlo.</p></li>
+      <li><h3>Un programa personalizado</h3><p class="t">Sesiones de 2 horas</p><p>Empezamos por ti, seguimos con los tuyos y cerramos con tu próxima etapa.</p></li>
+      <li><h3>Una graduación</h3><p class="t">Cuando ya caminas por tu cuenta</p><p>Comparas cómo llegaste y cómo te vas.</p></li>
+      <li><h3>Seguimiento</h3></li>
+    </ol>
   </div>
 </section>
 
-<section class="section" id="preguntas">
+<section class="section alt" id="conversar">
   <div class="wrap">
     <div class="pr-dos">
-      <div><div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Antes de decidir</div><h2 class="sec-title">Lo que quizá <em>te estás preguntando</em></h2></div>
+      <div><div class="eyebrow"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Tus dudas</div><h2 class="sec-title">Ahora es el mejor momento.</h2>
+      <div class="cta lf-cta"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="cta-btn" target="_blank" rel="noopener">Pedir una conversación de 15 minutos</a></div></div>
       <div><details class="acordeon-item"><summary class="acordeon-header">¿Esto es para mí?</summary><div class="acordeon-body"><h4>Es para ti si…</h4><ul class="lm-lista"><li>Ya probaste otras formas y sigues volviendo a lo mismo.</li><li>Quieres hacerte responsable de tu cambio, con alguien a tu lado.</li></ul>
-      <h4>No es para ti si…</h4><ul class="lm-lista"><li>Buscas una solución rápida, o que alguien te diga qué hacer.</li><li>Necesitas que todo sea cómodo: aquí se nombra, con respeto, lo que incomoda.</li><li>Necesitas atención clínica ahora: esto no sustituye la terapia, la psiquiatría ni la atención de emergencia.</li></ul></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Cuánto cuesta, y cuánto tiempo me pide?</summary><div class="acordeon-body"><p>Depende del programa que necesites, por eso primero conversamos. Conoces la inversión completa antes de decidir. Los 15 minutos no tienen costo ni compromiso.</p><p>Sesiones de 2 horas, al ritmo que acordemos. Entre una y otra, tus acuerdos y una bitácora breve.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Quién ve lo que te cuento?</summary><div class="acordeon-body"><p>Nadie más ve tus respuestas ni lo que me cuentas, salvo lo que tú autorices. Antes de empezar te pido tu consentimiento por escrito, y tú decides qué compartes.</p><p>Antes de empezar te pido tu consentimiento por escrito. No vendo tu información ni la comparto con fines comerciales. Como no es terapia, no la cubre la confidencialidad legal que existe entre un paciente y un terapeuta.</p><p>El detalle está en el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Esto sustituye una terapia?</summary><div class="acordeon-body"><p>Es acompañamiento personal y profesional, uno a uno. No soy psicólogo, psiquiatra, médico ni otro profesional de la salud con licencia. No diagnostico ni trato ninguna condición, y no receto, cambio ni opino sobre medicación.</p><p>No sustituye la terapia, la psiquiatría ni la atención médica. Si ya trabajas con un profesional, con gusto trabajo en paralelo, con tu consentimiento. Es para mayores de 18 años.</p><p>Si estás en crisis, llama a la Línea de la Vida (800 911 2000, las 24 horas) o al número de emergencias de tu localidad.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Hay garantía? Pagos y cambios</summary><div class="acordeon-body"><p>Precios en pesos mexicanos, con IVA incluido. Se paga un anticipo y dos pagos en fechas que acordamos antes de empezar, por transferencia o tarjeta. Si necesitas factura, dímelo.</p><p>Puedes reprogramar con más de 24 horas de aviso y pausar hasta 2 semanas. Si necesitas cancelar por razones económicas, no hay problema.</p><p><strong>Garantía de satisfacción.</strong> Después de cada sesión calificas del 1 al 10 qué tan útil te resultó. Si al cumplir un tercio de tu programa el promedio está por debajo de 7.5, y cumpliste todas tus actividades y acuerdos, te devuelvo lo que hayas pagado y cerramos. Mide qué tan útil te resulta el proceso, no un resultado específico.</p><p>Las condiciones completas están en tu Acuerdo de Servicio y en los <a href="terminos.html">términos del servicio</a>.</p></div></details><details class="acordeon-item v2-mas" id="claro"><summary class="acordeon-header">Más preguntas, y lo legal en claro</summary><div class="acordeon-body"><details class="acordeon-item"><summary class="acordeon-header">¿Qué haces, en pocas palabras?</summary><div class="acordeon-body"><p>Te acompaño 1 a 1 a ver lo que se repite en tu vida, a encontrar de dónde viene y a practicar otra forma de decidir.</p><p>La respuesta la tienes tú. Mi trabajo es ayudarte a encontrarla y a llevarla a cabo.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Cómo se vería el proceso conmigo?</summary><div class="acordeon-body"><p>Son sesiones de 2 horas, en línea, tú y yo. Revisamos lo que cambió desde la anterior, vemos qué te limita hoy y cerramos con acuerdos que pruebas en tu vida real. En la siguiente vemos cómo te fue y ajustamos.</p><h4>El método, en cinco pasos</h4><ol class="pr-pasos con-simbolo"><li><img src="img/s-espejo.svg" alt="" width="58" height="58" loading="lazy"><strong>Te miras.</strong> En tu Sesión de Mapeo ves lo que normalmente no puedes o evitas ver, y decidimos por dónde empezar.</li><li><img src="img/s-claridad.svg" alt="" width="58" height="58" loading="lazy"><strong>Identificamos.</strong> De forma continua vemos qué te limita en tu pensamiento, tu identidad, tus relaciones, tus estrategias y tus decisiones.</li><li><img src="img/s-direccion.svg" alt="" width="58" height="58" loading="lazy"><strong>Acuerdas y experimentas.</strong> De tus hallazgos salen acuerdos contigo que pruebas en tu vida real.</li><li><img src="img/s-camino.svg" alt="" width="58" height="58" loading="lazy"><strong>Diseñamos tu ruta.</strong> La dibujamos juntos en Miro, para que veas tu proceso y tu avance.</li><li><img src="img/s-cuidado.svg" alt="" width="58" height="58" loading="lazy"><strong>Medimos y ajustamos.</strong> Lo que cambió ajusta lo que sigue.</li></ol></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué puedo lograr?</summary><div class="acordeon-body"><p>Trabajo para que haya un antes y un después, y para que lo sostengas por tu cuenta. No te puedo garantizar un resultado, porque no depende solo de mí. Lo que sí tienes es una forma de verlo: cada cuatro sesiones comparas cómo vas con cómo llegaste.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Por qué contigo, y no con alguien más?</summary><div class="acordeon-body"><p>Porque lo que te pido lo practiqué primero en mí, y llevo 14 años acompañando a otras personas.</p><p>Tu programa se diseña para ti, no hay un temario igual para todos. Y hablas siempre conmigo: solo acompaño a 5 personas 1 a 1 a la vez.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué programa me toca?</summary><div class="acordeon-body"><ul class="lm-lista">
+      <h4>No es para ti si…</h4><ul class="lm-lista"><li>Buscas una solución rápida, o que alguien te diga qué hacer.</li><li>Necesitas que todo sea cómodo: aquí se nombra, con respeto, lo que incomoda.</li><li>Necesitas atención clínica ahora: esto no sustituye la terapia, la psiquiatría ni la atención de emergencia.</li></ul></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Cuánto cuesta, y cuánto tiempo me pide?</summary><div class="acordeon-body"><p>Depende del programa que necesites, por eso primero conversamos. Conoces la inversión completa antes de decidir. Los 15 minutos no tienen costo ni compromiso.</p><p>Sesiones de 2 horas, al ritmo que acordemos. Entre una y otra, tus acuerdos y una bitácora breve.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Quién ve lo que te cuento?</summary><div class="acordeon-body"><p>Nadie más ve tus respuestas ni lo que me cuentas, salvo lo que tú autorices. Antes de empezar te pido tu consentimiento por escrito, y tú decides qué compartes.</p><p>Antes de empezar te pido tu consentimiento por escrito. No vendo tu información ni la comparto con fines comerciales. Como no es terapia, no la cubre la confidencialidad legal que existe entre un paciente y un terapeuta.</p><p>El detalle está en el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Esto sustituye una terapia?</summary><div class="acordeon-body"><p>Es acompañamiento personal y profesional, uno a uno. No soy psicólogo, psiquiatra, médico ni otro profesional de la salud con licencia. No diagnostico ni trato ninguna condición, y no receto, cambio ni opino sobre medicación.</p><p>No sustituye la terapia, la psiquiatría ni la atención médica. Si ya trabajas con un profesional, con gusto trabajo en paralelo, con tu consentimiento. Es para mayores de 18 años.</p><p>Si estás en crisis, llama a la Línea de la Vida (800 911 2000, las 24 horas) o al número de emergencias de tu localidad.</p></div></details><details class="lf-mas"><summary>Más preguntas</summary><details class="acordeon-item"><summary class="acordeon-header">¿Hay garantía? Pagos y cambios</summary><div class="acordeon-body"><p>Precios en pesos mexicanos, con IVA incluido. Se paga un anticipo y dos pagos en fechas que acordamos antes de empezar, por transferencia o tarjeta. Si necesitas factura, dímelo.</p><p>Puedes reprogramar con más de 24 horas de aviso y pausar hasta 2 semanas. Si necesitas cancelar por razones económicas, no hay problema.</p><p><strong>Garantía de satisfacción.</strong> Después de cada sesión calificas del 1 al 10 qué tan útil te resultó. Si al cumplir un tercio de tu programa el promedio está por debajo de 7.5, y cumpliste todas tus actividades y acuerdos, te devuelvo lo que hayas pagado y cerramos. Mide qué tan útil te resulta el proceso, no un resultado específico.</p><p>Las condiciones completas están en tu Acuerdo de Servicio y en los <a href="terminos.html">términos del servicio</a>.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué programa me toca?</summary><div class="acordeon-body"><ul class="lm-lista">
         <li><strong>Para tu vida y tu familia.</strong> 12 sesiones, todas dedicadas a ti.</li>
         <li><strong>Si también tienes un negocio.</strong> 24 sesiones, para trabajar tu vida, tu papel y tu negocio.</li>
         <li><strong>Si en el camino hace falta más.</strong> Podemos sumar 4 sesiones para ir más a fondo.</li>
       </ul>
-      <p class="lm-nota">La inversión la conoces completa antes de decidir.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Hay lugar para lo espiritual?</summary><div class="acordeon-body"><p>Lo espiritual también es tuyo. Cada quien tiene su propia conexión: si quieres reforzarla, hay lugar para eso. Si no, no hace falta.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué hace la inteligencia artificial?</summary><div class="acordeon-body"><p>Me ayuda a ordenar tu bitácora y a leer tu avance. Se usa solo si lo autorizas por escrito, y puedes retirar tu permiso cuando quieras.</p><p>No te diagnostica y no decide por ti. Tú eliges qué puede leer. Tu Ficha de Salud nunca pasa por ella.</p></div></details></div></details></div>
+      <p class="lm-nota">La inversión la conoces completa antes de decidir.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Hay lugar para lo espiritual?</summary><div class="acordeon-body"><p>Lo espiritual también es tuyo. Cada quien tiene su propia conexión: si quieres reforzarla, hay lugar para eso. Si no, no hace falta.</p></div></details><details class="acordeon-item"><summary class="acordeon-header">¿Qué hace la inteligencia artificial?</summary><div class="acordeon-body"><p>Me ayuda a ordenar tu bitácora y a leer tu avance. Se usa solo si lo autorizas por escrito, y puedes retirar tu permiso cuando quieras.</p><p>No te diagnostica y no decide por ti. Tú eliges qué puede leer. Tu Ficha de Salud nunca pasa por ella.</p></div></details></details></div>
     </div>
-  </div>
-</section>
-
-<section class="section cta-final" id="conversar">
-  <div class="wrap">
-    <div class="eyebrow centrado"><svg class="lucide-icon icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rombo-mark"/></svg> Tu siguiente paso</div>
-    <h2 class="sec-title centrado">Ahora es <em>el mejor momento</em></h2>
-    <p class="sec-desc" style="margin:0 auto 34px">Ya sabes lo que te ha costado seguir igual. Cuéntame qué te trajo hasta aquí: son 15 minutos y te respondo yo.</p>
-    <ol class="pr-sigue" aria-label="Qué paso sigue"><li><b>Me escribes</b>Por WhatsApp. Basta una línea con lo que te trajo.</li><li><b>Hablamos 15 minutos</b>Me cuentas, y vemos si soy la persona indicada.</li><li><b>Decides con calma</b>Si te hace sentido, agendas tu Mapeo. Si no, te digo qué otro camino te conviene.</li></ol>
-    <div class="cta-final-acciones"><a href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Innovaci%C3%B3n%20Humana." class="cta-btn" target="_blank" rel="noopener">Pedir una conversación de 15 minutos</a><a href="https://calendly.com/fer-ugaldemx/sesion-de-mapeo-ih?utm_source=landing-mx&amp;utm_medium=web" class="btn-secundario" target="_blank" rel="noopener">Agendar mi Sesión de Mapeo</a></div>
-    <p class="dr-vuelve">Recuerda… tú eres tiempo.</p>
-    <p class="lm-cruce">¿Diriges un negocio? Hay una página <a href="negocio.html">para ti</a>.</p>
-    <p class="lm-cruce" style="margin-top:12px">¿Trabajas en seguros? Hay una página para <a href="directores.html">directores</a> y otra para <a href="agentes.html">agentes</a>.</p>
-    <p class="lm-cruce" style="margin-top:12px">¿Te llama la tradición ancestral? <a href="https://jesueugalde-ops.github.io/ADC-Docs/indextemazcales.html" target="_blank" rel="noopener">Conoce los encuentros</a>. Son independientes de este proceso.</p>
+    <p class="lf-cierre">Seré tu espejo humano. <em>El camino es tuyo.</em></p>
+    <svg class="lf-firma espera" id="firma" viewBox="0 0 1444 368" role="img" aria-label="Firma de Fer U"><defs><linearGradient id="oro-firma" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#A87B25"/><stop offset=".28" stop-color="#F2DCA0"/><stop offset=".5" stop-color="#C9993F"/><stop offset=".74" stop-color="#F6E6B8"/><stop offset="1" stop-color="#B98A2F"/></linearGradient></defs><path stroke="url(#oro-firma)" pathLength="1" d="M659 43 C560 30 330 62 205 93 C140 109 85 120 30 126 C60 127 88 150 108 185 C140 240 155 290 181 337 C215 290 265 205 321 128"/><path stroke="url(#oro-firma)" pathLength="1" d="M105 281 C220 270 350 252 470 238 C500 228 527 226 519 239 C510 252 478 246 468 250 C474 268 505 274 540 268 C585 262 605 252 631 242 C612 262 622 272 636 268 C656 258 672 236 684 219 C684 244 712 241 798 241"/><path stroke="url(#oro-firma)" pathLength="1" d="M866 216 C858 180 876 150 925 119 C1000 74 1090 42 1152 38 C1190 34 1203 46 1186 76 C1150 132 1048 218 1000 280 C962 328 966 342 1000 340 C1070 328 1200 232 1330 148 C1360 126 1380 106 1396 85 C1360 130 1310 200 1291 250 C1276 286 1284 300 1310 290 C1350 272 1380 250 1420 238"/></svg>
+    <p class="lm-cruce">¿Diriges un negocio? Hay una página <a href="negocio.html">para ti</a>. ¿Trabajas en seguros? Hay una para <a href="directores.html">directores</a> y otra para <a href="agentes.html">agentes</a>.</p>
   </div>
 </section>
 </main>
@@ -415,15 +494,28 @@
   <a class="foot-link" href="aviso-de-privacidad.html">Aviso de privacidad</a> <a class="foot-link" href="terminos.html">Términos del servicio</a>
 </footer>
 <script>
-(function(){
-  /* Qué te trajo hasta aquí */
-  var lb=[].slice.call(document.querySelectorAll('#llegadas button'));
-  lb.forEach(function(b){b.addEventListener('click',function(){lb.forEach(function(o){var si=o===b;o.setAttribute('aria-pressed',String(si));document.getElementById(o.getAttribute('aria-controls')).classList.toggle('on',si)})})});
-
-  /* Círculo o espiral */
-  var cg=document.getElementById('ciclo-grafica'),cb=[].slice.call(document.querySelectorAll('#ritmos button'));
-  cb.forEach(function(b,k){b.addEventListener('click',function(){cb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});cg.classList.toggle('otro',k===1)})});
-})();
+/* La linea dorada avanza con la lectura */
+(function(){var l=document.getElementById('linea'),p=[].slice.call(l.children),q=false;
+function v(){q=false;var r=l.getBoundingClientRect(),h=innerHeight,col=getComputedStyle(l).gridTemplateColumns.split(' ').length>1,
+ t=col?(h*.92-r.top)/(h*.5):(h*.7-r.top)/r.height;t=Math.max(0,Math.min(1,t));l.style.setProperty('--va',t);
+ p.forEach(function(e,i){var m=col?i/p.length:e.offsetTop/l.offsetHeight;e.classList.toggle('va',t>0&&t>=m)})}
+function s(){if(!q){q=true;requestAnimationFrame(v)}}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);v();
+['firma'].forEach(function(i){var e=document.getElementById(i);if(!('IntersectionObserver' in window)){e.classList.remove('espera');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.remove('espera');o.disconnect()}},{threshold:.35}).observe(e)})})();
+</script>
+<script>
+/* El rombo se teje: personal, familiar, profesional, comercial y, al final, la orbita */
+(function(){if(!document.documentElement.classList.contains('mov'))return;
+var e=document.getElementById('llevas'),f=e.querySelector('.lf-fijo'),d=f.firstElementChild,r=document.getElementById('rombo'),
+ L=['b-personal','b-espiritual','b-profesional','b-comercial'].map(function(c){return [].slice.call(r.querySelectorAll('.'+c+' path'))}),
+ N=['p','f','r','c','e'].map(function(c){return r.querySelector('li.'+c)}),o=r.querySelector('.orbita'),T=0,u=-1,q=false;L.forEach(function(a){T+=a.length});
+function mide(){e.classList.remove('sin-fijo');if(d.offsetHeight>innerHeight-72)e.classList.add('sin-fijo');u=-1;pinta()}
+function pinta(){q=false;var x=e.getBoundingClientRect(),b=r.getBoundingClientRect(),h=innerHeight,
+ p=e.classList.contains('sin-fijo')?(h*.85-b.top)/(h*.6):(h*.25-x.top)/(900+h*.25-230);
+ p=Math.max(0,Math.min(1,p));var n=Math.round(p*(T+14));if(n===u)return;u=n;var k=0;
+ L.forEach(function(a,i){a.forEach(function(z){z.classList.toggle('ya',k++<n)});N[i].classList.toggle('ya',n>=k-a.length*.5)});
+ o.classList.toggle('ya',n>T+4);N[4].classList.toggle('ya',n>T+8)}
+function s(){if(!q){q=true;requestAnimationFrame(pinta)}}
+addEventListener('scroll',s,{passive:true});addEventListener('resize',mide);addEventListener('load',mide);if(document.fonts)document.fonts.ready.then(mide);mide()})();
 </script>
 </body>
 </html>
