@@ -188,16 +188,16 @@ const DATA = {
     label: "Director de agencia", grupo:"rol",
     areas: [
       {t:"Estabilidad", q:"¿Qué tanto mantiene su ritmo tu agencia cuando tú no tienes un buen día?"},
-      {t:"Seguridad", q:"¿Con cuánta seguridad decides sin esperar a que otros te lo aprueben?"},
+      {t:"Seguridad", q:"¿Con cuánta seguridad diriges cuando los números no salen?"},
       {t:"Entrega", q:"¿Qué tan presente estás para tu equipo en los meses difíciles?"},
       {t:"Responsabilidad", q:"¿Qué tanto asumes como tuyos los resultados de toda la agencia?"},
-      {t:"Estrategia", q:"¿Qué tan claro es tu plan de crecimiento para este año?"},
-      {t:"Dominio", q:"¿Qué tan fácil te es ver qué está frenando a tu agencia?"},
-      {t:"Reclutamiento", q:"¿Qué tan constante es la llegada de candidatos, aunque tú estés ocupado?"},
+      {t:"Estrategia", q:"¿Qué tan claro es tu plan para este año?"},
+      {t:"Claridad", q:"¿Qué tan fácil te es ver qué está frenando a tu agencia?"},
+      {t:"Reclutamiento", q:"¿Qué tan seguido llega a tu agencia gente compatible con tu cultura?"},
       {t:"Formación", q:"¿Qué tanto se forma a tus agentes, además de pedirles números?"},
       {t:"Agente novel", q:"¿Qué tan claro es lo que hace un agente nuevo en sus primeros 30 días?"},
       {t:"Agente consolidado", q:"¿Qué tan claro es el camino de crecimiento de tus agentes con cartera?"},
-      {t:"Ritmo comercial", q:"¿Qué tanto se sostiene el seguimiento a tu equipo cuando nadie te presiona?"},
+      {t:"Ventas", q:"¿Qué tan constantes son las ventas de tu agencia durante el año?"},
       {t:"Sucesión", q:"¿Qué tan bien funcionaría tu agencia si te ausentaras seis meses?"}
     ]
   },
@@ -270,7 +270,7 @@ const DATA = {
     ]
   }
 };
-var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Responsabilidad", "Propósito", "Confianza", "Comunicación", "Pareja", "Liderazgo", "Calidad de vida", "Familia", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"], "director": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Reclutamiento", "Formación", "Agente novel", "Agente consolidado", "Ritmo comercial", "Sucesión"], "gerente": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Formación", "Dominio", "Diagnóstico", "Sesión individual", "Trabajo en campo", "Números", "Gastos médicos", "Seguros de vida"], "reclutador": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Perfil", "Dominio", "Candidatos", "Primera entrevista", "Evaluación", "Segunda entrevista", "Arranque", "Referidos"], "novel": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"], "consolidado": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"]};
+var CORTO={"personal": ["Energía", "Seguridad", "Amor propio", "Responsabilidad", "Propósito", "Confianza", "Comunicación", "Pareja", "Liderazgo", "Calidad de vida", "Familia", "Finanzas"], "profesional": ["Estabilidad bajo presión", "Autoridad serena", "Alineación con mi palabra", "Responsabilidad por resultados", "Claridad de propósito", "Energía y límites", "Comunicación asertiva", "Plan diario", "Delegación", "Decisiones estratégicas", "Retorno de mi tiempo", "Liderazgo y retención"], "comercial": ["Dinero y merecimiento", "Confianza en lo que ofrezco", "Rechazo y negociación", "Responsabilidad comercial", "Cliente ideal", "Propuesta de valor y marca", "Marca y modelo de ventas", "Prospección", "Reclutamiento", "Cierre y conversión", "Satisfacción y referidos", "Ingresos y ventas"], "director": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Claridad", "Reclutamiento", "Formación", "Agente novel", "Agente consolidado", "Ventas", "Sucesión"], "gerente": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Formación", "Dominio", "Diagnóstico", "Sesión individual", "Trabajo en campo", "Números", "Gastos médicos", "Seguros de vida"], "reclutador": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Perfil", "Dominio", "Candidatos", "Primera entrevista", "Evaluación", "Segunda entrevista", "Arranque", "Referidos"], "novel": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"], "consolidado": ["Estabilidad", "Seguridad", "Entrega", "Responsabilidad", "Estrategia", "Dominio", "Cartera", "Contacto", "Diagnóstico", "Propuesta", "Cierre", "Referidos"]};
 var ESP=[[0,11],[1,10],[2,9],[3,8],[4,7],[5,6]];
 var $=function(i){return document.getElementById(i)},h=location.hash.slice(1),dim=DATA[h]?h:'personal',A=DATA[dim].areas,C=CORTO[dim];
 $('cual').textContent=DATA[dim].label;if(dim!=='personal')$('toca').textContent='Pueden tocar tu trabajo, tu dinero y cómo te sientes.';$('jefe').hidden=DATA[dim].grupo!=='equipo';
