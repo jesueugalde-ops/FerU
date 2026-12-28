@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tómbola de Año Nuevo</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#0b1030;--panel:#1c2456;--papel:#fff8e7;--rosa:#ff5d8f;--mango:#ffd166;--turq:#5ee7df;--verde:#a7e875}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--noche);color:var(--papel)}
+body{font:500 17px/1.45 Nunito,system-ui,sans-serif;padding-bottom:40px}
+main{max-width:520px;margin:0 auto;padding:44px 16px 0;text-align:center}
+h1,h2,.grande{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.1;margin:16px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:32px;color:var(--mango)}h2{font-size:24px}
+button{font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;background:var(--panel);color:var(--papel)}
+button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.principal{background:var(--mango);color:var(--noche);width:100%;margin-top:18px}
+.suave{background:none;text-decoration:underline;font-weight:500;margin-top:14px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#sonido{position:absolute;top:8px;right:8px;font-size:14px;padding:8px 12px}
+.reloj{width:150px;height:150px;margin:0 auto;display:block}
+.nombres{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:14px}
+.nombres .listo{background:transparent;border:2px dashed var(--verde);color:var(--verde)}
+.cohetes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 8px;margin-top:30px}
+.cohete{background:none;padding:0;height:96px;position:relative;animation:flota 1.8s ease-in-out infinite alternate}
+.cohete::before{content:"";position:absolute;left:28%;right:28%;top:0;height:70px;background:var(--c);clip-path:polygon(50% 0,100% 30%,100% 85%,0 85%,0 30%)}
+.cohete::after{content:"";position:absolute;left:47%;width:6%;top:60px;bottom:0;background:var(--papel)}
+.cohete:nth-child(odd){animation-delay:-.9s}
+.cuenta{font:400 130px/1 Limelight,Georgia,serif;color:var(--mango);margin-top:80px;animation:abre .5s}
+@keyframes flota{to{transform:translateY(-10px)}}
+.sobre{background:var(--papel);color:var(--noche);border-radius:22px;padding:22px 16px;margin-top:18px;animation:abre .5s cubic-bezier(.2,1.4,.4,1)}
+.sobre .grande{font-size:36px;color:#c4185a}
+
+ol{text-align:left;padding-left:22px}
+.lista{list-style:none;padding:0;margin:8px 0 0}
+.lista li{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #fff2}
+.lista span:first-child{text-align:right}
+@keyframes abre{from{transform:scale(.4) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<button id="sonido">Sonido: sí</button>
+<main id="app" aria-live="polite"></main>
+<script>
+const COLORES=["var(--rosa)","var(--mango)","var(--turq)","var(--verde)"];
+const CLAVE="tombola-fam-v1";
+const app=document.getElementById("app");
+const lienzo=document.getElementById("cielo"),ctx=lienzo.getContext("2d");
+const calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let chispas=[],pendientes=[],audio=null,conSonido=true;
+function luego(fn,ms){pendientes.push(setTimeout(fn,ms))}
+function nota(f,cuando=0,dura=.25){
+  if(!conSonido)return;
+  try{audio=audio||new AudioContext();audio.resume();
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+cuando;
+    o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+dura);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dura);
+  }catch(e){}
+}
+function estalla(x,y){
+  if(calma)return;
+  const c=["#ff5d8f","#ffd166","#5ee7df","#a7e875","#fff8e7"][Math.random()*5|0];
+  const andando=chispas.length>0;
+  for(let k=0;k<60;k++){const a=Math.random()*6.283,v=1+Math.random()*5;chispas.push({x:x*innerWidth,y:y*innerHeight,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,vida:60+Math.random()*30})}
+  if(!andando)requestAnimationFrame(anima);
+}
+function anima(){
+  if(lienzo.width!==innerWidth||lienzo.height!==innerHeight){lienzo.width=innerWidth;lienzo.height=innerHeight}
+  ctx.clearRect(0,0,lienzo.width,lienzo.height);
+  chispas=chispas.filter(q=>--q.vida>0);
+  for(const q of chispas){q.x+=q.vx;q.y+=q.vy;q.vy+=.07;q.vx*=.98;ctx.globalAlpha=Math.min(1,q.vida/40);ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,4,4)}
+  if(chispas.length)requestAnimationFrame(anima);
+}
+function fiesta(n){for(let k=0;k<n;k++)luego(()=>{estalla(.15+Math.random()*.7,.12+Math.random()*.4);nota(180+Math.random()*120,0,.15)},k*350)}
+function reloj(n,t){
+  const min=360*(n/t),hora=330+30*(n/t);
+  return `<svg class="reloj" viewBox="0 0 100 100" role="img" aria-label="Reloj rumbo a la medianoche"><circle cx="50" cy="50" r="46" fill="#1c2456" stroke="#ffd166" stroke-width="4"/>${Array.from({length:12},(_,k)=>`<rect x="49" y="9" width="2" height="7" fill="#fff8e7" transform="rotate(${k*30} 50 50)"/>`).join("")}<path d="M50 50V28" stroke="#fff8e7" stroke-width="5" stroke-linecap="round" transform="rotate(${hora} 50 50)"/><path d="M50 50V16" stroke="#ff5d8f" stroke-width="3" stroke-linecap="round" transform="rotate(${min} 50 50)"/><circle cx="50" cy="50" r="4" fill="#ffd166"/></svg>`;
+}
+const API="https://pqrthwqjwzgjafdgjdry.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_wQlGTZ8lliF8FvSsSWAgtA_d2iIVnFG";
+let mem={llave:"",mios:{}};
+try{mem=JSON.parse(localStorage.getItem(CLAVE))||mem}catch(e){}
+if(!mem.llave)mem.llave=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+function guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(mem))}catch(e){}}
+guarda();
+async function pide(fn,datos){
+  const r=await fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(datos||{})});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+let turnoPantalla=0,gente=[];
+function pinta(html){turnoPantalla++;pendientes.forEach(clearTimeout);pendientes=[];app.innerHTML=html;scrollTo(0,0)}
+function boton(id,fn){document.getElementById(id).onclick=fn}
+function error(reintenta){
+  pinta(`<h2>No hay conexión</h2><p>Revisa tu internet y vuelve a intentar.</p><button class="principal" id="si">Reintentar</button>`);
+  boton("si",reintenta);
+}
+async function inicio(silencio){
+  if(silencio!==true)pinta(`<h2>Cargando…</h2>`);
+  const yo=turnoPantalla;
+  let lista;
+  try{lista=await pide("estado")}catch(e){if(silencio!==true&&yo===turnoPantalla)error(inicio);return}
+  if(yo!==turnoPantalla)return;
+  if(silencio===true&&JSON.stringify(lista)===JSON.stringify(gente))return refresca();
+  gente=lista;
+  const t=gente.length,libres=gente.filter(p=>!p.sacado),n=t-libres.length;
+  const mios=gente.filter(p=>p.sacado&&mem.mios[p.id]);
+  pinta(`${reloj(n,t)}<h1>${n===t?"¡Feliz 2027!":"Tómbola de Año Nuevo"}</h1>
+  <p>${n===t?"Todos tienen a su persona.":"Toca <b>tu</b> nombre, lanza tu cohete y guarda el secreto."}</p>
+  <p><b>${n} de ${t}</b> ya sacaron.</p>
+  <div class="nombres">${libres.map(p=>`<button data-i="${p.id}">${p.nombre}</button>`).join("")}</div>
+  ${mios.map(p=>`<button class="suave" data-v="${p.id}">Ver otra vez: ${p.nombre}</button>`).join("<br>")}`);
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>turno(gente.find(p=>p.id==b.dataset.i)));
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>saca(gente.find(p=>p.id==b.dataset.v),false));
+  refresca();
+}
+function refresca(){luego(()=>inicio(true),8000)}
+function turno(p){
+  pinta(`<h2>¿Eres ${p.nombre}?</h2><p>Solo se puede sacar una vez. Hazlo únicamente si es tu nombre.</p>
+  <button class="principal" id="si">Sí, soy ${p.nombre}</button><button class="suave" id="no">No, regresar</button>`);
+  boton("si",()=>cohetes(p));boton("no",()=>inicio());
+}
+function cohetes(p){
+  const quedan=gente.filter(x=>!x.sacado).length;
+  pinta(`<h2>${p.nombre}, lanza tu cohete</h2><div class="cohetes">${Array.from({length:quedan},(_,k)=>`<button class="cohete" style="--c:${COLORES[k%4]}" aria-label="Cohete ${k+1}"></button>`).join("")}</div><button class="suave" id="no">Regresar</button>`);
+  app.querySelectorAll(".cohete").forEach(b=>b.onclick=()=>saca(p,true));
+  boton("no",()=>inicio());
+}
+function saca(p,conCuenta){
+  mem.mios[p.id]=1;guarda();
+  const respuesta=pide("sacar",{p_id:p.id,p_llave:mem.llave});
+  respuesta.catch(()=>{});
+  const muestra=async()=>{
+    const yo=turnoPantalla;
+    let destino;
+    try{destino=await respuesta}catch(e){if(yo===turnoPantalla)error(()=>saca(p,false));return}
+    if(yo!==turnoPantalla)return;
+    if(!destino){
+      delete mem.mios[p.id];guarda();
+      pinta(`<h2>${p.nombre} ya sacó</h2><p>Se hizo desde otro celular. Si no fuiste tú, avísale a quien organiza.</p><button class="principal" id="ok">Regresar</button>`);
+    }else{
+      pinta(`<div class="sobre"><p>${p.nombre}, este año nuevo le regalas a</p><p class="grande">${destino}</p></div>
+      <p>Toma una captura de pantalla para no olvidarlo.</p><button class="principal" id="ok">Ocultar</button>`);
+      if(conCuenta){fiesta(5);[523,659,784,1047].forEach((f,k)=>nota(f,k*.12,.4))}
+    }
+    boton("ok",()=>inicio());
+  };
+  const cuenta=n=>{if(!n)return muestra();pinta(`<p class="cuenta">${n}</p>`);nota(440,0,.3);luego(()=>cuenta(n-1),800)};
+  if(conCuenta)cuenta(3);else{pinta(`<h2>Un momento…</h2>`);muestra()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)inicio()});
+const bs=document.getElementById("sonido");
+bs.onclick=()=>{conSonido=!conSonido;bs.textContent="Sonido: "+(conSonido?"sí":"no")};
+inicio();
+</script>
+</body>
+</html>
