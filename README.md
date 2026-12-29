@@ -1,6 +1,6 @@
 # FerU
 
-Páginas de Fer Ugalde · Fer U e Innovación Humana.
+Páginas de Fer Ugalde · Fer U.
 
 | Página | Dirección |
 |---|---|

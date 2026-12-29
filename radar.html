@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu radar de 12 áreas · Innovación Humana</title>
+<title>Tu radar de 12 áreas · Fer U</title>
 <meta name="description" content="La página que abrimos juntos en tu sesión.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060608">
@@ -84,7 +84,7 @@ footer p{max-width:62em;margin-inline:auto;text-align:center}
 </style>
 </head>
 <body>
-<header><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="16,2 30,16 16,30 2,16" stroke="#C9A84C" stroke-width="1.5"/><polygon points="16,6 26,16 16,26 6,16" stroke="#E8C97A" stroke-opacity=".6"/><circle cx="16" cy="16" r="3.5" fill="#C9A84C"/></svg>INNOVACIÓN HUMANA<span id="cual"></span></header>
+<header><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="16,2 30,16 16,30 2,16" stroke="#C9A84C" stroke-width="1.5"/><polygon points="16,6 26,16 16,26 6,16" stroke="#E8C97A" stroke-opacity=".6"/><circle cx="16" cy="16" r="3.5" fill="#C9A84C"/></svg>FER U<span id="cual"></span></header>
 <main>
 <section id="acuerdos" class="ac">
   <div><h1>Antes de empezar, <em>nuestros acuerdos</em></h1><p class="lead">Son cinco y se leen en un minuto. Si algo no te queda claro, pregúntame ahora: estoy aquí contigo.</p></div>
@@ -124,7 +124,7 @@ footer p{max-width:62em;margin-inline:auto;text-align:center}
   <p class="falta" id="estado" role="status"></p></div>
 </section>
 </main>
-<footer><p>Innovación Humana ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: <a href="tel:8009112000">800 911 2000</a>, las 24 horas.<br><a href="aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Términos del servicio</a></p></footer>
+<footer><p>Fer U ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: <a href="tel:8009112000">800 911 2000</a>, las 24 horas.<br><a href="aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Términos del servicio</a></p></footer>
 <script>
 /* Tu radar. Nada se guarda ni se envía desde esta página: todo vive en la pantalla hasta que se cierra. */
 (function(){'use strict';
@@ -327,7 +327,7 @@ function hoja(){var W=1240,H=1754,cv=document.createElement('canvas'),x=cv.getCo
  function t(s,a,b,f,c,al){x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(s,a,b)}
  function pf(s,a,b,w,f,c,l){x.font=f;x.fillStyle=c;x.textAlign='left';var r='';s.split(' ').forEach(function(p){if(x.measureText(r+p).width>w){x.fillText(r.trim(),a,b);b+=l;r=''}r+=p+' '});x.fillText(r.trim(),a,b);return b+l}
  x.save();x.translate(104,112);x.rotate(Math.PI/4);x.strokeRect(-15,-15,30,30);x.fillStyle='#C9A84C';x.fillRect(-4,-4,8,8);x.restore();
- t('INNOVACIÓN HUMANA  ·  '+DATA[dim].label,142,119,'500 19px '+M,N);t(acepto.f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-84,119,'400 19px '+M,G,'right');
+ t('FER U  ·  '+DATA[dim].label,142,119,'500 19px '+M,N);t(acepto.f.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-84,119,'400 19px '+M,G,'right');
  t('El radar de '+acepto.n,84,214,'500 '+(acepto.n.length>26?46:60)+'px '+S,N);t('Una fotografía de hoy, no una calificación de quién eres.',84,254,'italic 500 27px '+S,O);
  var c=400,d=562,R=205,i,j,p;function q(i,r){var a=Math.PI*2*i/12-Math.PI/2;return[c+r*Math.cos(a),d+r*Math.sin(a)]}
  x.lineWidth=1.2;for(j=1;j<6;j++){x.beginPath();for(i=0;i<12;i++){p=q(i,R*j/5);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath();x.strokeStyle='#D9CDAA';x.stroke()}
@@ -343,13 +343,13 @@ function hoja(){var W=1240,H=1754,cv=document.createElement('canvas'),x=cv.getCo
   x.save();x.translate(620,y+30);x.rotate(Math.PI/4);x.strokeStyle='#A87B25';x.lineWidth=2;x.strokeRect(-7,-7,14,14);if(l){x.fillStyle='#A87B25';x.fillRect(-7,-7,14,14)}x.restore();x.strokeStyle='#C9A84C';x.lineWidth=1.2;y+=56});raya(y);
  y+=62;t('Lo que me llevo de hoy',84,y,'500 34px '+S,N);x.strokeStyle='#D9CDAA';for(i=1;i<4;i++)raya(y+i*48);
  y=1602;raya(y-26);y=pf('Aceptado por '+acepto.n+' el '+fecha(acepto.f)+': acuerdos de su radar (versión '+VERSION+'), términos y aviso de privacidad. Inteligencia artificial para leer este radar: '+(acepto.ia?'sí acepta.':'no acepta.'),84,y,W-168,'400 15.5px '+M,G,22);
- pf('Innovación Humana ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: 800 911 2000, las 24 horas.',84,y+2,W-168,'400 15.5px '+M,G,22);
+ pf('Fer U ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida: 800 911 2000, las 24 horas.',84,y+2,W-168,'400 15.5px '+M,G,22);
  return cv}
 function pdf(cv){var b=atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),e=[],o=[],L=0;function s(t){e.push(t);L+=t.length}
  function obj(t){o.push(L);s(o.length+' 0 obj\n'+t+'\nendobj\n')}
  s('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R/Lang(es-MX)>>');obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
  obj('<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.length+'>>\nstream\n'+b+'\nendstream');
- var c='q 595 0 0 842 0 0 cm /I Do Q';obj('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');obj('<</Title(Mi radar)/Producer(Innovacion Humana)>>');
+ var c='q 595 0 0 842 0 0 cm /I Do Q';obj('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');obj('<</Title(Mi radar)/Producer(Fer U)>>');
  var x=L;s('xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+o.map(function(n){return('000000000'+n).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(o.length+1)+'/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+x+'\n%%EOF');
  var t=e.join(''),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Blob([u],{type:'application/pdf'})}
 $('pdf').addEventListener('click',function(){var B=this,E=$('estado');B.disabled=true;E.textContent='Armando tu PDF…';
