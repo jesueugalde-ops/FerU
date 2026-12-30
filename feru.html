@@ -73,6 +73,25 @@ body *{font-variant-numeric:lining-nums!important}
 @media(prefers-reduced-motion:reduce){.firma-cierre path{transition:none}}
 </style>
 <script>(function(r){r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mov')})(document.documentElement)</script>
+<style id="color-apoyo">
+/* 30-dic-2026: verde jade en lo que se toca o guía. Oro, la firma. Sobre fondo claro, jade oscuro para que se lea */
+.boton:not(.linea){background:#6FD6A0;color:#06140D;box-shadow:0 14px 44px rgba(111,214,160,.22)}
+.boton:not(.linea):hover{filter:brightness(1.06);box-shadow:0 16px 50px rgba(111,214,160,.36)}
+.boton.linea{border-color:#6FD6A088;color:#6FD6A0}.boton.linea:hover{border-color:#6FD6A0;background:rgba(111,214,160,.1)}
+.enlace,.mas summary,.dim-sigue{color:#6FD6A0!important;text-decoration-color:#6FD6A0!important}.dim-sigue::after{background:#6FD6A0!important}
+.duda summary::before,.duda summary::after,.quien summary::before,.quien summary::after{background:#6FD6A0}
+.puertas a::after{border-color:#6FD6A0}.puertas a:hover{color:#6FD6A0;border-color:#6FD6A0}
+.js .camino h3 button::after{border-color:#6FD6A0}
+fieldset input:checked+span,.elige button[aria-pressed=true]{background:#6FD6A0;border-color:#6FD6A0;color:#06140D}
+.elige button:hover{border-color:#6FD6A0}
+.rombo-uno button::after{background:#6FD6A0}.rombo-uno button:hover,.rombo-uno [aria-pressed=true]{color:#6FD6A0}
+.v2-caminos a{position:relative;padding-right:58px}.v2-caminos a::after{content:'';position:absolute;right:26px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #6FD6A0;border-width:1.5px 1.5px 0 0;rotate:45deg;transition:translate .3s}
+.v2-caminos a:hover{background:#0E1713;color:#6FD6A0}.v2-caminos a:hover::after{translate:6px 0}
+footer a,.saltar{text-decoration-color:#6FD6A0}
+.marfil .enlace,.marfil .mas summary{color:#17694A!important;text-decoration-color:#17694A!important}
+.marfil .duda summary::before,.marfil .duda summary::after{background:#17694A}
+.marfil .duda summary:hover,.marfil .duda[open] summary{color:#17694A}
+</style>
 </head>
 <body>
 <a class="saltar" href="#caminos">Ir a los cuatro caminos</a>
@@ -149,7 +168,7 @@ body *{font-variant-numeric:lining-nums!important}
         <p class="dicho">Lo que construiste ya funciona. Falta que tú también estés ahí.</p>
         <p>Es mi trabajo principal: un proceso 1&nbsp;a&nbsp;1 para reinventar tu identidad personal, profesional y comercial.</p>
         <p class="dims"><svg class="mini" viewBox="-700 -700 1400 1400" aria-hidden="true"><path class="si" transform="rotate(0)" d="M0-694 335-359 255-439 0-534-255-439-335-359Z"/><path class="si" transform="rotate(90)" d="M0-694 335-359 255-439 0-534-255-439-335-359Z"/><path class="si" transform="rotate(180)" d="M0-694 335-359 255-439 0-534-255-439-335-359Z"/><path class="si" transform="rotate(270)" d="M0-694 335-359 255-439 0-534-255-439-335-359Z"/><circle r="161"/></svg>Las cuatro dimensiones. La espiritual, solo si la eliges.</p>
-        <ul class="puertas"><li><a href="familia.html">Mi vida, mi familia y mi negocio</a></li><li><a href="directores.html">Mi agencia de seguros</a></li><li><a href="agentes.html">Mi cartera de seguros</a></li></ul>
+        <ul class="puertas"><li><a href="familia.html">Mi vida</a></li><li><a href="negocio.html">Mi empresa</a></li><li><a href="directores.html">Mi agencia de seguros</a></li><li><a href="agentes.html">Mi cartera de seguros</a></li></ul>
         <p class="nota">Lo firma Fernando Ugalde. No es terapia ni la sustituye.</p>
       </div></div>
     </article>
@@ -217,7 +236,7 @@ body *{font-variant-numeric:lining-nums!important}
     <form id="carta">
       <fieldset>
         <legend>¿Qué te trajo aquí?</legend>
-        <label><input type="radio" name="camino" id="r1" value="mi vida, mi familia y mi negocio"><span>Mi vida, mi familia y mi negocio</span></label>
+        <label><input type="radio" name="camino" id="r1" value="mi vida y mi trabajo"><span>Mi vida y mi trabajo</span></label>
         <label><input type="radio" name="camino" id="r2" value="una carrera en seguros"><span>Una carrera en seguros</span></label>
         <label><input type="radio" name="camino" id="r3" value="el tiempo y mi origen"><span>El tiempo y mi origen</span></label>
         <label><input type="radio" name="camino" id="r4" value="caminar en comunidad"><span>Caminar en comunidad</span></label>
