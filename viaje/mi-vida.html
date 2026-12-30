@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu viaje · Mi vida · Fer U</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="¿Cuántas veces te has dejado para después? El origen determina el resultado.">
+<meta name="theme-color" content="#050407">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jesueugalde-ops.github.io/FerU/viaje/mi-vida.html">
+<meta property="og:title" content="Tu viaje · Mi vida · Fer U">
+<meta property="og:description" content="¿Cuántas veces te has dejado para después? El origen determina el resultado.">
+<meta property="og:image" content="https://jesueugalde-ops.github.io/FerU/viaje/img/og-viaje-penacho.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C9A84C'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--negro:#050407;--blanco:#F6F4EE;--texto:#D8D3C7;--oro:#C9A84C;--oro-luz:#E8C97A;--gris:#ADA89D}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--negro)}
+body{margin:0;color:var(--texto);background:var(--negro);font:400 17px/1.55 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:600px;margin-inline:auto}
+h1,h2,p{margin:0}
+h1,h2{font:400 clamp(36px,10vw,50px)/1.03 Cormorant,Georgia,serif;letter-spacing:-.02em;color:var(--blanco);text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--oro-luz);outline-offset:4px}
+/* arriba */
+header{position:absolute;z-index:2;inset:0 0 auto;padding:20px 24px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--blanco)}
+header svg{width:28px;height:28px;fill:var(--oro-luz)}
+/* cada parte: imagen y, debajo, una idea */
+section{padding-bottom:44px}
+section img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+section:not(.entrada) img{-webkit-mask:linear-gradient(transparent,#000 14%,#000 74%,transparent);mask:linear-gradient(transparent,#000 14%,#000 74%,transparent)}
+.t{position:relative;padding:0 24px;margin-top:-44px}
+.t p{margin-top:14px;text-wrap:pretty}
+.t .lema{font:italic 400 24px/1.25 Cormorant,Georgia,serif;color:var(--oro-luz)}
+.orbita .t{margin-top:-6px}
+.foto{position:relative}
+.foto ul{margin:0;padding:0;list-style:none}
+.foto li{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:500;line-height:1.2;color:var(--blanco);text-shadow:0 0 8px #050407,0 0 3px #050407}
+.nave .t{margin-top:4px}
+.entrada img{height:min(56svh,125vw);object-fit:cover;object-position:50% 18%}
+.entrada,.fin{text-align:center}
+.boton{display:flex;align-items:center;justify-content:center;min-height:56px;margin:22px auto 0;max-width:340px;padding:14px 28px;border-radius:99px;background:#D9B962;color:#120E05;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none}
+.boton:active{background:var(--oro-luz)}
+.t .nota{margin-top:12px;font-size:15px;color:var(--gris)}
+.nombre b{display:block;font-weight:600;color:var(--blanco)}
+.nombre em{display:block;margin:2px 0 6px;font:italic 500 23px/1.25 Cormorant,Georgia,serif;color:var(--oro-luz)}
+.enlace{display:inline-flex;align-items:center;min-height:48px;color:var(--blanco);text-decoration:underline;text-decoration-color:var(--oro)}
+.fin h2{margin-top:44px}
+footer{padding:8px 24px 40px;text-align:center;font-size:15px}
+footer .firma{display:block;width:230px;height:auto;margin:0 auto 6px;overflow:visible}
+.firma path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:8px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.ley{margin-top:14px;font-size:13px;line-height:1.6;color:var(--gris);text-wrap:pretty}
+.ley a{white-space:nowrap}
+/* ventana bajita de computadora: que el botón se vea completo */
+@media (min-width:600px) and (max-height:600px){.entrada img{height:52svh;object-fit:contain;-webkit-mask:linear-gradient(#000 74%,transparent),linear-gradient(90deg,transparent 35%,#000 43%,#000 57%,transparent 65%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 74%,transparent) intersect,linear-gradient(90deg,transparent 35%,#000 43%,#000 57%,transparent 65%)}.entrada h1{font-size:38px;text-wrap:nowrap}.entrada .lema br{display:none}.t .lema{margin-top:8px}.entrada .boton{margin-top:14px}}
+</style>
+</head>
+<body>
+<header><svg viewBox="-700 -700 1400 1400" aria-hidden="true"><path fill-rule="evenodd" d="M0-694 694 0 0 694-694 0ZM0-597-597 0 0 597 597 0Z"/><path fill-rule="evenodd" d="M0-493 493 0 0 493-493 0ZM0-429-429 0 0 429 429 0Z"/><circle r="161"/></svg><span>Fer U</span></header>
+<main>
+<section class="entrada"><img src="img/fija/casco.webp" width="900" height="1140" alt="Casco de astronauta con un rombo de oro reflejado en la visera" fetchpriority="high">
+<div class="t"><h1>¿Cuántas veces te has dejado para después?</h1>
+<p class="lema">El origen determina el resultado. <br>Tú eres el origen.</p>
+<a class="boton" href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Fer%20U." target="_blank" rel="noopener">Conversemos 15 minutos</a>
+<p class="nota">Sin costo ni compromiso.</p></div></section>
+
+<section><img src="img/fija/hoyo.webp" width="900" height="1089" alt="Hoyo negro rodeado por un anillo de luz" loading="lazy" decoding="async">
+<div class="t"><h2>Quizá el problema no es el que crees.</h2>
+<p>«Sigo regresando al mismo punto.»<br>¿Para qué quieres cambiar esta vez?</p>
+<p>Miramos tu vida completa: lo que te da paz, lo que te pesa y lo que se repite. De ahí sale por dónde empezar.</p></div></section>
+
+<section class="nave"><div class="foto"><img src="img/fija/nave.webp" width="900" height="656" alt="Nave de rombos de oro abierta en cuatro partes, con una esfera al centro" loading="lazy" decoding="async">
+<ul aria-label="Las partes de la nave"><li style="left:23%;top:84%">Tú</li><li style="left:27%;top:42%">Tu familia</li><li style="left:49%;top:92%">Tu equipo</li><li style="left:66%;top:11%">A quienes sirves</li></ul></div>
+<div class="t"><h2>Aquí empieza tu reinvención.</h2>
+<p>Con lo que descubrimos, armamos tu programa. En el centro vas tú, y lo que te pasa a ti lo sienten todos los que viajan contigo.</p></div></section>
+
+<section><img src="img/fija/dentro.webp" width="900" height="1037" alt="Persona vista por dentro, con caminos de luz y una galaxia en la mente" loading="lazy" decoding="async">
+<div class="t"><h2>Todo inicia en ti.</h2>
+<p>Te acompaño, uno a uno, a conocerte sin filtros: lo que piensas, lo que sientes y lo que has evitado ver.</p></div></section>
+
+<section><img src="img/fija/persona.webp" width="900" height="1037" alt="La misma persona, reconstruida con piezas de oro" loading="lazy" decoding="async">
+<div class="t"><p class="lema">Reinventa tu identidad.</p>
+<h2 style="margin-top:6px">Lo que ves en ti, lo trabajamos.</h2>
+<p>Aquí puede dar miedo, y es normal. Vamos a tu paso: tu historia, tu forma de pensar, y cómo manejas tus emociones y tus relaciones.</p></div></section>
+
+<section class="orbita"><img src="img/fija/orbitas.webp" width="900" height="795" alt="Luces en órbita, unas cálidas y cerca, otra azul y lejos" loading="lazy" decoding="async">
+<div class="t"><h2>¿A quién quieres más cerca?</h2>
+<p>Tus relaciones son un tesoro, y mejorarlas empieza por ti. Las ponemos en orden, como un sistema solar: quién va cerca, quién necesita su espacio y qué te toca cambiar a ti.</p></div></section>
+
+<section><img src="img/fija/planos.webp" width="900" height="571" alt="Plano de luz con una ruta dorada" loading="lazy" decoding="async">
+<div class="t"><h2>Co-creamos tus planos estratégicos.</h2>
+<p>Con lo que descubres de ti, diseñamos entre los dos cómo quieres vivir contigo, con los tuyos y en lo que haces, en un tablero que se queda contigo.</p></div></section>
+
+<section><img src="img/fija/espejo.webp" width="900" height="985" alt="La nave de rombos, cerrada y encendida" loading="lazy" decoding="async">
+<div class="t"><h2>Tu espejo sigue contigo.</h2>
+<p>Es la misma nave que te trajo hasta aquí.</p>
+<p>Yo soy tu espejo humano. Entre una sesión y otra, tu espejo digital guarda tus acuerdos, para que te cuides a ti, a los tuyos y lo que haces.</p></div></section>
+
+<section><img src="img/fija/plumas.webp" width="900" height="743" alt="El casco con un penacho de plumas verdes ya abierto" loading="lazy" decoding="async">
+<div class="t"><h2>Notas tu cambio porque lo creas en el camino.</h2>
+<p>Cada sesión cierra con acuerdos que practicas en tu vida. Cada cuatro, comparas cómo llegaste con cómo vas.</p></div></section>
+
+<section><img src="img/fija/fer.webp" width="900" height="743" alt="Fernando Ugalde con traje de astronauta y penacho de plumas verdes" loading="lazy" decoding="async">
+<div class="t"><h2>Tu camino es único.</h2>
+<p class="lema">Tú y yo guiamos el proceso. Nadie te entrega un camino hecho.</p>
+<p class="nombre"><b>Fernando Ugalde</b><em>«Mazatl Xamayari»</em>Fer U para tu experiencia de vida</p>
+<a class="enlace" href="https://jesueugalde-ops.github.io/FerU/familia.html" target="_blank" rel="noopener">Conoce cómo trabajo contigo</a></div></section>
+
+<section class="fin"><img src="img/fija/casa.webp" width="900" height="1003" alt="El astronauta regresa a casa y su familia sale a recibirlo" loading="lazy" decoding="async">
+<div class="t"><h2 style="margin-top:0">Regresas a casa.</h2>
+<p>Recuperas tu claridad, el poder de tu palabra y la unión con los tuyos.</p>
+<p class="lema">Te recuperas a ti. <br>Y ya no te dejas para después.</p>
+<h2>Recuerda…<br>Tú eres tiempo…</h2>
+<a class="boton" href="https://wa.me/525643440676?text=Hola%20Fernando%2C%20quiero%20una%20conversaci%C3%B3n%20de%2015%20minutos%20sobre%20Fer%20U." target="_blank" rel="noopener">Conversemos 15 minutos</a>
+<p class="nota">Sin costo ni compromiso.</p>
+<p><a class="enlace" href="https://jesueugalde-ops.github.io/FerU/viaje/familia.html" target="_blank" rel="noopener">Ver el viaje completo</a></p></div></section>
+</main>
+<footer><svg class="firma" id="firma" viewBox="0 0 1444 368" role="img" aria-label="Firma de Fer U"><defs><linearGradient id="oro-firma" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#A87B25"/><stop offset=".28" stop-color="#F2DCA0"/><stop offset=".5" stop-color="#C9993F"/><stop offset=".74" stop-color="#F6E6B8"/><stop offset="1" stop-color="#B98A2F"/></linearGradient></defs><path stroke="url(#oro-firma)" pathLength="1" d="M659 43 C560 30 330 62 205 93 C140 109 85 120 30 126 C60 127 88 150 108 185 C140 240 155 290 181 337 C215 290 265 205 321 128"/><path stroke="url(#oro-firma)" pathLength="1" d="M105 281 C220 270 350 252 470 238 C500 228 527 226 519 239 C510 252 478 246 468 250 C474 268 505 274 540 268 C585 262 605 252 631 242 C612 262 622 272 636 268 C656 258 672 236 684 219 C684 244 712 241 798 241"/><path stroke="url(#oro-firma)" pathLength="1" d="M866 216 C858 180 876 150 925 119 C1000 74 1090 42 1152 38 C1190 34 1203 46 1186 76 C1150 132 1048 218 1000 280 C962 328 966 342 1000 340 C1070 328 1200 232 1330 148 C1360 126 1380 106 1396 85 C1360 130 1310 200 1291 250 C1276 286 1284 300 1310 290 C1350 272 1380 250 1420 238"/></svg>
+<a class="enlace" href="https://jesueugalde-ops.github.io/FerU/feru.html" target="_blank" rel="noopener">Conoce a Fer U</a>
+<nav aria-label="Legal"><a href="https://jesueugalde-ops.github.io/FerU/aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a><a href="https://jesueugalde-ops.github.io/FerU/terminos.html" target="_blank" rel="noopener">Términos del servicio</a></nav>
+<p class="ley">Fer U ofrece acompañamiento personal y profesional. No constituye terapia ni atención médica o psicológica, y el servicio no está acreditado como una profesión de la salud. Los resultados varían de una persona a otra. Si estás en crisis, llama a la Línea de la Vida (<a href="tel:8009112000">800 911 2000</a>, las 24 horas).</p></footer>
+</body>
+</html>
