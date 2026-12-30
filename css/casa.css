@@ -250,7 +250,7 @@ code{font:400 13px/1.5 var(--dato);color:var(--oro);letter-spacing:0}
 }
 @media(max-width:560px){.casa-mini b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.casa-mini{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.persona i{animation:none;transform:translateY(150%)}.pieza>img,.gf img{transition:none}}
-@media(max-width:1000px){.barra .solo-ancho{display:none}}
+@media(max-width:1000px){.barra .solo-ancho{display:none!important}}
 .barra .marca,.casa-mini b{white-space:nowrap}
 
 /* ================= Fotos nuevas (23-dic-2026) ================= */
