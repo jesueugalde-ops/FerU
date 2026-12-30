@@ -10,7 +10,7 @@ Páginas de Fer Ugalde · Fer U.
 | Líder de familia | https://jesueugalde-ops.github.io/FerU/familia.html |
 | Directores de agencia | https://jesueugalde-ops.github.io/FerU/directores.html |
 | Agentes de seguros | https://jesueugalde-ops.github.io/FerU/agentes.html |
-| Líder de negocio | https://jesueugalde-ops.github.io/FerU/negocio.html |
+| Empresario | https://jesueugalde-ops.github.io/FerU/negocio.html |
 | Promotoría | https://jesueugalde-ops.github.io/ADC-Docs/promotoria.html |
 | Evaluación Espejo | https://jesueugalde-ops.github.io/FerU/mapa.html |
 | Invitación de un ex alumno | https://jesueugalde-ops.github.io/FerU/invitacion.html |
